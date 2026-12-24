@@ -11,10 +11,8 @@ The matrix ids (``UIA2_WinForms``, ``UIA2_WPF``, ``UIA3_WinForms``, ``UIA3_WPF``
 """
 
 from dataclasses import dataclass, field
-import faulthandler
 import gc
 import logging
-import sys
 import time
 from typing import Any, Generator
 
@@ -37,28 +35,6 @@ from tests.test_utilities.elements.wpf_application import WPFApplicationElements
 logger = logging.getLogger(__name__)
 
 ApplicationElements = WinFormsApplicationElements | WPFApplicationElements
-
-
-@pytest.fixture(autouse=True)
-def _suspend_faulthandler() -> Generator[None, Any, None]:
-    """Turn off Python's ``faulthandler`` while a journey runs, and restore it afterwards.
-
-    Journeys kill and close real app processes, so the UIA client (UIA2 and UIA3) keeps hitting
-    ``RPC_S_SERVER_UNAVAILABLE`` and other first-chance SEH exceptions that the .NET runtime
-    normally handles. With pytest's ``faulthandler`` plugin installed, one of these intermittently
-    turned into ``Windows fatal exception: access violation`` / ``Fatal Python error: Aborted``,
-    killing the whole pytest process mid-run (2 of 3 local runs). With it suspended, runs were clean.
-    ``tests/ui`` does not need this because its apps stay alive for the whole session.
-
-    :yield: Control to the journey.
-    """
-    was_enabled = faulthandler.is_enabled()
-    faulthandler.disable()
-    try:
-        yield
-    finally:
-        if was_enabled:
-            faulthandler.enable(file=sys.__stderr__ or sys.stderr)
 
 
 @dataclass
