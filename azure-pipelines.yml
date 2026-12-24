@@ -26,11 +26,9 @@ variables:
   DOCS_PYTHON_VERSION: "3.12"
   PACKAGE_PYTHON_VERSION: "3.12"
   # Target series for pre-releases. Beta numbers (1.0.0bN) are minted by the
-  # `release-beta` GitHub Action on merge to master; PR builds publish dev versions
-  # of this series (1.0.0.dev<buildId>) to TestPyPI.
+  # `release-beta` GitHub Action on merge to master; PR builds get a dev version of
+  # this series (1.0.0.dev<buildId>). GitHub Actions owns all PyPI/TestPyPI uploads.
   RELEASE_SERIES: "1.0.0"
-  PUBLISH_TEST_PYPI: "false"
-  PUBLISH_PYPI: "false"
   PUBLISH_DOCS: "false"
 
 stages:
@@ -430,9 +428,8 @@ stages:
               # Version selection by build context:
               #   tag refs/tags/v*  -> the tag's version (authoritative; e.g. 1.0.0b3). The beta
               #                        tag is minted by the release-beta GitHub Action on merge.
-              #   pull request      -> PEP 440 dev release of the target series (1.0.0.dev<buildId>),
-              #                        uploaded to TestPyPI. No local '+sha' segment: PyPI rejects it.
-              #   other (master CI) -> local dev version for the build artifact only (not published).
+              #   pull request      -> PEP 440 dev release of the target series (1.0.0.dev<buildId>).
+              #   other (master CI) -> local dev version. These artifacts are never published from Azure.
               if [[ "$(Build.SourceBranch)" == refs/tags/v* ]]; then
                 PACKAGE_VERSION="$(Build.SourceBranchName)"
                 PACKAGE_VERSION="${PACKAGE_VERSION#v}"
@@ -453,70 +450,6 @@ stages:
           - publish: dist
             displayName: Publish distribution artifact
             artifact: python-dist
-
-  - stage: deploy_testpypi
-    displayName: Deploy to TestPyPI
-    dependsOn: package
-    # Publish a dev build to TestPyPI on every pull request, so reviewers can install the
-    # candidate (pip install -i https://test.pypi.org/simple/ ...). Each build mints a unique
-    # 1.0.0.dev<buildId> version, so re-uploads never collide.
-    condition: and(succeeded(), eq(variables['Build.Reason'], 'PullRequest'), eq(variables['PUBLISH_TEST_PYPI'], 'true'))
-    jobs:
-      - deployment: publish_testpypi
-        displayName: Publish to TestPyPI
-        environment: test-pypi
-        pool:
-          vmImage: ubuntu-latest
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - download: current
-                  artifact: python-dist
-
-                - task: UsePythonVersion@0
-                  displayName: Use Python $(PACKAGE_PYTHON_VERSION)
-                  inputs:
-                    versionSpec: "$(PACKAGE_PYTHON_VERSION)"
-
-                - bash: |
-                    python -m pip install --upgrade twine
-                    python -m twine upload --repository-url https://test.pypi.org/legacy/ --username __token__ --password "$TEST_PYPI_API_TOKEN" "$(Pipeline.Workspace)"/python-dist/*
-                  displayName: Upload to TestPyPI
-                  env:
-                    TEST_PYPI_API_TOKEN: "$(TEST_PYPI_API_TOKEN)"
-
-  - stage: deploy_pypi
-    displayName: Deploy to PyPI
-    dependsOn: package
-    # Fires on any v* tag. Beta tags (v1.0.0bN) are pushed by the release-beta GitHub Action on
-    # merge to master; the stable v1.0.0 tag is pushed manually. PyPI auto-classifies 1.0.0bN as a
-    # pre-release (only installed with --pre), so the same path serves betas and the final release.
-    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'), eq(variables['PUBLISH_PYPI'], 'true'))
-    jobs:
-      - deployment: publish_pypi
-        displayName: Publish to PyPI
-        environment: pypi
-        pool:
-          vmImage: ubuntu-latest
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - download: current
-                  artifact: python-dist
-
-                - task: UsePythonVersion@0
-                  displayName: Use Python $(PACKAGE_PYTHON_VERSION)
-                  inputs:
-                    versionSpec: "$(PACKAGE_PYTHON_VERSION)"
-
-                - bash: |
-                    python -m pip install --upgrade twine
-                    python -m twine upload --username __token__ --password "$PYPI_API_TOKEN" "$(Pipeline.Workspace)"/python-dist/*
-                  displayName: Upload to PyPI
-                  env:
-                    PYPI_API_TOKEN: "$(PYPI_API_TOKEN)"
 
   - stage: deploy_docs
     displayName: Deploy versioned docs to GitHub Pages

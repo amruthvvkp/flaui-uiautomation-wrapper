@@ -336,20 +336,14 @@ already tracked in the repository, so there is no separate FlaUI build cache in 
 
 ### Future deployment options
 
-Azure also builds package distributions and contains gated deployment stages:
+Azure also builds package distributions (to check the build; it does not upload them) and contains
+one gated deployment stage:
 
-- `deploy_testpypi` runs only when `PUBLISH_TEST_PYPI=true` on a non-PR run and requires
-  `TEST_PYPI_API_TOKEN`.
-- `deploy_pypi` runs only on `v*` tags when `PUBLISH_PYPI=true` and requires `PYPI_API_TOKEN`.
 - `deploy_docs` runs only when `PUBLISH_DOCS=true` on a non-PR run and requires
   `GITHUB_PAGES_TOKEN`.
 
-These Azure stages are legacy and stay off. They upload with an API token through `twine`, so their
-uploads carry no provenance. GitHub Actions publishes with Trusted Publishing and attestations (see
+GitHub Actions publishes to PyPI and TestPyPI with Trusted Publishing and attestations (see
 [Release plan](../release-plan.md#how-releases-are-automated)).
-
-Use Azure Environments named `test-pypi`, `pypi`, and `github-pages` for approvals before enabling
-these deployment variables.
 
 ## Documentation
 

@@ -108,8 +108,6 @@ Each GitHub release links back to its PyPI version and the docs site (see `.gith
         only that one entry.
     - **Betas**: set the repository variable `ENABLE_BETA_RELEASES` to `true`
       (Settings → Secrets and variables → Actions → Variables).
-    - The legacy Azure `deploy_testpypi` / `deploy_pypi` stages remain in `azure-pipelines.yml` but
-      stay inert (`PUBLISH_TEST_PYPI` / `PUBLISH_PYPI` = `false`); GitHub Actions owns publishing.
 
 ## Changelog page
 
