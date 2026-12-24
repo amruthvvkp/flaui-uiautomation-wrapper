@@ -111,6 +111,9 @@ The user-facing agent skills live in `plugins/flaui/skills/` and ship as a Claud
   **trimmed**: the full UI suite runs only on pull requests and on `master`, on Python 3.11, 3.12 and
   3.15; 3.13/3.14 and routine feature-branch pushes run the fast `tests/unit` subset. A PR with merge conflicts fails AppVeyor as
   "non-mergeable" — rebase/merge the base to clear it.
+- ⚠️ **Docs are published only by GitHub Actions** (`.github/workflows/docs.yml`, mike → `gh-pages`:
+  `dev`/`latest` from `master`, `MAJOR.MINOR`/`stable` on a stable release). There is no Azure
+  `deploy_docs` stage. Pages Source must be "Deploy from a branch" → `gh-pages` / root.
 - ⚠️ **No AI attribution on commits/PRs**: never add `Co-Authored-By: Claude …` (or any AI co-author)
   trailers, nor "🤖 Generated with …" footers, to commit messages or pull-request descriptions.
   See [CLAUDE.md → Git & Commit Conventions](CLAUDE.md#git--commit-conventions).

@@ -520,8 +520,7 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   `flaui-uiautomation-wrapper-ci`) owns the fast gates and release plumbing: Ruff + Interrogate
   linting, the strict Zensical docs build, a hosted smoke suite (unit + identifier tests) on every
   Python 3.11–3.15 on `windows-2022` plus 3.11/3.15 on `windows-2025`, a clean wheel-install smoke
-  (`scripts/wheel_smoke.py`), package builds, and a gated `deploy_docs` stage. GitHub Actions
-  owns the PyPI and TestPyPI uploads.
+  (`scripts/wheel_smoke.py`) and package builds. It publishes nothing.
 - **AppVeyor** ([`.appveyor.yml`](.appveyor.yml), checks `continuous-integration/appveyor/pr`
   and `/branch`) is the hosted Windows desktop UI gate on `Visual Studio 2026`. The gate is
   **trimmed**: the slow full UI suite only runs where it gates a merge — **pull requests and pushes
@@ -531,8 +530,11 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   (3.11, 3.12, 3.15) run the full suite, and 3.13/3.14 always run the unit subset. The 3.12 job
   also runs the wheel smoke with the WPF/WinForms apps on UIA2/UIA3.
 - **GitHub Actions** owns publishing: betas on every `master` merge (`release-beta.yml` →
-  `publish-pypi.yml`), PR dev builds to TestPyPI (`publish-testpypi.yml`), stable releases, and the docs
-  site (`docs.yml`), plus CodeQL and labeling.
+  `publish-pypi.yml`), PR dev builds to TestPyPI (`publish-testpypi.yml`), stable releases, and the
+  versioned docs, plus CodeQL and labeling. `docs.yml` deploys the docs with mike to the `gh-pages`
+  branch (push to `master` → `dev`/`latest`; stable release published → `MAJOR.MINOR`/`stable` +
+  default; prereleases skipped; `workflow_dispatch` for backfills). Pages Source must be "Deploy from
+  a branch" → `gh-pages` / root (one-time manual step).
 
 Both runners drive tests with `uv run … pytest` on 64-bit CPython. Azure cancels stale PR runs via
 `pr.autoCancel: true`; AppVeyor relies on the project-level **Rolling builds** setting (not a yaml

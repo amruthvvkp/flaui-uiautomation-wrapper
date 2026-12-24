@@ -334,16 +334,17 @@ OS (the image name for the venv), Python version, `uv.lock`, and `pyproject.toml
 `.venv` with the same lockfile inputs. The bundled FlaUI DLLs and test application executables are
 already tracked in the repository, so there is no separate FlaUI build cache in the initial jobs.
 
-### Future deployment options
+### Deployment
 
-Azure also builds package distributions (to check the build; it does not upload them) and contains
-one gated deployment stage:
-
-- `deploy_docs` runs only when `PUBLISH_DOCS=true` on a non-PR run and requires
-  `GITHUB_PAGES_TOKEN`.
+Azure also builds package distributions to check the build. It does not upload or deploy anything.
 
 GitHub Actions publishes to PyPI and TestPyPI with Trusted Publishing and attestations (see
 [Release plan](../release-plan.md#how-releases-are-automated)).
+
+The docs are published by the GitHub Actions workflow `.github/workflows/docs.yml`, which deploys
+versioned docs to the `gh-pages` branch with mike (`dev`/`latest` on every push to `master`,
+`MAJOR.MINOR`/`stable` when a stable release is published, manual runs for backfills).
+See [Release plan → Automated deployment](../release-plan.md#automated-deployment-ci).
 
 ## Documentation
 
