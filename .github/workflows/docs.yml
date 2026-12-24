@@ -19,7 +19,7 @@ name: Documentation
 #
 # Only this workflow publishes the docs; the Azure `deploy_docs` stage no longer exists.
 # mike only rewrites version directories, `versions.json` and the root `index.html` redirect, so
-# other root files (`llms.txt`, a future `CNAME`) survive deploys. `CNAME` needs no handling here.
+# other root files (`llms.txt`, `404.html`, a future `CNAME`) survive deploys. `CNAME` needs no handling here.
 
 on:
   push:
@@ -161,18 +161,28 @@ jobs:
 
       # llms.txt belongs at the site root, which mike leaves alone. Copy it there when this version is
       # the default: every stable release, and master builds until the first `stable` exists.
-      - name: Publish llms.txt at the site root
+      # The root 404.html redirects links from before the docs were versioned; it always follows master.
+      - name: Publish llms.txt and 404.html at the site root
         if: steps.resolve.outputs.skip != 'true'
         env:
           SET_DEFAULT: ${{ steps.resolve.outputs.set_default }}
         run: |
           set -euo pipefail
           git fetch origin gh-pages
+          files=()
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            files+=(.github/pages/404.html)
+          fi
           if [ "$SET_DEFAULT" != "true" ] && { [ "$GITHUB_EVENT_NAME" != "push" ] || git cat-file -e origin/gh-pages:stable 2>/dev/null; }; then
-            echo "Not the default version; leaving the root llms.txt alone."; exit 0
+            echo "Not the default version; leaving the root llms.txt alone."
+          else
+            files+=(docs/llms.txt docs/llms-full.txt)
+          fi
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No root files to publish."; exit 0
           fi
           git worktree add "$RUNNER_TEMP/gh-pages" origin/gh-pages --detach
-          cp docs/llms.txt docs/llms-full.txt "$RUNNER_TEMP/gh-pages/"
+          cp "${files[@]}" "$RUNNER_TEMP/gh-pages/"
           cd "$RUNNER_TEMP/gh-pages"
           git add -A
           if git diff --cached --quiet; then
