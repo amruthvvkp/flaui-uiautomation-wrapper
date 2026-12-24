@@ -75,7 +75,7 @@ package at a tag and uploads it); `publish-testpypi.yml` handles pull-request de
 | Event | What happens | Where |
 |-------|--------------|-------|
 | **Pull request** | A dev build `1.0.0.dev<run_id>` is published to **TestPyPI** so reviewers can install the candidate. | `.github/workflows/publish-testpypi.yml` |
-| **Merge to `master`** | The `release-beta` workflow mints the next `1.0.0bN`, publishes a GitHub **pre-release** with notes drafted by [release-drafter](https://github.com/release-drafter/release-drafter), pushes tag `v1.0.0bN`, then calls `publish-pypi.yml` to build and upload to **PyPI**. PyPI auto-classifies it as a pre-release (only `--pre` installs it). | `release-beta.yml` → `publish-pypi.yml` |
+| **Merge to `master`** | The `release-beta` workflow mints the next `1.0.0bN`, publishes a GitHub **pre-release** with notes drafted by [release-drafter](https://github.com/release-drafter/release-drafter), pushes tag `v1.0.0bN`, then starts `publish-pypi.yml` to build and upload to **PyPI**. PyPI auto-classifies it as a pre-release (only `--pre` installs it). | `release-beta.yml` → `publish-pypi.yml` |
 | **Stable release (manual)** | You run the **Draft stable release** workflow (Actions → Run workflow → type the version, e.g. `1.0.0`). It creates a **draft** release — *no tag yet*. You review and click **Publish**, which creates tag `v1.0.0` and emits a `release: published` event. | `.github/workflows/release-stable.yml` |
 | **Publishing the stable draft** | The `release: published` event runs `publish-pypi.yml`, which ships the **stable** release to PyPI. | `release-stable.yml` → `publish-pypi.yml` |
 | **Manual backfill** | Run `publish-pypi.yml` directly (Actions → Run workflow → enter an existing tag, e.g. `v1.0.0b1`) to build and publish a tag that was created on GitHub but never reached PyPI. | `.github/workflows/publish-pypi.yml` |
@@ -86,11 +86,13 @@ Uploads use `skip-existing`, so re-runs are idempotent.
 
 Each GitHub release links back to its PyPI version and the docs site (see `.github/release-drafter.yml`).
 
-!!! note "Why the beta flow calls publish explicitly"
+!!! note "Why the beta flow starts publish explicitly"
     The beta pre-release is published with `GITHUB_TOKEN`, and GitHub does **not** trigger a
     downstream `release`/tag workflow from `GITHUB_TOKEN` actions (a recursion guard). So
-    `release-beta.yml` invokes `publish-pypi.yml` via `workflow_call` rather than relying on its
-    `release: published` trigger. The stable flow is published by a human, so its `release:
+    `release-beta.yml` starts `publish-pypi.yml` with `workflow_dispatch` (exempt from that guard)
+    rather than relying on its `release: published` trigger. It has to be a separate run: when
+    `publish-pypi.yml` is called as a reusable workflow, the attestations name `release-beta.yml`
+    and PyPI rejects the upload. The stable flow is published by a human, so its `release:
     published` event fires normally.
 
 !!! note "Enabling / disabling the automation"
@@ -100,11 +102,10 @@ Each GitHub release links back to its PyPI version and the docs site (see `.gith
         | Index | Workflow | Environment |
         |-------|----------|-------------|
         | PyPI | `publish-pypi.yml` | `pypi` |
-        | PyPI | `release-beta.yml` | `pypi` |
         | TestPyPI | `publish-testpypi.yml` | `testpypi` |
 
-        Betas reach `publish-pypi.yml` through `release-beta.yml`, and PyPI matches the calling
-        workflow, so both need an entry.
+        Betas, stable releases and backfills all upload from a `publish-pypi.yml` run, so PyPI needs
+        only that one entry.
     - **Betas**: set the repository variable `ENABLE_BETA_RELEASES` to `true`
       (Settings → Secrets and variables → Actions → Variables).
     - The legacy Azure `deploy_testpypi` / `deploy_pypi` stages remain in `azure-pipelines.yml` but

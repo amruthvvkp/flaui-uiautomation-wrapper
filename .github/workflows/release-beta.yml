@@ -2,15 +2,16 @@ name: Cut beta pre-release
 
 # On merge to master, mint the next 1.0.0bN beta: publish a GitHub pre-release (with notes
 # drafted by release-drafter from the merged PRs) tagged v1.0.0bN, then build and upload that
-# version to PyPI via the reusable publish-pypi.yml workflow.
+# version to PyPI by starting publish-pypi.yml as its own run.
 #
 # The beta release is published with GITHUB_TOKEN, which by design does NOT trigger a downstream
-# `release`/tag workflow, so we publish to PyPI by calling publish-pypi.yml explicitly (rather than
-# relying on its `release: published` trigger).
+# `release`/tag workflow, so we start publish-pypi.yml explicitly (`workflow_dispatch` is exempt from
+# that rule). It must be a separate run, not a reusable-workflow call: PyPI rejects attestations from
+# a called workflow because they name the caller, not the trusted publisher (publish-pypi.yml).
 #
 # Safe by default: the job is inert unless the repository variable ENABLE_BETA_RELEASES == 'true'
-# (Settings -> Secrets and variables -> Actions -> Variables). The PyPI upload uses the repository
-# PYPI_API_TOKEN secret.
+# (Settings -> Secrets and variables -> Actions -> Variables). The PyPI upload uses
+# Trusted Publishing, so no API token is involved.
 
 on:
   push:
@@ -34,12 +35,18 @@ jobs:
     steps:
       - name: Compute next beta version
         id: ver
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          # Count existing tags as well as PyPI versions: an upload that is still running (or failed)
+          # is not on PyPI yet, and its number must not be reused.
+          TAGS=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/v1.0.0b" --jq '.[].ref')
+          export TAGS
           NEXT=$(python - <<'PY'
-          import json, re, urllib.request
+          import json, os, re, urllib.request
           url = "https://pypi.org/pypi/flaui-uiautomation-wrapper/json"
-          nums = []
+          nums = [int(n) for n in re.findall(r"^refs/tags/v1\.0\.0b(\d+)$", os.environ["TAGS"], re.M)]
           try:
               with urllib.request.urlopen(url, timeout=15) as resp:
                   data = json.load(resp)
@@ -48,7 +55,7 @@ jobs:
                   if m:
                       nums.append(int(m.group(1)))
           except Exception:
-              # Package or releases not found yet -> start the beta series at 1.
+              # PyPI unreachable or package not found -> rely on the tags alone.
               pass
           print((max(nums) + 1) if nums else 1)
           PY
@@ -69,14 +76,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Build the freshly-tagged beta and upload it to PyPI. Runs only if cut-beta succeeded
+  # Start the build and PyPI upload of the freshly-tagged beta. Runs only if cut-beta succeeded
   # (skipped automatically when ENABLE_BETA_RELEASES is not 'true', since cut-beta is then skipped).
   publish-pypi:
     needs: cut-beta
-    # A called workflow can't hold more permissions than its caller grants.
+    runs-on: ubuntu-latest
     permissions:
-      contents: read
-      id-token: write # Trusted Publishing + attestations
-    uses: ./.github/workflows/publish-pypi.yml
-    with:
-      tag: ${{ needs.cut-beta.outputs.tag }}
+      actions: write # start publish-pypi.yml
+    steps:
+      - name: Start publish-pypi.yml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.cut-beta.outputs.tag }}
+        run: gh workflow run publish-pypi.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f tag="$TAG"
