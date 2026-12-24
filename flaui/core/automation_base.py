@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 import logging
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
@@ -10,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validat
 from flaui.core.automation_type import AutomationType
 from flaui.core.condition_factory import ConditionFactory
 from flaui.core.definitions import CoalesceEventsOptions, ConnectionRecoveryBehaviorOptions, to_cs_enum, to_python_enum
+from flaui.lib.collections import TypeCast
 from flaui.lib.exceptions import handle_csharp_exceptions
 from flaui.lib.system.drawing import Point
 
@@ -100,27 +102,39 @@ class AutomationBase(BaseModel):
 
     @property
     @handle_csharp_exceptions
-    def transaction_timeout(self) -> Any:
-        """Get the C# transaction timeout (TimeSpan)."""
-        return self.raw_automation.TransactionTimeout
+    def transaction_timeout(self) -> int:
+        """Get the transaction timeout.
+
+        :return: The timeout in milliseconds.
+        """
+        return TypeCast.py_timespan_ms(self.raw_automation.TransactionTimeout)
 
     @transaction_timeout.setter
     @handle_csharp_exceptions
-    def transaction_timeout(self, value: Any) -> None:
-        """Set the C# transaction timeout (TimeSpan)."""
-        self.raw_automation.TransactionTimeout = value
+    def transaction_timeout(self, value: Union[int, timedelta, Any]) -> None:
+        """Set the transaction timeout.
+
+        :param value: Milliseconds, a :class:`~datetime.timedelta`, or a raw C# ``TimeSpan``.
+        """
+        self.raw_automation.TransactionTimeout = TypeCast.cs_timespan(value)
 
     @property
     @handle_csharp_exceptions
-    def connection_timeout(self) -> Any:
-        """Get the C# connection timeout (TimeSpan)."""
-        return self.raw_automation.ConnectionTimeout
+    def connection_timeout(self) -> int:
+        """Get the connection timeout.
+
+        :return: The timeout in milliseconds.
+        """
+        return TypeCast.py_timespan_ms(self.raw_automation.ConnectionTimeout)
 
     @connection_timeout.setter
     @handle_csharp_exceptions
-    def connection_timeout(self, value: Any) -> None:
-        """Set the C# connection timeout (TimeSpan)."""
-        self.raw_automation.ConnectionTimeout = value
+    def connection_timeout(self, value: Union[int, timedelta, Any]) -> None:
+        """Set the connection timeout.
+
+        :param value: Milliseconds, a :class:`~datetime.timedelta`, or a raw C# ``TimeSpan``.
+        """
+        self.raw_automation.ConnectionTimeout = TypeCast.cs_timespan(value)
 
     @property
     @handle_csharp_exceptions

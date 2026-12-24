@@ -22,6 +22,8 @@ from tests.test_utilities.elements.wpf_application import WPFApplicationElements
 # A WPF drop-down also closes as soon as its window loses activation, and the four matrix apps
 # overlap on screen, so the fixtures bring this combo's window to the foreground first.
 _ANIMATION_WAIT_MS = 2000
+
+
 @pytest.mark.platform_limitation
 class TestComboBoxElements:
     """Tests for the Combobox class."""
@@ -116,8 +118,14 @@ class TestComboBoxElements:
         try:
             item = non_editable_combo_box.items[item_index]
             Retry.WhileFalse(lambda: not item.is_offscreen, timeout=_ANIMATION_WAIT_MS)
-            assert item == HasAttributes(is_offscreen=IsFalseLike), (
-                "Combobox item is offscreen."
-            )
+            assert item == HasAttributes(is_offscreen=IsFalseLike), "Combobox item is offscreen."
         finally:
             non_editable_combo_box.collapse()
+
+    def test_animation_duration_is_int_milliseconds(self, non_editable_combo_box: ComboBox) -> None:
+        """``animation_duration`` reads as int milliseconds and round-trips through its setter."""
+        original = non_editable_combo_box.animation_duration
+        assert isinstance(original, int)
+        non_editable_combo_box.animation_duration = 150
+        assert non_editable_combo_box.animation_duration == 150
+        non_editable_combo_box.animation_duration = original

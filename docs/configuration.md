@@ -203,7 +203,8 @@ Different APIs use different units, and C# uses `TimeSpan` everywhere:
 | `expect(el).to_*(timeout=)` | milliseconds (int) |
 | `Wait.until_input_is_processed(...)`, `Wait.until_responsive(...)`, `Wait.while_cursor_is_busy(...)` | seconds (float) |
 | `post_wait=` on input methods | `True` (~100 ms) or seconds (float) |
-| `automation_base.transaction_timeout` / `connection_timeout` | .NET `TimeSpan` |
+| `automation_base.transaction_timeout` / `connection_timeout` | milliseconds (int); the setters also accept a `timedelta` or a .NET `TimeSpan` |
+| `ComboBox.animation_duration` | milliseconds (int); the setter also accepts a `timedelta` or a .NET `TimeSpan` |
 
 ## Mouse speed
 

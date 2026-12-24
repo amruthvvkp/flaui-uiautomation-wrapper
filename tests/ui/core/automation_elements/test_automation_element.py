@@ -14,6 +14,7 @@ from dirty_equals import (
     IsStr,
     IsTrueLike,
 )
+from flaui.core.identifiers import PatternId, PropertyId
 from flaui.core.automation_elements import (
     AutomationElement,
     Calendar,
@@ -347,6 +348,7 @@ class TestAutomationElementAdditional:
     ) -> None:
         """Test the get_supported_patterns method of the AutomationElement class."""
         assert test_application.main_window.get_supported_patterns() == IsList(length=...), "List should be returned"  # type: ignore
+        assert all(isinstance(p, PatternId) for p in test_application.main_window.get_supported_patterns())
 
     def test_get_supported_patterns_direct(
         self, test_application: WinFormsApplicationElements | WPFApplicationElements
@@ -363,6 +365,9 @@ class TestAutomationElementAdditional:
         assert test_application.main_window.get_supported_properties_direct() == IsList(length=...), (  # type: ignore
             "List should be returned"
         )
+        properties = test_application.main_window.get_supported_properties_direct()
+        assert all(isinstance(p, PropertyId) for p in properties)
+        assert test_application.main_window.is_property_supported_direct(properties[0])
 
     def test_right_click(self, test_application: WinFormsApplicationElements | WPFApplicationElements) -> None:
         """Test the right_click method of the AutomationElement class."""

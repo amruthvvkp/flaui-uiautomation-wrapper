@@ -88,8 +88,8 @@ class TestProperties:
         cache_request.add(PatternId(10000, "Invoke", None))
         cache_request.add(PyPatternId(raw=PatternId(10002, "Value", None)))
 
-        assert sorted(p.Id for p in cache_request.properties) == [30005, 30011]
-        assert sorted(p.Id for p in cache_request.patterns) == [10000, 10002]
+        assert sorted(p.id for p in cache_request.properties) == [30005, 30011]
+        assert sorted(p.id for p in cache_request.patterns) == [10000, 10002]
 
 
 class TestCachingLifecycle:
@@ -119,11 +119,9 @@ class TestCachingLifecycle:
         CacheRequest.pop()
 
     def test_force_no_cache(self) -> None:
-        """``force_no_cache`` returns a disposable that suppresses caching."""
-        disposable = CacheRequest.force_no_cache()
-
-        assert disposable is not None
-        disposable.Dispose()
+        """``force_no_cache`` is a context manager that suppresses caching."""
+        with CacheRequest.force_no_cache():
+            pass
 
 
 class TestActivateDisposalFallbacks:

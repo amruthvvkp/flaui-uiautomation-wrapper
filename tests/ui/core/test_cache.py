@@ -100,7 +100,7 @@ class TestCache:
         cache_request.add(name_id)
         cache_request.add(automation_id.raw)
         cache_request.add(PatternId(raw=automation.cs_automation.PatternLibrary.InvokePattern))
-        assert {p.Id for p in cache_request.properties} == {name_id.id, automation_id.id}
+        assert {p.id for p in cache_request.properties} == {name_id.id, automation_id.id}
 
         condition = automation_id.get_condition("ProgressBar")
         # Resolve the search root and wait for the target before activating: in ``None_`` mode every

@@ -7,12 +7,13 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import logging
-from typing import Any, Optional, Union
+from typing import Any, Generator, List, Optional, Union
 
 # Import the C# CacheRequest class via PythonNet
 from FlaUI.Core import CacheRequest as CSCacheRequest  # pyright: ignore
 
-from flaui.core.definitions import TreeScope
+from flaui.core.condition_factory import PropertyCondition, wrap_condition
+from flaui.core.definitions import AutomationElementMode, TreeScope, to_cs_enum, to_python_enum
 from flaui.core.identifiers import IdentifierBase, PatternId, PropertyId
 from flaui.lib.exceptions import handle_csharp_exceptions, translate_exceptions
 from flaui.modules.automation import Automation
@@ -45,57 +46,76 @@ class CacheRequest:
 
     @property
     @handle_csharp_exceptions
-    def automation_element_mode(self) -> Any:
-        """Get or set the automation element mode."""
-        return self._cs_instance.AutomationElementMode
+    def automation_element_mode(self) -> AutomationElementMode:
+        """Get or set the automation element mode.
+
+        :return: The current :class:`~flaui.core.definitions.AutomationElementMode`.
+        """
+        return to_python_enum(self._cs_instance.AutomationElementMode, AutomationElementMode)
 
     @automation_element_mode.setter
     @handle_csharp_exceptions
-    def automation_element_mode(self, value: Any) -> None:
-        """Get or set the automation element mode."""
-        # Python.NET 3.0 requires extracting the underlying C# enum value
-        from flaui.core.definitions import AutomationElementMode
+    def automation_element_mode(self, value: Union[AutomationElementMode, Any]) -> None:
+        """Set the automation element mode.
 
-        if isinstance(value, AutomationElementMode):
-            self._cs_instance.AutomationElementMode = value.value
-        else:
-            self._cs_instance.AutomationElementMode = value
+        :param value: An :class:`~flaui.core.definitions.AutomationElementMode` (or a raw C# value).
+        """
+        self._cs_instance.AutomationElementMode = to_cs_enum(value)
 
     @property
     @handle_csharp_exceptions
-    def tree_filter(self) -> Any:
-        """Get or set the tree filter."""
-        return self._cs_instance.TreeFilter
+    def tree_filter(self) -> PropertyCondition:
+        """Get or set the tree filter.
+
+        :return: The filter as a Python condition (:class:`~flaui.core.condition_factory.TrueCondition`,
+            :class:`~flaui.core.condition_factory.AndCondition`, ... as appropriate).
+        """
+        return wrap_condition(self._cs_instance.TreeFilter)
 
     @tree_filter.setter
     @handle_csharp_exceptions
-    def tree_filter(self, value: Any) -> None:
-        """Get or set the tree filter."""
-        self._cs_instance.TreeFilter = value
+    def tree_filter(self, value: Union[PropertyCondition, Any]) -> None:
+        """Set the tree filter.
+
+        :param value: A Python condition, or a raw C# ``ConditionBase``.
+        """
+        self._cs_instance.TreeFilter = getattr(value, "cs_condition", value)
 
     @property
     @handle_csharp_exceptions
     def tree_scope(self) -> TreeScope:
-        """Get or set the tree scope."""
-        return self._cs_instance.TreeScope
+        """Get or set the tree scope.
+
+        :return: The current :class:`~flaui.core.definitions.TreeScope`.
+        """
+        return to_python_enum(self._cs_instance.TreeScope, TreeScope)
 
     @tree_scope.setter
     @handle_csharp_exceptions
-    def tree_scope(self, value: TreeScope) -> None:
-        """Get or set the tree scope."""
-        self._cs_instance.TreeScope = value.value
+    def tree_scope(self, value: Union[TreeScope, Any]) -> None:
+        """Set the tree scope.
+
+        :param value: A :class:`~flaui.core.definitions.TreeScope` (or a raw C# value).
+        """
+        self._cs_instance.TreeScope = to_cs_enum(value)
 
     @property
     @handle_csharp_exceptions
-    def patterns(self) -> Any:
-        """Get or set the patterns."""
-        return self._cs_instance.Patterns
+    def patterns(self) -> List[PatternId]:
+        """Get the patterns that will be cached.
+
+        :return: The registered patterns as :class:`~flaui.core.identifiers.PatternId` wrappers.
+        """
+        return [PatternId(raw=_) for _ in self._cs_instance.Patterns]
 
     @property
     @handle_csharp_exceptions
-    def properties(self) -> Any:
-        """Get or set the properties."""
-        return self._cs_instance.Properties
+    def properties(self) -> List[PropertyId]:
+        """Get the properties that will be cached.
+
+        :return: The registered properties as :class:`~flaui.core.identifiers.PropertyId` wrappers.
+        """
+        return [PropertyId(raw=_) for _ in self._cs_instance.Properties]
 
     @handle_csharp_exceptions
     def add(self, identifier: Union[PatternId, PropertyId, Any]) -> None:
@@ -171,7 +191,12 @@ class CacheRequest:
         CSCacheRequest.Pop()
 
     @classmethod
-    @handle_csharp_exceptions
-    def force_no_cache(cls) -> Any:
-        """Force no cache."""
-        return CSCacheRequest.ForceNoCache()
+    @contextmanager
+    def force_no_cache(cls) -> Generator[None, None, None]:
+        """Force no cache for the duration of a ``with`` block (C# ``CacheRequest.ForceNoCache``)."""
+        with translate_exceptions("force_no_cache"):
+            disposable = CSCacheRequest.ForceNoCache()
+        try:
+            yield
+        finally:
+            disposable.Dispose()
