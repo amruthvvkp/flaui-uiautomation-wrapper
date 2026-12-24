@@ -6,6 +6,8 @@ from typing import Any, Dict, List
 import arrow
 from System import DateTime as CSDateTime, TimeSpan  # pyright: ignore[reportMissingImports]
 
+from flaui.lib.exceptions import handle_csharp_exceptions
+
 
 class TypeCast:
     """A class that provides methods to convert C# objects to Python objects"""
@@ -29,6 +31,7 @@ class TypeCast:
         return raw if isinstance(raw, dict) else {_.Key: _.Value for _ in raw.GetEnumerator()}
 
     @staticmethod
+    @handle_csharp_exceptions
     def cs_timespan(value: int) -> Any:
         """Converts a Python time milliseconds value to C# TimeSpan object
 
@@ -41,6 +44,7 @@ class TypeCast:
         return TimeSpan.FromMilliseconds(value)
 
     @staticmethod
+    @handle_csharp_exceptions
     def cs_datetime(date: date) -> CSDateTime:
         """Parses Python date as C# Datetime object
 

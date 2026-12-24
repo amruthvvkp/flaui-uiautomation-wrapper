@@ -4,6 +4,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, ValidationInfo
 
+from flaui.lib.exceptions import handle_csharp_exceptions
+
 
 class IdentifierBase(BaseModel):
     """Thin Python wrapper around a C# FlaUI identifier.
@@ -33,6 +35,7 @@ class IdentifierBase(BaseModel):
         return v
 
     @property
+    @handle_csharp_exceptions
     def id(self) -> int:
         """Return the native identifier id.
 
@@ -41,6 +44,7 @@ class IdentifierBase(BaseModel):
         return self.raw.Id
 
     @property
+    @handle_csharp_exceptions
     def name(self) -> str:
         """Return the readable identifier name.
 
