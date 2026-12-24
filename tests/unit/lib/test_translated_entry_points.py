@@ -212,7 +212,7 @@ def test_automation_pattern_translates(attr: str) -> None:
 
 def test_property_condition_members_translate() -> None:
     """E-5: ``PropertyCondition`` members translate C# errors."""
-    for attr in ("Property", "PropertyConditionFlags", "Value"):
+    for attr in ("property", "property_condition_flags", "value"):
         cond = PropertyCondition.model_construct(cs_condition=_raises_on_attr(attr))
         with pytest.raises(ElementNotAvailableException):
             getattr(cond, attr)

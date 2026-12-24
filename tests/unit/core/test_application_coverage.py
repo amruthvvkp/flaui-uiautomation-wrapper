@@ -14,6 +14,7 @@ import pytest
 
 from flaui.core.application import Application, _coerce_cs_automation
 from flaui.core.automation_base import AutomationBase as PyAutomationBase
+from System import TimeSpan  # pyright: ignore
 
 
 def _app_with_mock() -> tuple[Application, MagicMock]:
@@ -62,7 +63,7 @@ def test_property_delegation_reads_backing_object() -> None:
     fake.HasExited = False
     fake.MainWindowHandle = 99
     fake.ExitCode = 0
-    fake.CloseTimeout = 2000
+    fake.CloseTimeout = TimeSpan.FromMilliseconds(2000)
 
     assert app.name == "notepad"
     assert app.process_id == 4321
@@ -77,7 +78,18 @@ def test_close_timeout_setter_writes_through() -> None:
     """Assigning ``close_timeout`` writes the value onto the C# object."""
     app, fake = _app_with_mock()
     app.close_timeout = 5000
-    assert fake.CloseTimeout == 5000
+    assert fake.CloseTimeout == TimeSpan.FromMilliseconds(5000)
+
+
+def test_close_timeout_round_trips_on_a_real_application() -> None:
+    """The real C# ``Application`` needs a ``TimeSpan``, which a mock would not enforce."""
+    from FlaUI.Core import Application as CSApplication  # pyright: ignore
+    from System.Diagnostics import Process  # pyright: ignore
+
+    app = Application()
+    app.raw_application = CSApplication(Process.GetCurrentProcess())
+    app.close_timeout = 1500
+    assert app.close_timeout == 1500
 
 
 # --------------------------------------------------------------------------- #

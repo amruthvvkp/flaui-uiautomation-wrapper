@@ -5,6 +5,7 @@ It contains methods to launch, attach, kill, dispose, and close an application. 
 
 from __future__ import annotations
 
+from datetime import timedelta
 import logging
 import os
 import time
@@ -165,18 +166,18 @@ class Application:
     def close_timeout(self) -> int:
         """The timeout to wait to close an application gracefully.
 
-        :return: Timeout value
+        :return: Timeout in milliseconds
         """
-        return self.raw_application.CloseTimeout
+        return TypeCast.py_timespan_ms(self.raw_application.CloseTimeout)
 
     @close_timeout.setter
     @handle_csharp_exceptions
-    def close_timeout(self, value: int) -> None:
+    def close_timeout(self, value: Union[int, timedelta, Any]) -> None:
         """The timeout to wait to close an application gracefully.
 
-        :param value: Timeout value
+        :param value: Timeout in milliseconds (or a :class:`~datetime.timedelta` / raw C# ``TimeSpan``)
         """
-        self.raw_application.CloseTimeout = value
+        self.raw_application.CloseTimeout = TypeCast.cs_timespan(value)
 
     @handle_csharp_exceptions
     def get_all_top_level_windows(self, automation: Union[PyAutomationBase, Automation, Any]) -> List[Window]:

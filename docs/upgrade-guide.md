@@ -148,6 +148,7 @@ code that called C# members on the old return value needs the changes below.
 | `AutomationProperty.try_get_value()` | raw `(bool, value)` | `(bool, converted value)` | Enums, `Point`, `Rectangle` and elements are wrapped like `.value` |
 | `AutomationProperty.cast_to_py_wrapper` | left `AutomationElement` raw | wraps it as `AutomationElement` | Use `.raw_element` for the C# object |
 | `TextRange.get_attribute_value()` | raw value | converted like `AutomationProperty.value` | The "mixed" sentinel is still returned raw |
+| `Application.close_timeout` | raw `TimeSpan`; setting an `int` raised | `int` milliseconds | Also takes a `timedelta` or a raw `TimeSpan` |
 | `ComboBox.animation_duration` | raw `TimeSpan` | `int` milliseconds | Matches the setter; `.TotalMilliseconds` becomes the value itself |
 | `AutomationBase.transaction_timeout`, `connection_timeout` | raw `TimeSpan` | `int` milliseconds | Setters take milliseconds, a `timedelta` or a raw `TimeSpan` |
 | Event callbacks: `register_automation_event`, `register_property_changed_event` | raw `EventId` / `PropertyId` | `EventId` / `PropertyId` wrappers | `.Id` becomes `.id` |

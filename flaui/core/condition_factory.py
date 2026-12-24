@@ -184,6 +184,7 @@ class PropertyCondition(ConditionBase):
         return self.cs_condition.Value
 
     @property
+    @handle_csharp_exceptions
     def property(self) -> Any:  # pylint: disable=function-redefined
         """The property that should be checked.
 
