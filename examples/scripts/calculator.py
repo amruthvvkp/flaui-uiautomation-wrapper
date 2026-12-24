@@ -37,7 +37,7 @@ def main() -> None:
 
         display = window.find_first_descendant(cf.by_automation_id("CalculatorResults"))
         # The display's Name reads e.g. "Display is 42"; wait for the result to settle.
-        Retry.WhileFalse(lambda: display.name.endswith("42"), timeout=2000)
+        Retry.while_false(lambda: display.name.endswith("42"), timeout=2000)
         print(display.name)
         assert display.name.endswith("42"), display.name
     # Leaving the `with` block closes Calculator and disposes the automation.

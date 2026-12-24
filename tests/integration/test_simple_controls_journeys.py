@@ -92,14 +92,14 @@ class TestSimpleControlsJourneys:
 
         combo.expand()
         expect(combo).to_be_visible()
-        assert Retry.WhileFalse(lambda: combo.expand_collapse_state == ExpandCollapseState.Expanded, timeout=2000)
+        assert Retry.while_false(lambda: combo.expand_collapse_state == ExpandCollapseState.Expanded, timeout=2000)
         assert [item.text for item in combo.items] == ["Item 1", "Item 2", "Item 3"]
 
         assert combo.select(1).text == "Item 2"
         assert combo.selected_item.text == "Item 2"
         assert combo.select("Item 3").text == "Item 3"
         combo.collapse()
-        assert Retry.WhileFalse(lambda: combo.expand_collapse_state == ExpandCollapseState.Collapsed, timeout=2000)
+        assert Retry.while_false(lambda: combo.expand_collapse_state == ExpandCollapseState.Collapsed, timeout=2000)
         assert combo.value == "Item 3"
 
         combo.editable_text = "Custom entry"
@@ -121,21 +121,21 @@ class TestSimpleControlsJourneys:
         # Tab moves focus off the text box.
         Keyboard.type_key(VirtualKeyShort.TAB)
         Wait.until_input_is_processed()
-        assert Retry.WhileFalse(lambda: not automation.compare(automation.focused_element(), text_box), timeout=2000)
+        assert Retry.while_false(lambda: not automation.compare(automation.focused_element(), text_box), timeout=2000)
 
         # Space toggles the focused check box.
         check_box = page.test_check_box
         check_box.focus()
         Keyboard.type_key(VirtualKeyShort.SPACE)
-        assert Retry.WhileFalse(lambda: check_box.toggle_state == ToggleState.On, timeout=2000)
+        assert Retry.while_false(lambda: check_box.toggle_state == ToggleState.On, timeout=2000)
         Keyboard.type_key(VirtualKeyShort.SPACE)
-        assert Retry.WhileFalse(lambda: check_box.toggle_state == ToggleState.Off, timeout=2000)
+        assert Retry.while_false(lambda: check_box.toggle_state == ToggleState.Off, timeout=2000)
 
         # Ctrl+Tab / Ctrl+Shift+Tab cycle the tab control.
         tab = journey_app.elements.tab
         with Keyboard.pressing([VirtualKeyShort.CONTROL]):
             Keyboard.type_key(VirtualKeyShort.TAB)
-        assert Retry.WhileFalse(lambda: tab.selected_tab_item_index == 1, timeout=2000)
+        assert Retry.while_false(lambda: tab.selected_tab_item_index == 1, timeout=2000)
         with Keyboard.pressing([VirtualKeyShort.CONTROL, VirtualKeyShort.SHIFT]):
             Keyboard.type_key(VirtualKeyShort.TAB)
-        assert Retry.WhileFalse(lambda: tab.selected_tab_item_index == 0, timeout=2000)
+        assert Retry.while_false(lambda: tab.selected_tab_item_index == 0, timeout=2000)

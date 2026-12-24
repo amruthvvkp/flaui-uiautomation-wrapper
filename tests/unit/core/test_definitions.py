@@ -212,6 +212,15 @@ class _FakeElement:
         self.delegate = delegate
         return object()
 
+    def UnregisterNotificationEventHandler(self, _handler: object) -> None:  # noqa: N802
+        """Accept the notification handler being removed."""
+
+    def UnregisterStructureChangedEventHandler(self, _handler: object) -> None:  # noqa: N802
+        """Accept the structure-changed handler being removed."""
+
+    def UnregisterTextEditTextChangedEventHandler(self, _handler: object) -> None:  # noqa: N802
+        """Accept the text-edit handler being removed."""
+
 
 @pytest.fixture(name="fake_element")
 def get_fake_element(monkeypatch: pytest.MonkeyPatch) -> _FakeElement:

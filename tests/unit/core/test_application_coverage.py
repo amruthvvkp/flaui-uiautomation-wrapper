@@ -14,13 +14,14 @@ import pytest
 
 from flaui.core.application import Application, _coerce_cs_automation
 from flaui.core.automation_base import AutomationBase as PyAutomationBase
+from System import TimeSpan  # pyright: ignore
 
 
 def _app_with_mock() -> tuple[Application, MagicMock]:
     """Return an ``Application`` whose backing C# object is a fresh ``MagicMock``."""
     app = Application()
     fake = MagicMock()
-    app._application = fake
+    app.raw_application = fake
     return app, fake
 
 
@@ -62,7 +63,7 @@ def test_property_delegation_reads_backing_object() -> None:
     fake.HasExited = False
     fake.MainWindowHandle = 99
     fake.ExitCode = 0
-    fake.CloseTimeout = 2000
+    fake.CloseTimeout = TimeSpan.FromMilliseconds(2000)
 
     assert app.name == "notepad"
     assert app.process_id == 4321
@@ -77,7 +78,18 @@ def test_close_timeout_setter_writes_through() -> None:
     """Assigning ``close_timeout`` writes the value onto the C# object."""
     app, fake = _app_with_mock()
     app.close_timeout = 5000
-    assert fake.CloseTimeout == 5000
+    assert fake.CloseTimeout == TimeSpan.FromMilliseconds(5000)
+
+
+def test_close_timeout_round_trips_on_a_real_application() -> None:
+    """The real C# ``Application`` needs a ``TimeSpan``, which a mock would not enforce."""
+    from FlaUI.Core import Application as CSApplication  # pyright: ignore
+    from System.Diagnostics import Process  # pyright: ignore
+
+    app = Application()
+    app.raw_application = CSApplication(Process.GetCurrentProcess())
+    app.close_timeout = 1500
+    assert app.close_timeout == 1500
 
 
 # --------------------------------------------------------------------------- #
@@ -93,7 +105,7 @@ def test_launch_rebinds_to_launched_process() -> None:
     app.launch("notepad.exe", "arg")
 
     fake.Launch.assert_called_once_with("notepad.exe", "arg")
-    assert app._application is launched
+    assert app.raw_application is launched
 
 
 def test_launch_falls_back_to_attach_or_launch_when_unbound() -> None:
@@ -108,7 +120,7 @@ def test_launch_falls_back_to_attach_or_launch_when_unbound() -> None:
     app.launch("notepad.exe")
 
     launched.AttachOrLaunch.assert_called_once()
-    assert app._application is attached
+    assert app.raw_application is attached
 
 
 def test_launch_store_app_rebinds() -> None:
@@ -118,7 +130,7 @@ def test_launch_store_app_rebinds() -> None:
     fake.LaunchStoreApp.return_value = store
     app.launch_store_app("Some.App_id", "arg")
     fake.LaunchStoreApp.assert_called_once_with("Some.App_id", "arg")
-    assert app._application is store
+    assert app.raw_application is store
 
 
 def test_attach_rebinds() -> None:
@@ -128,7 +140,7 @@ def test_attach_rebinds() -> None:
     fake.Attach.return_value = attached
     app.attach(1234)
     fake.Attach.assert_called_once_with(1234)
-    assert app._application is attached
+    assert app.raw_application is attached
 
 
 def test_attach_or_launch_rebinds() -> None:
@@ -138,7 +150,7 @@ def test_attach_or_launch_rebinds() -> None:
     fake.AttachOrLaunch.return_value = bound
     app.attach_or_launch("notepad.exe")
     fake.AttachOrLaunch.assert_called_once()
-    assert app._application is bound
+    assert app.raw_application is bound
 
 
 def test_kill_dispose_close_delegate() -> None:

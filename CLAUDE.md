@@ -293,6 +293,17 @@ def find_all_children(self, condition: Optional[PropertyCondition] = None) -> Li
             for _ in self.raw_element.FindAllChildren(condition.cs_condition)]
 ```
 
+### Timeouts, holder fields and renames
+
+- **Units.** Timeouts are **milliseconds** (`Retry.*`, `Application.wait_*(timeout=)`, `Automation(timeout=)`,
+  `TypeCast.cs_timespan`). The `Wait` helpers are the exception and take **seconds**; their parameters end in
+  `_secs` (`timeout_in_secs`). `Keyboard` and `Touch` have no `post_wait`; it is for mouse and element input only.
+- **Holder fields.** `raw_<thing>` is the stored C# reference (`raw_element`, `raw_application`,
+  `raw_cache_request`, `raw_condition_factory`, `raw_value`); `cs_object` is a computed "give me the C# value"
+  property on `Point`/`Rectangle`/`CaptureSettings`.
+- **Renames.** Rename outright, update every caller, test, doc and example, and record the change in the "Changes since
+  the 1.0 betas" table in `docs/upgrade-guide.md`. Add no deprecated aliases for names that only shipped in pre-releases.
+
 ### Type conversion utilities
 
 `flaui/lib/collections.py` provides helpers for crossing the boundary:
@@ -371,20 +382,20 @@ class ElementModel(BaseModel):
 ```
 
 **System.Drawing wrappers** — accept either a raw C# value or Python coordinates, expose
-`cs_object` to hand back to C# (`flaui/lib/system/drawing.py`):
+`raw_value` to hand back to C# (`flaui/lib/system/drawing.py`):
 
 ```python
 class Point(BaseModel):
     """Python wrapper for System.Drawing.Point."""
     model_config = ConfigDict(arbitrary_types_allowed=True)
-    raw_value: Optional[CSPoint] = None
-    x: Optional[int] = None
-    y: Optional[int] = None
+    raw_value: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]
 
-    @property
-    def cs_object(self) -> CSPoint:
-        """Return the underlying C# Point."""
-        return self.raw_value if self.raw_value is not None else CSPoint(self.x, self.y)
+    def __init__(self, raw_value=None, *, x=None, y=None) -> None:
+        """Create a point from x and y, or from a value to convert."""
+
+
+Point(x=10, y=20)
+Point(raw_value=(10, 20))
 ```
 
 Benefits: IDE autocomplete, runtime validation before interop, clear Python error messages, and
@@ -445,6 +456,11 @@ use the C# type (`System.DateTime`) even though Python's `datetime` exists for e
 2. **Pydantic for all models.** Use `BaseModel` with field validators for validation and type
    safety.
 3. **Decorate interop.** Every method/property that touches C# uses `@handle_csharp_exceptions`.
+   Exemptions: the value-type wrappers in `flaui/lib/system/drawing.py` (`Color`, `Point`, `Size`,
+   `Rectangle`: `System.Drawing` operations that cannot raise UIA errors, and the decorator would cost a
+   call on every coordinate read) and the bootstrap helpers `enable_csharp_logging`,
+   `disable_csharp_logging` and `setup_pythonnet_bridge` (they log on purpose rather than raise, and the
+   bridge runs before the exception types can be imported).
 4. **Convert types at the boundary.** Wrap C# return types (`Rectangle`, enums, collections) in
    their Python equivalents.
 5. **Docstrings.** Sphinx/reST style — a one-line imperative summary, then `:param:`, `:return:`,
@@ -515,8 +531,7 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   `flaui-uiautomation-wrapper-ci`) owns the fast gates and release plumbing: Ruff + Interrogate
   linting, the strict Zensical docs build, a hosted smoke suite (unit + identifier tests) on every
   Python 3.11–3.15 on `windows-2022` plus 3.11/3.15 on `windows-2025`, a clean wheel-install smoke
-  (`scripts/wheel_smoke.py`), package builds, and gated `deploy_testpypi` / `deploy_pypi` /
-  `deploy_docs` stages.
+  (`scripts/wheel_smoke.py`) and package builds. It publishes nothing.
 - **AppVeyor** ([`.appveyor.yml`](.appveyor.yml), checks `continuous-integration/appveyor/pr`
   and `/branch`) is the hosted Windows desktop UI gate on `Visual Studio 2026`. The gate is
   **trimmed**: the slow full UI suite only runs where it gates a merge — **pull requests and pushes
@@ -525,7 +540,12 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   pay for the full serial run. There is one job per Python 3.11–3.15; only the `FULL_UI` jobs
   (3.11, 3.12, 3.15) run the full suite, and 3.13/3.14 always run the unit subset. The 3.12 job
   also runs the wheel smoke with the WPF/WinForms apps on UIA2/UIA3.
-- **GitHub Actions** is kept for CodeQL/labeling only; other workflows are manual-only stubs.
+- **GitHub Actions** owns publishing: betas on every `master` merge (`release-beta.yml` →
+  `publish-pypi.yml`), PR dev builds to TestPyPI (`publish-testpypi.yml`), stable releases, and the
+  versioned docs, plus CodeQL and labeling. `docs.yml` deploys the docs with mike to the `gh-pages`
+  branch (push to `master` → `dev`/`latest`; stable release published → `MAJOR.MINOR`/`stable` +
+  default; prereleases skipped; `workflow_dispatch` for backfills). Pages Source must be "Deploy from
+  a branch" → `gh-pages` / root (one-time manual step).
 
 Both runners drive tests with `uv run … pytest` on 64-bit CPython. Azure cancels stale PR runs via
 `pr.autoCancel: true`; AppVeyor relies on the project-level **Rolling builds** setting (not a yaml
@@ -545,7 +565,7 @@ Full procedural detail (scripts, artifacts, caching, deployment variables) lives
   existing `typing`-style code does not need rewriting.
 - The docs site is built with **Zensical** (configured by `zensical.toml`), with API reference
   generated by **mkdocstrings**.
-  - Build: `uv run python scripts/extract_versions.py && uv run python scripts/build_changelog.py && uv run zensical build -f zensical.toml`
+  - Build: `uv run python scripts/extract_versions.py && uv run python scripts/build_changelog.py && uv run --group docs python scripts/build_llms_txt.py && uv run zensical build -f zensical.toml`
   - Strict build (CI gate, catches broken nav/links): `uv run zensical build --strict -f zensical.toml`
   - Preview: `uv run zensical serve -f zensical.toml`
 - Update docs when adding or changing APIs: Basics for simple flows, Advanced for deep detail, API
@@ -558,6 +578,13 @@ Full procedural detail (scripts, artifacts, caching, deployment variables) lives
   `check_paths = true`, so the strict build fails if a section disappears. C# tabs stay inline.
 - Regenerate `docs/_includes/flaui_versions.md` with `scripts/extract_versions.py` whenever
   `flaui/bin/Version.md` changes.
+- `docs/llms.txt` and `docs/llms-full.txt` are generated at build time by `scripts/build_llms_txt.py`
+  (from the `nav`, the `examples/` snippets and the docstrings; gitignored). Zensical copies them to
+  the site root. Never edit or commit them by hand.
+- The agent skills live in `plugins/flaui/skills/` and ship as a Claude Code and Codex plugin
+  (`.claude-plugin/`, `.agents/plugins/`, `plugins/flaui/.claude-plugin/`, `plugins/flaui/.codex-plugin/`).
+  Their Python snippets must be verbatim excerpts of `examples/`, and both plugin manifests carry the
+  package version; `tests/unit/test_agent_plugin.py` enforces both. See `docs/ai-agents.md`.
 - `docs/changelog.md` is generated at build time by `scripts/build_changelog.py` (live GitHub
   Releases fetch, gitignored, build-safe offline) — never edit or commit it by hand.
 - Follow the Agentic Guidelines for LLM/system-prompt instructions; keep `AGENTS.md` aligned with

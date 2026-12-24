@@ -89,7 +89,7 @@ def run_combo(uia: UIAutomationTypes, app_name: str, iterations: int) -> dict[st
         window = automation.application.get_main_window(automation)
         cf = automation.cf
         cs_window = window.raw_element
-        cs_cf = cf.raw_cf if hasattr(cf, "raw_cf") else automation.cs_automation.ConditionFactory
+        cs_cf = cf.raw_condition_factory
 
         # Simple Controls is the default tab in both apps, so these controls are on screen.
         # Both controls exist in both apps (WinForms has no "InvokableButton").

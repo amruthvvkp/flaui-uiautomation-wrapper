@@ -61,7 +61,7 @@ def run_combo(uia: UIAutomationTypes, app_name: str, iterations: int) -> dict[st
         automation.application.wait_while_main_handle_is_missing(5000)
         window = automation.application.get_main_window(automation)
         deadline = time.monotonic() + 15
-        while window.raw_element.FindFirstDescendant(window.condition_factory.raw_cf.ByAutomationId("TextBox")) is None:
+        while window.raw_element.FindFirstDescendant(window.condition_factory.raw_condition_factory.ByAutomationId("TextBox")) is None:
             if time.monotonic() > deadline:
                 raise RuntimeError(f"{uia.name}_{app_name}: TextBox never appeared")
             time.sleep(0.25)

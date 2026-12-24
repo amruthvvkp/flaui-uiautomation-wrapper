@@ -12,12 +12,12 @@ created when this module is imported. See the *Configuration & logging* guide fo
 | ``FLAUI_BIN_HOME`` | :attr:`Settings.BIN_HOME` | the package's bundled ``flaui/bin`` |
 """
 
-from enum import Enum
 from pathlib import Path
 from typing import Optional
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 #: Directory holding the FlaUI assemblies that ship inside the wheel.
 DEFAULT_BIN_HOME: Path = Path(__file__).parent.parent.parent.joinpath("flaui", "bin")
@@ -64,11 +64,3 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-
-
-class VideoRecordingMode(Enum):
-    """Defines how videos should be recorded for the tests."""
-
-    NONE = None
-    ONEPERTEST = "OnePerTest"
-    ONEPERFIXTURE = "OnePerFixture"

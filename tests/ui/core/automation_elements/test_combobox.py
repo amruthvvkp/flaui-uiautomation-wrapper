@@ -6,6 +6,7 @@ from dirty_equals import HasAttributes, IsFalseLike
 from flaui.core.automation_elements import ComboBox
 from flaui.core.definitions import ExpandCollapseState
 from flaui.core.tools import Retry
+from flaui.lib.exceptions import ElementNotFound
 import pytest
 
 from tests.test_utilities.elements.winforms_application import WinFormsApplicationElements
@@ -22,6 +23,8 @@ from tests.test_utilities.elements.wpf_application import WPFApplicationElements
 # A WPF drop-down also closes as soon as its window loses activation, and the four matrix apps
 # overlap on screen, so the fixtures bring this combo's window to the foreground first.
 _ANIMATION_WAIT_MS = 2000
+
+
 @pytest.mark.platform_limitation
 class TestComboBoxElements:
     """Tests for the Combobox class."""
@@ -78,11 +81,21 @@ class TestComboBoxElements:
             combobox.select("Item 2")
             assert combobox.selected_item == HasAttributes(text="Item 2"), "Selected item text is not correct."
 
+    def test_select_missing_index_raises(
+        self, test_application: WinFormsApplicationElements | WPFApplicationElements
+    ) -> None:
+        """Selecting an index that isn't there raises ``ElementNotFound``, on WinForms as well.
+
+        :param test_application: Test application elements.
+        """
+        with pytest.raises(ElementNotFound, match="No combo box item at index 99"):
+            test_application.simple_controls_tab.non_editable_combo_box.select(99)
+
     def test_expand_collapse(self, editable_combo_box: ComboBox, non_editable_combo_box: ComboBox) -> None:
         """Tests the expand and collapse methods."""
         for combobox in [editable_combo_box, non_editable_combo_box]:
             combobox.expand()
-            Retry.WhileFalse(
+            Retry.while_false(
                 lambda c=combobox: c.expand_collapse_state == ExpandCollapseState.Expanded,
                 timeout=_ANIMATION_WAIT_MS,
             )
@@ -90,7 +103,7 @@ class TestComboBoxElements:
                 "Combobox not expanded."
             )
             combobox.collapse()
-            Retry.WhileFalse(
+            Retry.while_false(
                 lambda c=combobox: c.expand_collapse_state == ExpandCollapseState.Collapsed,
                 timeout=_ANIMATION_WAIT_MS,
             )
@@ -115,9 +128,15 @@ class TestComboBoxElements:
         """
         try:
             item = non_editable_combo_box.items[item_index]
-            Retry.WhileFalse(lambda: not item.is_offscreen, timeout=_ANIMATION_WAIT_MS)
-            assert item == HasAttributes(is_offscreen=IsFalseLike), (
-                "Combobox item is offscreen."
-            )
+            Retry.while_false(lambda: not item.is_offscreen, timeout=_ANIMATION_WAIT_MS)
+            assert item == HasAttributes(is_offscreen=IsFalseLike), "Combobox item is offscreen."
         finally:
             non_editable_combo_box.collapse()
+
+    def test_animation_duration_is_int_milliseconds(self, non_editable_combo_box: ComboBox) -> None:
+        """``animation_duration`` reads as int milliseconds and round-trips through its setter."""
+        original = non_editable_combo_box.animation_duration
+        assert isinstance(original, int)
+        non_editable_combo_box.animation_duration = 150
+        assert non_editable_combo_box.animation_duration == 150
+        non_editable_combo_box.animation_duration = original

@@ -90,7 +90,7 @@ def test_button(window: Window, cf: ConditionFactory) -> None:
     button.invoke()  # Invoke pattern: no mouse movement, works when the window is in the background
     # --8<-- [end:button]
     # The test app renames the button once the invoke is processed.
-    assert Retry.WhileFalse(lambda: button.name == "Invoked!", timeout=2000)
+    assert Retry.while_false(lambda: button.name == "Invoked!", timeout=2000)
 
 
 @pytest.mark.usefixtures("simple_controls")

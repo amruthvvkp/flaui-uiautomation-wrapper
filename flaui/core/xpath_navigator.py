@@ -27,6 +27,7 @@ class AutomationElementXPathNavigator(BaseModel):
     raw_navigator: Any = Field(..., description="The underlying C# AutomationElementXPathNavigator object")
 
     @classmethod
+    @handle_csharp_exceptions
     def from_element(cls, element: "AutomationElement") -> "AutomationElementXPathNavigator":
         """Create a navigator rooted at the given element.
 

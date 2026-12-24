@@ -188,13 +188,13 @@ class TestRectangle:
         assert (rectangle.x, rectangle.y, rectangle.width, rectangle.height) == (10, 20, 30, 40)
 
     def test_intersect_overlap(self) -> None:
-        """``interset`` returns the overlapping region of two rectangles."""
-        result = Rectangle(raw_value=[10, 20, 30, 40]).interset(Rectangle(raw_value=[15, 25, 30, 40]))
+        """``intersect`` returns the overlapping region of two rectangles."""
+        result = Rectangle(raw_value=[10, 20, 30, 40]).intersect(Rectangle(raw_value=[15, 25, 30, 40]))
         assert result == Rectangle(raw_value=[15, 25, 25, 35])
 
     def test_intersect_no_overlap_is_empty(self) -> None:
         """Non-overlapping rectangles intersect to an empty rectangle."""
-        result = Rectangle(raw_value=[0, 0, 5, 5]).interset(Rectangle(raw_value=[100, 100, 5, 5]))
+        result = Rectangle(raw_value=[0, 0, 5, 5]).intersect(Rectangle(raw_value=[100, 100, 5, 5]))
         assert result.is_empty is True
 
     def test_intersects_with(self) -> None:

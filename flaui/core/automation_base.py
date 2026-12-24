@@ -2,19 +2,22 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 import logging
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 from flaui.core.automation_type import AutomationType
 from flaui.core.condition_factory import ConditionFactory
 from flaui.core.definitions import CoalesceEventsOptions, ConnectionRecoveryBehaviorOptions, to_cs_enum, to_python_enum
+from flaui.lib.collections import TypeCast
 from flaui.lib.exceptions import handle_csharp_exceptions
 from flaui.lib.system.drawing import Point
 
 if TYPE_CHECKING:
     from flaui.core.automation_elements import AutomationElement
+    from flaui.core.event_handlers import EventRegistration
     from flaui.core.overlay import OverlayManager
 
 logger = logging.getLogger(__name__)
@@ -63,7 +66,7 @@ class AutomationBase(BaseModel):
     @handle_csharp_exceptions
     def condition_factory(self) -> ConditionFactory:
         """Return a Python wrapper around the C# ConditionFactory."""
-        return ConditionFactory(raw_cf=self.raw_automation.ConditionFactory)
+        return ConditionFactory(raw_condition_factory=self.raw_automation.ConditionFactory)
 
     @property
     @handle_csharp_exceptions
@@ -99,27 +102,39 @@ class AutomationBase(BaseModel):
 
     @property
     @handle_csharp_exceptions
-    def transaction_timeout(self) -> Any:
-        """Get the C# transaction timeout (TimeSpan)."""
-        return self.raw_automation.TransactionTimeout
+    def transaction_timeout(self) -> int:
+        """Get the transaction timeout.
+
+        :return: The timeout in milliseconds.
+        """
+        return TypeCast.py_timespan_ms(self.raw_automation.TransactionTimeout)
 
     @transaction_timeout.setter
     @handle_csharp_exceptions
-    def transaction_timeout(self, value: Any) -> None:
-        """Set the C# transaction timeout (TimeSpan)."""
-        self.raw_automation.TransactionTimeout = value
+    def transaction_timeout(self, value: Union[int, timedelta, Any]) -> None:
+        """Set the transaction timeout.
+
+        :param value: Milliseconds, a :class:`~datetime.timedelta`, or a raw C# ``TimeSpan``.
+        """
+        self.raw_automation.TransactionTimeout = TypeCast.cs_timespan(value)
 
     @property
     @handle_csharp_exceptions
-    def connection_timeout(self) -> Any:
-        """Get the C# connection timeout (TimeSpan)."""
-        return self.raw_automation.ConnectionTimeout
+    def connection_timeout(self) -> int:
+        """Get the connection timeout.
+
+        :return: The timeout in milliseconds.
+        """
+        return TypeCast.py_timespan_ms(self.raw_automation.ConnectionTimeout)
 
     @connection_timeout.setter
     @handle_csharp_exceptions
-    def connection_timeout(self, value: Any) -> None:
-        """Set the C# connection timeout (TimeSpan)."""
-        self.raw_automation.ConnectionTimeout = value
+    def connection_timeout(self, value: Union[int, timedelta, Any]) -> None:
+        """Set the connection timeout.
+
+        :param value: Milliseconds, a :class:`~datetime.timedelta`, or a raw C# ``TimeSpan``.
+        """
+        self.raw_automation.ConnectionTimeout = TypeCast.cs_timespan(value)
 
     @property
     @handle_csharp_exceptions
@@ -198,7 +213,7 @@ class AutomationBase(BaseModel):
         return PyAutomationElement(raw_element=raw)
 
     @handle_csharp_exceptions
-    def register_focus_changed_event(self, action: Any) -> Any:
+    def register_focus_changed_event(self, action: Callable[[AutomationElement], None]) -> EventRegistration:
         """Register a focus-changed handler.
 
         :param action: Callback ``(element) -> None`` invoked when focus changes.
@@ -239,7 +254,7 @@ class AutomationBase(BaseModel):
         self.raw_automation.UnregisterAllEvents()
 
     @handle_csharp_exceptions
-    def compare(self, element1: Any, element2: Any) -> bool:
+    def compare(self, element1: Union[AutomationElement, Any], element2: Union[AutomationElement, Any]) -> bool:
         """Return whether two elements refer to the same underlying UI element."""
         return self.raw_automation.Compare(
             self._to_cs_automation_element(element1),

@@ -117,49 +117,49 @@ class TestPropertyCondition:
     def test_and_wrapper_and_raw(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
         """``And`` accepts both a :class:`PropertyCondition` and a raw C# condition."""
         first, second = conditions
-        assert isinstance(first.And(second), PropertyCondition)
-        assert isinstance(first.And(second.cs_condition), PropertyCondition)
+        assert isinstance(first.and_(second), PropertyCondition)
+        assert isinstance(first.and_(second.cs_condition), PropertyCondition)
 
     def test_or_wrapper_and_raw(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
         """``Or`` accepts both a :class:`PropertyCondition` and a raw C# condition."""
         first, second = conditions
-        assert isinstance(first.Or(second), PropertyCondition)
-        assert isinstance(first.Or(second.cs_condition), PropertyCondition)
+        assert isinstance(first.or_(second), PropertyCondition)
+        assert isinstance(first.or_(second.cs_condition), PropertyCondition)
 
     def test_not_builds_and_not(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
-        """``Not`` builds ``self AND NOT other`` (regression: previously raised ``TypeError``)."""
+        """``and_`` with a negated operand builds ``self AND NOT other``."""
         first, second = conditions
-        combined = first.Not(second)
+        combined = first.and_(~second)
         assert isinstance(combined, PropertyCondition)
-        rendered = combined.ToString()
+        rendered = combined.to_string()
         assert "AND NOT" in rendered
 
     def test_not_accepts_raw_condition(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
         """``Not`` also accepts a raw C# condition for the negated operand."""
         first, second = conditions
-        assert isinstance(first.Not(second.cs_condition), PropertyCondition)
+        assert isinstance(first.and_(wrap_condition(second.cs_condition).not_()), PropertyCondition)
 
     def test_equals(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
         """``Equals`` compares condition equality (regression: previously raised ``AttributeError``)."""
         first, second = conditions
-        assert first.Equals(first) is True
-        assert first.Equals(second) is False
+        assert first.equals(first) is True
+        assert first.equals(second) is False
 
     def test_property_value_and_flags(self, condition_factory: ConditionFactory) -> None:
-        """``Property``, ``Value`` and ``PropertyConditionFlags`` expose the underlying condition data."""
+        """``property``, ``value`` and ``property_condition_flags`` expose the underlying condition data."""
         condition = condition_factory.by_name("OK")
-        assert condition.Property is not None
-        assert condition.Value == "OK"
-        assert isinstance(condition.PropertyConditionFlags, PropertyConditionFlags)
+        assert condition.property is not None
+        assert condition.value == "OK"
+        assert isinstance(condition.property_condition_flags, PropertyConditionFlags)
 
     def test_to_string(self, condition_factory: ConditionFactory) -> None:
-        """``ToString`` renders the condition as text."""
-        assert isinstance(condition_factory.by_name("OK").ToString(), str)
+        """``to_string`` renders the condition as text."""
+        assert isinstance(condition_factory.by_name("OK").to_string(), str)
 
     def test_str_matches_to_string(self, condition_factory: ConditionFactory) -> None:
         """``str(condition)`` returns the C# text form."""
         condition = condition_factory.by_name("OK")
-        assert str(condition) == condition.ToString()
+        assert str(condition) == condition.to_string()
 
 
 class TestPythonicCombinators:
@@ -171,9 +171,9 @@ class TestPythonicCombinators:
         return condition_factory.by_name("OK"), condition_factory.by_control_type(ControlType.Button)
 
     def test_and_method_and_operator_agree(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
-        """``a.and_(b)``, ``a & b`` and the legacy ``a.And(b)`` build the same :class:`AndCondition`."""
+        """``a.and_(b)``, ``a & b`` build the same :class:`AndCondition`."""
         first, second = conditions
-        for combined in (first.and_(second), first & second, first.And(second)):
+        for combined in (first.and_(second), first & second):
             assert isinstance(combined, AndCondition)
             assert isinstance(combined, PropertyCondition)  # backward-compatible type
             assert combined.child_count == 2
@@ -181,20 +181,20 @@ class TestPythonicCombinators:
             assert " AND " in str(combined)
 
     def test_or_method_and_operator_agree(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
-        """``a.or_(b)``, ``a | b`` and the legacy ``a.Or(b)`` build the same :class:`OrCondition`."""
+        """``a.or_(b)``, ``a | b`` build the same :class:`OrCondition`."""
         first, second = conditions
-        for combined in (first.or_(second), first | second, first.Or(second)):
+        for combined in (first.or_(second), first | second):
             assert isinstance(combined, OrCondition)
             assert combined.child_count == 2
             assert str(combined) == str(first.or_(second))
             assert " OR " in str(combined)
 
     def test_not_method_and_operator_agree(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
-        """``a.not_()``, ``~a`` and the parameterless legacy ``a.Not()`` negate ``a``."""
+        """``a.not_()``, ``~a`` negate ``a``."""
         first, _ = conditions
-        for negated in (first.not_(), ~first, first.Not()):
+        for negated in (first.not_(), ~first):
             assert isinstance(negated, NotCondition)
-            assert negated.condition.Equals(first)
+            assert negated.condition.equals(first)
             assert "NOT" in str(negated)
 
     def test_double_negation(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
@@ -204,14 +204,7 @@ class TestPythonicCombinators:
         assert isinstance(double, NotCondition)
         inner = double.condition
         assert isinstance(inner, NotCondition)
-        assert inner.condition.Equals(first)
-
-    def test_legacy_not_with_argument_is_and_not(self, conditions: tuple[PropertyCondition, PropertyCondition]) -> None:
-        """``a.Not(b)`` keeps its historical meaning, ``a & ~b``."""
-        first, second = conditions
-        legacy = first.Not(second)
-        assert isinstance(legacy, AndCondition)
-        assert str(legacy) == str(first & ~second)
+        assert inner.condition.equals(first)
 
     def test_operators_compose_with_precedence(
         self, condition_factory: ConditionFactory, conditions: tuple[PropertyCondition, PropertyCondition]
@@ -224,7 +217,7 @@ class TestPythonicCombinators:
         left, right = expression.conditions
         assert isinstance(left, AndCondition)
         assert isinstance(left.conditions[1], NotCondition)
-        assert right.Equals(third)
+        assert right.equals(third)
 
     def test_operators_accept_raw_csharp_conditions(
         self, conditions: tuple[PropertyCondition, PropertyCondition]
@@ -250,8 +243,8 @@ class TestPythonicCombinators:
         first, second = conditions
         children = (first & second).conditions
         assert [type(c) for c in children] == [PropertyCondition, PropertyCondition]
-        assert children[0].Equals(first)
-        assert children[1].Equals(second)
+        assert children[0].equals(first)
+        assert children[1].equals(second)
 
 
 class TestTrueFalseConditions:
@@ -265,8 +258,8 @@ class TestTrueFalseConditions:
         assert isinstance(condition, TrueCondition)
         assert isinstance(condition, BoolCondition)
         assert condition.boolean_value is True
-        assert condition.Equals(CSTrueCondition.Default)
-        assert TrueCondition.default().Equals(condition)
+        assert condition.equals(CSTrueCondition.Default)
+        assert TrueCondition.default().equals(condition)
 
     def test_false_condition(self) -> None:
         """``ConditionFactory.false_condition()`` wraps ``FalseCondition.Default``."""
@@ -275,8 +268,8 @@ class TestTrueFalseConditions:
         condition = ConditionFactory.false_condition()
         assert isinstance(condition, FalseCondition)
         assert condition.boolean_value is False
-        assert condition.Equals(CSFalseCondition.Default)
-        assert not condition.Equals(ConditionFactory.true_condition())
+        assert condition.equals(CSFalseCondition.Default)
+        assert not condition.equals(ConditionFactory.true_condition())
 
     def test_true_false_combine(self, condition_factory: ConditionFactory) -> None:
         """True/false conditions combine like any other condition."""

@@ -280,7 +280,7 @@ timeline next to the image.
   Automation patterns: they are fast, they work while the window is in the background, and
   nothing else on the desktop can interfere. Use the mouse and keyboard only when the app needs
   real input events.
-- **Never `sleep()` to wait for the UI.** Use `post_wait=` on input, `Retry.WhileFalse(...)` for
+- **Never `sleep()` to wait for the UI.** Use `post_wait=` on input, `Retry.while_false(...)` for
   a condition, or `expect(element).to_...()` for an assertion that waits. Each of these returns
   as soon as the UI is ready, and each fails with a clear message when it isn't.
 - **Assert on enums, not strings.** `assert checkbox.toggle_state == ToggleState.On` keeps working

@@ -75,14 +75,14 @@ def test_main_window_timeout() -> None:
 def test_uia3_timeouts(automation: Automation) -> None:
     """Read and change the C# UIA3 transaction and connection timeouts."""
     # --8<-- [start:uia_timeouts]
-    from System import TimeSpan
+    from datetime import timedelta
 
     base = automation.automation_base  # UIA3 only: UIA2 raises NotSupportedByFrameworkException
-    print(base.transaction_timeout, base.connection_timeout)  # 00:00:20 00:00:02 by default
-    base.transaction_timeout = TimeSpan.FromSeconds(30)
+    print(base.transaction_timeout, base.connection_timeout)  # 20000 2000 (milliseconds) by default
+    base.transaction_timeout = timedelta(seconds=30)  # or 30000; a raw TimeSpan works too
     # --8<-- [end:uia_timeouts]
-    assert base.transaction_timeout.TotalSeconds == 30
-    base.transaction_timeout = TimeSpan.FromSeconds(20)
+    assert base.transaction_timeout == 30000
+    base.transaction_timeout = 20000
 
 
 def test_mouse_speed() -> None:

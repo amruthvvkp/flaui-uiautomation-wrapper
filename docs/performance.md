@@ -206,7 +206,8 @@ elements:
 - **cached**: the same calls with a `CacheRequest` (`TreeScope.Element`) active for the five
   properties, so `FindAll` returns them along with each element.
 - **cached subtree**: fetches the window once under a `TreeScope.Subtree` request, then walks
-  `cached_children`. One UIA call returns the whole tree.
+  `cached_children`. One UIA call returns the whole tree. Set `automation_element_mode` to
+  `AutomationElementMode.Full` if you also need to act on those elements.
 - **raw C#**: the same calls made directly on the FlaUI objects.
 - **pywinauto `uia`**: `descendants()`, then reads from `element_info`.
 - **comtypes**: pywinauto's own `IUIAutomation` called directly, in two forms: `FindAll` with
@@ -243,8 +244,8 @@ What the numbers say:
 
 What would make snapshots faster (not changed in this benchmark):
 
-- A helper that runs the cached-subtree walk and returns plain Python data. Today, `cached_children`
-  returns raw C# objects that you wrap yourself.
+- A helper that runs the cached-subtree walk and returns plain Python data. Today you walk
+  `cached_children` yourself.
 - A `TreeScope.Subtree` cache with a narrow `tree_filter`, such as only enabled controls or only
   on-screen ones, so fewer elements cross the process boundary.
 

@@ -17,7 +17,7 @@ class TestRetry:
         start_time = time.time()
 
         # Condition is true for 1 second, then becomes false
-        result = Retry.WhileTrue(
+        result = Retry.while_true(
             lambda: time.time() - start_time < 1.0,
             timeout=2000,  # 2 seconds timeout
             throw_on_timeout=False,
@@ -35,7 +35,7 @@ class TestRetry:
         start_time = time.time()
 
         # Condition is true for 4 seconds, but timeout is 1 second
-        result = Retry.WhileTrue(
+        result = Retry.while_true(
             lambda: time.time() - start_time < 4.0,
             timeout=1000,  # 1 second timeout
             throw_on_timeout=False,
@@ -53,7 +53,7 @@ class TestRetry:
         start_time = time.time()
 
         with pytest.raises(TimeoutError):
-            Retry.WhileTrue(lambda: time.time() - start_time < 4.0, timeout=1000, throw_on_timeout=True)
+            Retry.while_true(lambda: time.time() - start_time < 4.0, timeout=1000, throw_on_timeout=True)
 
     def test_retry_while_true_throws_on_exception(self) -> None:
         """Test Retry.while_true throws exceptions when not ignored.
@@ -61,7 +61,7 @@ class TestRetry:
         Ported from RetryTests.cs::RetryWhileTrueThrowsOnException
         """
         with pytest.raises(ValueError):
-            Retry.WhileTrue(
+            Retry.while_true(
                 lambda: (_ for _ in ()).throw(ValueError("Test error")),
                 timeout=1000,
                 throw_on_timeout=True,
@@ -84,7 +84,7 @@ class TestRetry:
                 raise ValueError("Test exception")
             return False
 
-        result = Retry.WhileTrue(condition_with_exception, timeout=2000, throw_on_timeout=True, ignore_exception=True)
+        result = Retry.while_true(condition_with_exception, timeout=2000, throw_on_timeout=True, ignore_exception=True)
 
         assert exception_count[0] > 0, "Should have encountered exceptions"
         elapsed = time.time() - start_time
@@ -99,7 +99,7 @@ class TestRetry:
         start_time = time.time()
 
         # Condition is false for 1 second, then becomes true
-        result = Retry.WhileFalse(lambda: time.time() - start_time > 1.0, timeout=2000, throw_on_timeout=False)
+        result = Retry.while_false(lambda: time.time() - start_time > 1.0, timeout=2000, throw_on_timeout=False)
 
         elapsed = time.time() - start_time
         assert elapsed >= 1.0, "Should have waited at least 1 second"
@@ -113,7 +113,7 @@ class TestRetry:
         start_time = time.time()
 
         # Condition is false for 4 seconds, but timeout is 1 second
-        result = Retry.WhileFalse(lambda: time.time() - start_time > 4.0, timeout=1000, throw_on_timeout=False)
+        result = Retry.while_false(lambda: time.time() - start_time > 4.0, timeout=1000, throw_on_timeout=False)
 
         elapsed = time.time() - start_time
         assert elapsed >= 1.0, "Should have waited at least 1 second"
@@ -135,7 +135,7 @@ class TestRetry:
                 raise ValueError("Temporary error")
             return "Success"
 
-        result = Retry.WhileException(func_with_temporary_exception, timeout=2000)
+        result = Retry.while_exception(func_with_temporary_exception, timeout=2000)
 
         assert exception_count[0] > 0, "Should have encountered exceptions"
         elapsed = time.time() - start_time
@@ -160,7 +160,7 @@ class TestRetry:
             return "FoundElement"
 
         # Retry.find does not exist; emulate with WhileNotNull pattern
-        result = Retry.WhileNull(find_element, timeout=2000, interval=100)
+        result = Retry.while_null(find_element, timeout=2000, interval=100)
 
         assert result == "FoundElement"
         assert counter[0] > 5, "Should have retried multiple times"
@@ -172,7 +172,7 @@ class TestRetry:
             """Function that always returns None."""
             return None
 
-        result = Retry.WhileNull(
+        result = Retry.while_null(
             find_never_succeeds,
             timeout=500,  # Short timeout
             interval=100,
@@ -190,7 +190,7 @@ class TestRetry:
             attempt_count[0] += 1
             return time.time() - start_time < 0.5
 
-        Retry.WhileTrue(
+        Retry.while_true(
             counting_condition,
             timeout=1000,
             interval=200,  # 200ms between attempts
@@ -210,7 +210,7 @@ class TestRetry:
                 return "NotNone"
             return None
 
-        result = Retry.WhileNotNull(returns_none_after_delay, timeout=1000, throw_on_timeout=False)
+        result = Retry.while_not_null(returns_none_after_delay, timeout=1000, throw_on_timeout=False)
 
         elapsed = time.time() - start_time
         assert elapsed >= 0.5, "Should have waited at least 0.5 seconds"
@@ -226,7 +226,7 @@ class TestRetry:
                 return None
             return "Found"
 
-        result = Retry.WhileNull(returns_value_after_delay, timeout=1000, throw_on_timeout=False)
+        result = Retry.while_null(returns_value_after_delay, timeout=1000, throw_on_timeout=False)
 
         elapsed = time.time() - start_time
         assert elapsed >= 0.5, "Should have waited at least 0.5 seconds"

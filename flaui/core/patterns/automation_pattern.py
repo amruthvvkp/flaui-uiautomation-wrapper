@@ -11,6 +11,7 @@ from typing import Any, Generic, Optional, Tuple, Type, TypeVar
 from pydantic import BaseModel, ConfigDict, Field
 
 from flaui.core.patterns.pattern_base import PatternBase
+from flaui.lib.exceptions import handle_csharp_exceptions
 
 TPattern = TypeVar("TPattern", bound=PatternBase)
 
@@ -24,6 +25,7 @@ class AutomationPattern(BaseModel, Generic[TPattern]):
     pattern_type: Type[TPattern] = Field(..., description="Python wrapper class used to wrap the native pattern")
 
     @property
+    @handle_csharp_exceptions
     def is_supported(self) -> bool:
         """Return whether the element supports this pattern.
 
@@ -32,6 +34,7 @@ class AutomationPattern(BaseModel, Generic[TPattern]):
         return self.raw_automation_pattern.IsSupported
 
     @property
+    @handle_csharp_exceptions
     def pattern(self) -> TPattern:
         """Return the wrapped pattern, raising if the pattern is not supported.
 
@@ -41,6 +44,7 @@ class AutomationPattern(BaseModel, Generic[TPattern]):
         return self.pattern_type(raw_pattern=self.raw_automation_pattern.Pattern)
 
     @property
+    @handle_csharp_exceptions
     def pattern_or_default(self) -> Optional[TPattern]:
         """Return the wrapped pattern, or ``None`` if the pattern is not supported.
 

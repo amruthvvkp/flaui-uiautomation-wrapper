@@ -40,7 +40,7 @@ def test_use_the_map(app: TestAppMap) -> None:
     try:
         assert headers == ["Key", "Value"]
         assert app.simple.name_box.text == "Ada Lovelace"  # back on Simple Controls, found afresh
-        assert Retry.WhileFalse(lambda: app.simple.invoke_button.name == "Invoked!", timeout=2000)
+        assert Retry.while_false(lambda: app.simple.invoke_button.name == "Invoked!", timeout=2000)
     finally:
         if app.simple.accept_terms.toggle_state == ToggleState.On:
             app.simple.accept_terms.toggle()

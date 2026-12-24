@@ -7,8 +7,6 @@ from FlaUI.Core.Identifiers import PatternId, PropertyId  # type: ignore
 
 from flaui.core.cache_request import CacheRequest
 from flaui.core.definitions import AutomationElementMode, TreeScope
-from flaui.lib.enums import UIAutomationTypes
-from flaui.modules.automation import Automation
 
 
 class TestConstruction:
@@ -18,22 +16,13 @@ class TestConstruction:
         """Passing nothing builds a fresh C# ``CacheRequest``."""
         cache_request = CacheRequest()
 
-        assert isinstance(cache_request._cs_instance, CSCacheRequest)
+        assert isinstance(cache_request.raw_cache_request, CSCacheRequest)
 
     def test_wraps_existing_cs_instance(self) -> None:
         """An existing C# instance is stored as-is."""
         cs_instance = CSCacheRequest()
 
-        assert CacheRequest(_cs_instance=cs_instance)._cs_instance is cs_instance
-
-    def test_construct_from_automation(self) -> None:
-        """An ``Automation`` wrapper falls back to a default C# ``CacheRequest``."""
-        automation = Automation(UIAutomationTypes.UIA3)
-        try:
-            cache_request = CacheRequest(_cs_instance=automation)
-            assert isinstance(cache_request._cs_instance, CSCacheRequest)
-        finally:
-            automation.cs_automation.Dispose()
+        assert CacheRequest(raw_cache_request=cs_instance).raw_cache_request is cs_instance
 
 
 class TestProperties:
@@ -88,8 +77,8 @@ class TestProperties:
         cache_request.add(PatternId(10000, "Invoke", None))
         cache_request.add(PyPatternId(raw=PatternId(10002, "Value", None)))
 
-        assert sorted(p.Id for p in cache_request.properties) == [30005, 30011]
-        assert sorted(p.Id for p in cache_request.patterns) == [10000, 10002]
+        assert sorted(p.id for p in cache_request.properties) == [30005, 30011]
+        assert sorted(p.id for p in cache_request.patterns) == [10000, 10002]
 
 
 class TestCachingLifecycle:
@@ -119,11 +108,9 @@ class TestCachingLifecycle:
         CacheRequest.pop()
 
     def test_force_no_cache(self) -> None:
-        """``force_no_cache`` returns a disposable that suppresses caching."""
-        disposable = CacheRequest.force_no_cache()
-
-        assert disposable is not None
-        disposable.Dispose()
+        """``force_no_cache`` is a context manager that suppresses caching."""
+        with CacheRequest.force_no_cache():
+            pass
 
 
 class TestActivateDisposalFallbacks:
@@ -136,7 +123,7 @@ class TestActivateDisposalFallbacks:
         cs_instance = MagicMock()
         cs_instance.Activate.return_value = disposable
 
-        cache_request = CacheRequest(_cs_instance=cs_instance)
+        cache_request = CacheRequest(raw_cache_request=cs_instance)
         with cache_request.activate():
             pass
 
@@ -151,7 +138,7 @@ class TestActivateDisposalFallbacks:
         cs_instance = MagicMock()
         cs_instance.Activate.return_value = disposable
 
-        cache_request = CacheRequest(_cs_instance=cs_instance)
+        cache_request = CacheRequest(raw_cache_request=cs_instance)
         with cache_request.activate():
             pass
 

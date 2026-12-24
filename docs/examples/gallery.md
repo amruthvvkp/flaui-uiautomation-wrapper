@@ -93,7 +93,7 @@ its stable button AutomationIds. Store apps need **UIA3**.
         Press(key);
 
     var display = window.FindFirstDescendant(cf.ByAutomationId("CalculatorResults"));
-    Retry.WhileFalse(() => display.Name.EndsWith("42"), TimeSpan.FromSeconds(2));
+    Retry.while_false(() => display.Name.EndsWith("42"), TimeSpan.FromSeconds(2));
     Console.WriteLine(display.Name); // "Display is 42"
     ```
 
@@ -123,7 +123,7 @@ are sent and nothing else on the desktop can get mixed into the input.
     var desktop = automation.GetDesktop();
     Application.Launch("notepad.exe");
 
-    var window = Retry.WhileNull(
+    var window = Retry.while_null(
         () => desktop.FindFirstChild(cf.ByClassName("Notepad")),
         TimeSpan.FromSeconds(10), throwOnTimeout: true).Result.AsWindow();
     window.Focus();
@@ -139,7 +139,7 @@ are sent and nothing else on the desktop can get mixed into the input.
 
 !!! note "Python vs C# differences you can see here"
     - In C#, `FindFirstChild` returns `null` when nothing matches. The Python wrapper raises
-      `ElementNotFound` instead, so the Python script polls with `Retry.WhileException` where C# uses
-      `Retry.WhileNull`.
+      `ElementNotFound` instead, so the Python script polls with `Retry.while_exception` where C# uses
+      `Retry.while_null`.
     - `using var` in C# corresponds to `with Automation(...) as automation:` in Python. Both dispose
       the automation and close the app when the block ends.

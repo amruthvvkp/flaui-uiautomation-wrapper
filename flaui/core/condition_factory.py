@@ -3,8 +3,7 @@
 This module mirrors ``FlaUI.Core.Conditions``:
 
 * :class:`ConditionBase` holds a C# condition and provides the combinators ``and_``, ``or_`` and
-  ``not_``, plus the ``&``, ``|`` and ``~`` operators. The C#-named ``And``, ``Or`` and ``Not`` stay
-  as backward-compatible aliases.
+  ``not_``, plus the ``&``, ``|`` and ``~`` operators.
 * :class:`PropertyCondition` wraps a single property check. Every other condition wrapper derives
   from it, so any condition can be passed where a ``PropertyCondition`` is expected.
 * :class:`AndCondition`, :class:`OrCondition`, :class:`NotCondition`, :class:`TrueCondition` and
@@ -15,7 +14,7 @@ This module mirrors ``FlaUI.Core.Conditions``:
 
 from __future__ import annotations
 
-from typing import Any, List, Optional, Union
+from typing import Any, List, Union
 
 from FlaUI.Core.Conditions import (  # pyright: ignore
     AndCondition as CSAndCondition,
@@ -111,36 +110,6 @@ class ConditionBase(BaseModel):
         """
         return NotCondition(cs_condition=self.cs_condition.Not())
 
-    def And(self, new_condition: ConditionLike) -> AndCondition:
-        """Combine with "and"; alias of :meth:`and_` kept for backward compatibility.
-
-        :param new_condition: Condition to combine with; a wrapper or a raw C# condition.
-        :return: An :class:`AndCondition`.
-        """
-        return self.and_(new_condition)
-
-    def Or(self, new_condition: ConditionLike) -> OrCondition:
-        """Combine with "or"; alias of :meth:`or_` kept for backward compatibility.
-
-        :param new_condition: Condition to combine with; a wrapper or a raw C# condition.
-        :return: An :class:`OrCondition`.
-        """
-        return self.or_(new_condition)
-
-    def Not(self, new_condition: Optional[ConditionLike] = None) -> Union[NotCondition, AndCondition]:
-        """Negate; kept for backward compatibility, prefer :meth:`not_` or ``~``.
-
-        Without an argument this matches C# ``ConditionBase.Not()`` and negates this condition.
-        With an argument it keeps the historical Python meaning, ``self AND NOT new_condition``,
-        which is ``self & ~new_condition``.
-
-        :param new_condition: Optional condition to negate and combine with this one.
-        :return: A :class:`NotCondition` (no argument) or an :class:`AndCondition`.
-        """
-        if new_condition is None:
-            return self.not_()
-        return self.and_(wrap_condition(_to_cs(new_condition)).not_())
-
     def __and__(self, other: ConditionLike) -> AndCondition:
         """Return ``self & other``; see :meth:`and_`."""
         return self.and_(other)
@@ -162,7 +131,7 @@ class ConditionBase(BaseModel):
         return self.not_()
 
     @handle_csharp_exceptions
-    def Equals(self, value: ConditionLike) -> bool:
+    def equals(self, value: ConditionLike) -> bool:
         """Compare this condition to another (C# ``Equals``).
 
         C# compares property conditions by property, value and flags, but compares ``And``/``Or``/
@@ -176,7 +145,7 @@ class ConditionBase(BaseModel):
         return bool(self.cs_condition.Equals(other))
 
     @handle_csharp_exceptions
-    def ToString(self) -> str:
+    def to_string(self) -> str:
         """Render the condition as text (C# ``ToString``).
 
         :return: Text form of the condition, e.g. ``(Name [#30005]: OK AND ControlType [#30003]: Button)``.
@@ -184,28 +153,21 @@ class ConditionBase(BaseModel):
         return str(self.cs_condition.ToString())
 
     def __str__(self) -> str:
-        """Return the C# text form of the condition; see :meth:`ToString`."""
-        return self.ToString()
+        """Return the C# text form of the condition; see :meth:`to_string`."""
+        return self.to_string()
 
 
 class PropertyCondition(ConditionBase):
     """A condition that checks one property; mirrors ``FlaUI.Core.Conditions.PropertyCondition``.
 
     For backward compatibility every other condition wrapper derives from this class, so APIs
-    typed as taking a ``PropertyCondition`` accept any condition. ``Property``, ``Value`` and
-    ``PropertyConditionFlags`` are only meaningful on a real property condition.
+    typed as taking a ``PropertyCondition`` accept any condition. ``property``, ``value`` and
+    ``property_condition_flags`` are only meaningful on a real property condition.
     """
 
     @property
-    def Property(self) -> Any:
-        """The property that should be checked.
-
-        :return: Property
-        """
-        return self.cs_condition.Property
-
-    @property
-    def PropertyConditionFlags(self) -> "PropertyConditionFlags":  # ty: ignore[invalid-type-form]
+    @handle_csharp_exceptions
+    def property_condition_flags(self) -> "PropertyConditionFlags":
         """Optional flags that are used when checking the property.
 
         :return: Property Condition Flags
@@ -213,12 +175,22 @@ class PropertyCondition(ConditionBase):
         return PropertyConditionFlags(self.cs_condition.PropertyConditionFlags)
 
     @property
-    def Value(self) -> Union[str, Any]:
+    @handle_csharp_exceptions
+    def value(self) -> Union[str, Any]:
         """The value that is used for checking.
 
         :return: Value
         """
         return self.cs_condition.Value
+
+    @property
+    @handle_csharp_exceptions
+    def property(self) -> Any:  # pylint: disable=function-redefined
+        """The property that should be checked.
+
+        :return: Property
+        """
+        return self.cs_condition.Property
 
 
 class BoolCondition(PropertyCondition):
@@ -308,8 +280,9 @@ class ConditionFactory(BaseModel):
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
-    raw_cf: CSConditionFactory
+    raw_condition_factory: CSConditionFactory
 
+    @handle_csharp_exceptions
     def by_automation_id(
         self,
         automation_id: str,
@@ -322,17 +295,21 @@ class ConditionFactory(BaseModel):
         :return: Property Condition
         """
         return PropertyCondition(
-            cs_condition=self.raw_cf.ByAutomationId(automation_id, condition_flags_property_condition_flags.value)
+            cs_condition=self.raw_condition_factory.ByAutomationId(
+                automation_id, condition_flags_property_condition_flags.value
+            )
         )
 
+    @handle_csharp_exceptions
     def by_control_type(self, control_type: ControlType) -> PropertyCondition:
         """Creates a condition to search by a ControlType.
 
         :param control_type: Types of controls in Microsoft UI Automation.
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.ByControlType(control_type.value))
+        return PropertyCondition(cs_condition=self.raw_condition_factory.ByControlType(control_type.value))
 
+    @handle_csharp_exceptions
     def by_class_name(
         self,
         class_name: Union[str, KnownClassNames],
@@ -345,12 +322,13 @@ class ConditionFactory(BaseModel):
         :return: Property Condition
         """
         return PropertyCondition(
-            cs_condition=self.raw_cf.ByClassName(
+            cs_condition=self.raw_condition_factory.ByClassName(
                 class_name if isinstance(class_name, str) else class_name.value,
                 condition_flags_property_condition_flags.value,
             )
         )
 
+    @handle_csharp_exceptions
     def by_name(
         self, name: str, condition_flags_property_condition_flags: PropertyConditionFlags = PropertyConditionFlags.None_
     ) -> PropertyCondition:
@@ -360,8 +338,11 @@ class ConditionFactory(BaseModel):
         :param condition_flags_property_condition_flags: Contains values used in creating property conditions, defaults to PropertyConditionFlags.none
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.ByName(name, condition_flags_property_condition_flags.value))
+        return PropertyCondition(
+            cs_condition=self.raw_condition_factory.ByName(name, condition_flags_property_condition_flags.value)
+        )
 
+    @handle_csharp_exceptions
     def by_text(
         self, text: str, condition_flags_property_condition_flags: PropertyConditionFlags = PropertyConditionFlags.None_
     ) -> PropertyCondition:
@@ -371,8 +352,11 @@ class ConditionFactory(BaseModel):
         :param condition_flags_property_condition_flags: Contains values used in creating property conditions, defaults to PropertyConditionFlags.none
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.ByText(text, condition_flags_property_condition_flags.value))
+        return PropertyCondition(
+            cs_condition=self.raw_condition_factory.ByText(text, condition_flags_property_condition_flags.value)
+        )
 
+    @handle_csharp_exceptions
     def by_framework_id(
         self,
         framework_id: str,
@@ -385,25 +369,30 @@ class ConditionFactory(BaseModel):
         :return: Property Condition
         """
         return PropertyCondition(
-            cs_condition=self.raw_cf.ByFrameworkId(framework_id, condition_flags_property_condition_flags.value)
+            cs_condition=self.raw_condition_factory.ByFrameworkId(
+                framework_id, condition_flags_property_condition_flags.value
+            )
         )
 
+    @handle_csharp_exceptions
     def by_framework_type(self, framework_type: FrameworkType) -> PropertyCondition:
         """Creates a condition to search by a Framework Type.
 
         :param framework_type: Framework Type
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.ByFrameworkType(framework_type.value))
+        return PropertyCondition(cs_condition=self.raw_condition_factory.ByFrameworkType(framework_type.value))
 
+    @handle_csharp_exceptions
     def by_process_id(self, process_id: int) -> PropertyCondition:
         """Creates a condition to search by a process id.
 
         :param process_id: Process ID
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.ByProcessId(process_id))
+        return PropertyCondition(cs_condition=self.raw_condition_factory.ByProcessId(process_id))
 
+    @handle_csharp_exceptions
     def by_localized_control_type(
         self,
         localized_control_type: str,
@@ -416,11 +405,12 @@ class ConditionFactory(BaseModel):
         :return: Property Condition
         """
         return PropertyCondition(
-            cs_condition=self.raw_cf.ByLocalizedControlType(
+            cs_condition=self.raw_condition_factory.ByLocalizedControlType(
                 localized_control_type, condition_flags_property_condition_flags.value
             )
         )
 
+    @handle_csharp_exceptions
     def by_help_text(
         self,
         help_text: str,
@@ -433,9 +423,12 @@ class ConditionFactory(BaseModel):
         :return: Property Condition
         """
         return PropertyCondition(
-            cs_condition=self.raw_cf.ByHelpText(help_text, condition_flags_property_condition_flags.value)
+            cs_condition=self.raw_condition_factory.ByHelpText(
+                help_text, condition_flags_property_condition_flags.value
+            )
         )
 
+    @handle_csharp_exceptions
     def by_value(
         self,
         value: str,
@@ -448,9 +441,10 @@ class ConditionFactory(BaseModel):
         :return: Property Condition
         """
         return PropertyCondition(
-            cs_condition=self.raw_cf.ByValue(value, condition_flags_property_condition_flags.value)
+            cs_condition=self.raw_condition_factory.ByValue(value, condition_flags_property_condition_flags.value)
         )
 
+    @handle_csharp_exceptions
     def menu(self) -> PropertyCondition:
         """Searches for a Menu/MenuBar.
 
@@ -459,6 +453,7 @@ class ConditionFactory(BaseModel):
         return self.by_control_type(ControlType.Menu) | self.by_control_type(ControlType.MenuBar)
 
     @staticmethod
+    @handle_csharp_exceptions
     def true_condition() -> TrueCondition:
         """Return a condition that matches every element (C# ``TrueCondition.Default``).
 
@@ -469,6 +464,7 @@ class ConditionFactory(BaseModel):
         return TrueCondition.default()
 
     @staticmethod
+    @handle_csharp_exceptions
     def false_condition() -> FalseCondition:
         """Return a condition that matches no element (C# ``FalseCondition.Default``).
 
@@ -478,23 +474,26 @@ class ConditionFactory(BaseModel):
         """
         return FalseCondition.default()
 
+    @handle_csharp_exceptions
     def grid(self) -> PropertyCondition:
         """Searches for a DataGrid/List.
 
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.Grid())
+        return PropertyCondition(cs_condition=self.raw_condition_factory.Grid())
 
+    @handle_csharp_exceptions
     def horizontal_scroll_bar(self) -> PropertyCondition:
         """Searches for a horizontal scrollbar.
 
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.HorizontalScrollBar())
+        return PropertyCondition(cs_condition=self.raw_condition_factory.HorizontalScrollBar())
 
+    @handle_csharp_exceptions
     def vertical_scroll_bar(self) -> PropertyCondition:
         """Searches for a vertical scrollbar.
 
         :return: Property Condition
         """
-        return PropertyCondition(cs_condition=self.raw_cf.VerticalScrollBar())
+        return PropertyCondition(cs_condition=self.raw_condition_factory.VerticalScrollBar())

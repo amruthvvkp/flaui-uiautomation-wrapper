@@ -27,17 +27,17 @@ class TestComplexControlsJourneys:
 
         root = tree.items[0]
         root.expand()
-        assert Retry.WhileFalse(lambda: root.expand_collapse_state == ExpandCollapseState.Expanded, timeout=2000)
-        branch = Retry.WhileEmpty(lambda: root.items, timeout=2000)[1]
+        assert Retry.while_false(lambda: root.expand_collapse_state == ExpandCollapseState.Expanded, timeout=2000)
+        branch = Retry.while_empty(lambda: root.items, timeout=2000)[1]
         branch.expand()
-        leaf = Retry.WhileEmpty(lambda: branch.items, timeout=2000)[0]
+        leaf = Retry.while_empty(lambda: branch.items, timeout=2000)[0]
         leaf.select()
 
-        assert Retry.WhileFalse(lambda: leaf.is_selected, timeout=2000)
+        assert Retry.while_false(lambda: leaf.is_selected, timeout=2000)
         assert tree.selected_tree_item.text == "Lvl3 a"
 
         root.collapse()
-        assert Retry.WhileFalse(lambda: root.expand_collapse_state == ExpandCollapseState.Collapsed, timeout=2000)
+        assert Retry.while_false(lambda: root.expand_collapse_state == ExpandCollapseState.Collapsed, timeout=2000)
 
     def test_select_grid_rows_by_index_and_by_text(self, journey_app: JourneyApp) -> None:
         """Read the list grid, select a row by index, then find and select another by cell text."""

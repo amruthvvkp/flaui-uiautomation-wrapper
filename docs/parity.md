@@ -29,8 +29,8 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 
 | Status | Types | % |
 | --- | ---: | ---: |
-| ✅ Covered | 201 | 39% |
-| 🟡 Partial | 16 | 3% |
+| ✅ Covered | 200 | 39% |
+| 🟡 Partial | 17 | 3% |
 | ❌ Missing | 289 | 57% |
 | **Total** | **506** | 100% |
 
@@ -101,7 +101,7 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 | --- | --- | --- | --- |
 | AndCondition | class | ✅ |  |
 | BoolCondition | class | ✅ |  |
-| ConditionBase | class | ✅ |  |
+| ConditionBase | class | 🟡 | unwrapped: `And`, `Not`, `Or` |
 | ConditionFactory | class | ✅ |  |
 | FalseCondition | class | ✅ |  |
 | JunctionConditionBase | class | ✅ |  |

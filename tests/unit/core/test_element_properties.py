@@ -7,7 +7,8 @@ every use. A mock stands in for the C# element so these run without a UI.
 
 from unittest.mock import MagicMock
 
-from flaui.core.automation_elements import Button, Tab, TabItem, TitleBar, Window
+from flaui.core.automation_elements import Button, ComboBox, Tab, TabItem, TitleBar, Window
+from flaui.lib.exceptions import ElementNotFound
 import pytest
 
 
@@ -64,3 +65,29 @@ def test_draw_highlight_passes_duration_as_int_milliseconds() -> None:
     rect, color, duration = raw.Automation.OverlayManager.Show.call_args.args
     assert rect is raw.Properties.BoundingRectangle.Value
     assert duration == 750 and isinstance(duration, int)
+
+
+@pytest.mark.parametrize(("item_count", "expected"), [(0, "reports no items"), (2, "it has 2 item")])
+def test_combo_box_select_missing_index_raises_element_not_found(item_count: int, expected: str) -> None:
+    """A C# index error becomes ``ElementNotFound`` and says whether the combo box has any items.
+
+    :param item_count: Number of items the fake combo box exposes.
+    :param expected: Text the error message must contain.
+    """
+    from System import IndexOutOfRangeException  # pyright: ignore
+
+    raw = MagicMock()
+    raw.Items = [MagicMock() for _ in range(item_count)]
+    raw.Select.side_effect = IndexOutOfRangeException()
+
+    with pytest.raises(ElementNotFound, match=expected):
+        ComboBox(raw_element=raw).select(5)
+
+
+def test_combo_box_select_missing_text_names_the_text() -> None:
+    """A text with no match raises ``ElementNotFound`` naming the text."""
+    raw = MagicMock()
+    raw.Select.return_value = None
+
+    with pytest.raises(ElementNotFound, match="'nope'"):
+        ComboBox(raw_element=raw).select("nope")
