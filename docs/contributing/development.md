@@ -341,10 +341,13 @@ Azure also builds package distributions and contains gated deployment stages:
 - `deploy_testpypi` runs only when `PUBLISH_TEST_PYPI=true` on a non-PR run and requires
   `TEST_PYPI_API_TOKEN`.
 - `deploy_pypi` runs only on `v*` tags when `PUBLISH_PYPI=true` and requires `PYPI_API_TOKEN`.
-- `deploy_docs` runs only when `PUBLISH_DOCS=true` on a non-PR run and requires
-  `GITHUB_PAGES_TOKEN`.
 
-Use Azure Environments named `test-pypi`, `pypi`, and `github-pages` for approvals before enabling
+Docs are not published from Azure. The GitHub Actions workflow `.github/workflows/docs.yml`
+publishes versioned docs to the `gh-pages` branch with mike (`dev`/`latest` on every push to
+`master`, `MAJOR.MINOR`/`stable` when a stable release is published, manual runs for backfills).
+See [Release plan → Automated deployment](../release-plan.md#automated-deployment-ci).
+
+Use Azure Environments named `test-pypi` and `pypi` for approvals before enabling
 these deployment variables.
 
 ## Documentation

@@ -122,11 +122,11 @@ Versions are published as subdirectories of the site, with two moving aliases:
 
 | Alias | Points at | URL |
 |-------|-----------|-----|
-| `latest` | docs built from `master` (in-development) | `…/latest/` |
-| `stable` | the most recent released version | `…/stable/` |
+| `latest` | docs built from `master` (in-development, version `dev`) | `…/latest/` |
+| `stable` | the most recent stable release (version `MAJOR.MINOR`) | `…/stable/` |
 
-Until `v1.0.0` ships, **`latest` is the default** landing version. When `1.0.0` is released,
-`stable` is set as the default so first-time visitors see released docs.
+Until the first stable release ships, **`latest` is the default** landing version. The first
+stable release sets `stable` as the default so first-time visitors see released docs.
 
 ### Maintainer workflow
 
@@ -156,14 +156,27 @@ Each `mike deploy` commits to the `gh-pages` branch; `--push` publishes immediat
 
 ### Automated deployment (CI)
 
-The Azure Pipelines `deploy_docs` stage publishes versioned docs with mike automatically:
+The GitHub Actions workflow [`docs.yml`](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/blob/master/.github/workflows/docs.yml)
+is the **only** thing that publishes the docs. It runs the strict build, then `mike deploy --push`
+to the `gh-pages` branch as `github-actions[bot]`:
 
 | Trigger | Published version | Alias | Default? |
 |---------|-------------------|-------|----------|
-| Push to `master` | `dev` | `latest` | no |
-| Tag `vX.Y.Z` | `X.Y.Z` | `stable` | yes (`mike set-default`) |
+| Push to `master` | `dev` | `latest` | `latest`, only if no default exists yet |
+| Stable release published (`vX.Y.Z`) | `X.Y` | `stable` | yes (`mike set-default stable`) |
+| Prerelease published (`vX.Y.ZbN`) | skipped | – | – |
+| Manual run (`workflow_dispatch`) | input | input | optional |
 
-!!! note "Enabling the deploy"
-    The stage is gated behind the `PUBLISH_DOCS` pipeline variable (currently `false`) and a
-    `GITHUB_PAGES_TOKEN` secret. Flip `PUBLISH_DOCS` to `true` once a first manual `mike deploy`
-    has seeded the `gh-pages` branch and you've confirmed the version selector renders.
+Betas are tagged on every merge to `master`, so they never get a docs version of their own;
+`dev` already tracks `master`. Use the manual run to backfill an older version: pick the tag in
+"Use workflow from", then enter the version and alias.
+
+Runs are serialised by a `concurrency` group so two runs never push `gh-pages` at once. mike only
+touches version directories, `versions.json` and the root `index.html` redirect, so root-level
+files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
+
+!!! warning "One-time manual step (maintainer)"
+    After the first run creates the `gh-pages` branch, go to **Settings → Pages → Build and
+    deployment → Source** and choose **Deploy from a branch** → `gh-pages` / `/ (root)`. Until you
+    do, GitHub keeps serving the previous "GitHub Actions" artifact and the versioned site is not
+    live.

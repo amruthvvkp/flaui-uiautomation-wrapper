@@ -515,8 +515,7 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   `flaui-uiautomation-wrapper-ci`) owns the fast gates and release plumbing: Ruff + Interrogate
   linting, the strict Zensical docs build, a hosted smoke suite (unit + identifier tests) on every
   Python 3.11–3.15 on `windows-2022` plus 3.11/3.15 on `windows-2025`, a clean wheel-install smoke
-  (`scripts/wheel_smoke.py`), package builds, and gated `deploy_testpypi` / `deploy_pypi` /
-  `deploy_docs` stages.
+  (`scripts/wheel_smoke.py`), package builds, and gated `deploy_testpypi` / `deploy_pypi` stages.
 - **AppVeyor** ([`.appveyor.yml`](.appveyor.yml), checks `continuous-integration/appveyor/pr`
   and `/branch`) is the hosted Windows desktop UI gate on `Visual Studio 2026`. The gate is
   **trimmed**: the slow full UI suite only runs where it gates a merge — **pull requests and pushes
@@ -525,7 +524,11 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   pay for the full serial run. There is one job per Python 3.11–3.15; only the `FULL_UI` jobs
   (3.11, 3.12, 3.15) run the full suite, and 3.13/3.14 always run the unit subset. The 3.12 job
   also runs the wheel smoke with the WPF/WinForms apps on UIA2/UIA3.
-- **GitHub Actions** is kept for CodeQL/labeling only; other workflows are manual-only stubs.
+- **GitHub Actions** publishes the docs and owns releases. `.github/workflows/docs.yml` deploys
+  versioned docs with mike to the `gh-pages` branch (push to `master` → `dev`/`latest`; stable
+  release published → `MAJOR.MINOR`/`stable` + default; prereleases skipped; `workflow_dispatch`
+  for backfills). Azure no longer publishes docs. Pages Source must be "Deploy from a branch" →
+  `gh-pages` / root (one-time manual step). Other workflows are CodeQL/labeling or release tooling.
 
 Both runners drive tests with `uv run … pytest` on 64-bit CPython. Azure cancels stale PR runs via
 `pr.autoCancel: true`; AppVeyor relies on the project-level **Rolling builds** setting (not a yaml
