@@ -1,0 +1,114 @@
+# FlaUI for Python
+
+> Complete Windows UI Automation for Python with 1:1 FlaUI parity. A PythonNet port of the C# FlaUI library for Windows UI Automation (UIA2 and UIA3), typed with pydantic, for test automation and AI computer-use agents.
+
+Key facts:
+
+- Install with `pip install flaui-uiautomation-wrapper`. Windows only, 64-bit CPython 3.11-3.15, .NET Framework 4.8.
+- Call `flaui.lib.pythonnet_bridge.setup_pythonnet_bridge()` before importing any other `flaui` module or C# type.
+- The API mirrors FlaUI C# in snake_case: `FindFirstDescendant` is `find_first_descendant`.
+- FlaUI timeouts are in milliseconds; `post_wait` floats are seconds.
+- Agent skills and a Claude Code / Codex plugin live in the repository: https://github.com/amruthvvkp/flaui-uiautomation-wrapper (see https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ai-agents/).
+- The full documentation in one file: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms-full.txt
+
+## Home
+
+- [Home](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/): Automate any Windows application — WinForms, WPF, Win32, or Store apps — from Python with a clean, fully typed API that maps 1:1 to the battle-tested FlaUI...
+
+## Guide
+
+- [Basics](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/basics/): A quick walkthrough: initialize, launch or attach, find, and interact with Windows UI elements.
+- [UIA2 vs UIA3](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/uia2-uia3/): FlaUI targets two Windows UI Automation client stacks: UIA2 (System.Windows.Automation) and UIA3 (IUIAutomation via COM).
+- [Advanced](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/advanced/): XPath, combined conditions, tree walking, caching, retries, fluent assertions and input timing.
+- [Utilities](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/utilities/): FlaUI ships a set of helpers alongside the element API: waiting and retrying, keyboard and mouse input, the System.Drawing value types, screenshots,...
+- [Test design tips](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/test-design/): Patterns that keep a UI automation suite readable, fast and dependable as it grows.
+- [Pythonic API](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/pythonic-api/): Beyond the 1:1 FlaUI surface, the wrapper adds a few ergonomic, Python-native conveniences so tests read naturally and clean up after themselves.
+- [Configuration & logging](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/configuration/): This page covers everything you can configure in FlaUI for Python: logging (both the library's own Python messages and the C# messages from FlaUI itself),...
+- [Multiple instances](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/multi-instance/): This page covers driving several copies of the same application at once, attaching to one specific copy that's already running, and telling apart windows...
+- [Concepts](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/concepts/): Understand the platforms, patterns, and limitations before scaling your suites.
+- [Performance](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/performance/): FlaUI for Python is a thin layer over FlaUI C#, and the numbers below show that.
+- [Running on CI/CD](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ci-cd/): Desktop UI automation is different from web or unit testing: it drives real windows on a real Windows desktop.
+- [Use with AI agents](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ai-agents/): FlaUI for Python ships three things for AI coding agents and computer-use agents:
+- [Troubleshooting](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/troubleshooting/): Common issues, fixes, and known test skips/xfails.
+
+## API Reference
+
+- [Overview](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/): Auto-generated with mkdocstrings from the FlaUI Python wrapper.
+- [Automation](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/automation/): UIAutomation constructed wrapper for FlaUI usage.
+- [AutomationBase (UIA facades)](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/automation_base/): Delegates to a C# FlaUI.Core.AutomationBase instance (UIA2 or UIA3).
+- [Application](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/application/): Wrapper for an application which should be automated
+- [Condition Factory](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/condition_factory/): Every condition supports &, | and ~ (or and(), or(), not_()).
+- [Automation Element](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/automation_element/): UI element which can be used in automation
+- [Identifiers](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/identifiers/): Thin Python wrappers around the C# FlaUI.Core.Identifiers types.
+- [Definitions (enums)](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/definitions/): Python ports of the C# FlaUI.Core.Definitions enums (ControlType, ToggleState, TreeScope, OrientationType, HeadingLevel, LiveSetting, ...).
+- [Patterns](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/patterns/): Python wrappers around the C# FlaUI.Core.Patterns types.
+- [XPath Navigator](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/xpath_navigator/): Wraps the C# AutomationElementXPathNavigator for manual XPath-based navigation of the UI Automation tree.
+- [Event Handlers](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/event_handlers/): Register UI Automation event handlers from Python.
+- [Capturing & Video](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/capturing/): Screen/element capture and video recording, ported from FlaUI.Core.Capturing.
+- [Overlay](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/overlay/): Visual-debugging overlays, ported from FlaUI.Core.Overlay.
+- [Debug](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/debug/): Element dumps and XPath locators, ported from FlaUI.Core.Debug.
+- [Logging](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/logging/): Route FlaUI's C# logging into Python's standard logging for unified telemetry.
+- [Mouse](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/mouse/): Mouse class to simulate mouse input, wrapper over Mouse class in FlaUI.Core.Input namespace
+- [Keyboard](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/keyboard/): Simulates Key input, wrapper over Keyboard class in FlaUI.Core.Input namespace
+- [Wait](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/wait/): Various helper tools used in various places, wrapper over Wait class in FlaUI.Core.Input namespace
+- [Retry](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/retry/): Polling helpers modelled on C# FlaUI.Core.Tools.Retry.
+- [Expectations](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/expectations/): Create a fluent, auto-waiting assertion for element.
+- [Tools & Utilities](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/tools/): Utility helpers ported from FlaUI.Core.Tools.
+- [Cache Request](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/cache_request/): Python wrapper for FlaUI.Core.CacheRequest.
+- [Drawing](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/drawing/): This module provides a wrapper class for System.Drawing namespace objects.
+- [Collections](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/collections/): This module contains collections which can effective handle data transition between C# and Python.
+- [Exceptions](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/exceptions/): This module contains the set of custom FlaUI's exceptions.
+- [Button](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/button/): Class to interact with a button element
+- [Calendar](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/calendar/): Class to interact with a calendar element.
+- [CheckBox](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/checkbox/): Class to interact with a checkbox element
+- [ComboBox](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/combobox/): Class to interact with a combobox element
+- [ComboBoxItem](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/combobox_item/): Class to interact with a combobox item element.
+- [DataGridView](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/datagridview/): Class to interact with a WinForms DataGridView
+- [DateTimePicker](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/datetimepicker/): Class to interact with a DateTimePicker element
+- [Grid](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/grid/): Element for grids and tables
+- [Label](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/label/): Class to interact with a label element
+- [ListBox](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/listbox/): Class to interact with a list box element
+- [ListBoxItem](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/listbox_item/): Class to interact with a list box item element
+- [Menu](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/menu/): Class to interact with a menu or menubar element
+- [MenuItem](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/menu_item/): Class to interact with a menu item element.
+- [ProgressBar](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/progressbar/): Class to interact with a progressbar element
+- [RadioButton](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/radiobutton/): Class to interact with a radiobutton element
+- [ScrollBar](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/scrollbar/): Horizontal and vertical scroll-bar elements.
+- [Slider](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/slider/): Class to interact with a slider element
+- [Spinner](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/spinner/): Class to interact with a WinForms spinner element
+- [Tab](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tab/): Class to interact with a tab element.
+- [TabItem](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tab_item/): Class to interact with a tabitem element.
+- [TextBox](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/textbox/): Class to interact with a textbox element.
+- [Thumb](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/thumb/): Class to interact with a thumb element.
+- [TitleBar](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/titlebar/): Class to interact with a titlebar element.
+- [ToggleButton](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/togglebutton/): Class to interact with a toggle button element.
+- [Tree](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tree/): Class to interact with a tree element.
+- [TreeItem](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tree_item/): Class to interact with a treeitem element.
+- [Window](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/window/): Class to interact with a window element.
+
+## Examples
+
+- [Overview](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/): Everything in this section is backed by runnable code in the repository under examples/.
+- [Gallery](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/gallery/): Complete, runnable automations of real applications.
+- [Pytest](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/pytest/): A complete, runnable pytest suite lives in the repository at examples/pytest/.
+- [Unittest](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/unittest/): A complete, runnable unittest suite lives in the repository at examples/unittest/.
+- [Robot Framework](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/robot-framework/): Notes:
+- [Behave](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/behave/): A complete, runnable behave suite lives in the repository at examples/behave/.
+- [TestPlan](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/testplan/): A complete, runnable Testplan suite lives in the repository at examples/testplan/.
+- [Element Cookbook](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/element-cookbook/): Control-by-control recipes against the bundled WPF test application.
+
+## Optional
+
+- [Project: Motivation](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/motivation/): While RobotFlaUI provided some UI automation capabilities for Python, it was limited to Robot Framework and XPath-based element finding.
+- [Project: Roadmap](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/roadmap/): A living view of where FlaUI for Python is, what is shipped, what is in flight, and what is parked for after v1.0.
+- [Project: C# Parity Map](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/parity/): Generated by reflecting over the bundled FlaUI DLLs and diffing against the flaui Python package.
+- [Project: Road to v1.0](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/release-plan/): This page explains how FlaUI for Python gets from where it is today to a stable v1.0.0 on PyPI, how you can help by testing beta releases, and how the...
+- [Project: Changelog](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/changelog/): Release notes are sourced live from GitHub Releases at documentation build time.
+- [Project: Upgrade Guide](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/): This guide covers the two ways people arrive at FlaUI for Python 1.x:
+- [Project: Security Policy](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/security/)
+- [Contributing: Guide](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/): Welcome!
+- [Contributing: Development Workflow](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/development/): This page collects the day-to-day commands and conventions for working on the wrapper.
+- [Contributing: Testing](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/testing/): This project's UI tests run across a 4-combination matrix:
+- [Contributing: Porting C# Tests](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/porting-tests/): This wrapper mirrors FlaUI's C# test suite.
+- [Contributing: Bug Tracking](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/bug-tracking/): This project now uses pytest-bug to track known issues and limitations linked to GitHub issues.
+- [Contributing: Agentic Guidelines](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/agentic-guidelines/): Copy-paste snippets for LLMs (Claude/GPT/Gemini) so generated code follows project rules.
