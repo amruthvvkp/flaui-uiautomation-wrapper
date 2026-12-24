@@ -227,6 +227,21 @@ Each element page has a **Usage notes** box with the details and workarounds.
 - Narrow searches to a container and prefer patterns (`invoke()`, `toggle()`) to mouse clicks.
   See [Performance](performance.md) for measured costs.
 
+## Pytest dies with "Fatal Python error: Aborted"
+The output shows `Windows fatal exception: code 0x800706ba` or `access violation`, and the whole
+pytest process stops. This can happen after a test closes or kills the app it was driving.
+
+`0x800706BA` means "RPC server unavailable". Windows raises it inside the UI Automation client when
+an app goes away, and handles it. Pytest's `faulthandler` plugin still prints every thread's stack
+for each one, and that printing can crash Python. Turn the plugin off:
+
+```toml
+[tool.pytest.ini_options]
+addopts = "-p no:faulthandler"
+```
+
+You lose the Python stack trace for real native crashes. Remove the option while you debug one.
+
 ## Flakiness tips
 - Add short post_waits on mouse moves/drags.
 - Use Retry with smaller intervals (50–100ms) and bounded timeouts.
