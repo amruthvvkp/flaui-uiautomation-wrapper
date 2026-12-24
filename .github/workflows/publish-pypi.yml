@@ -2,18 +2,18 @@ name: Publish to PyPI
 
 # Builds the package at a given tag and uploads it to PyPI with Trusted Publishing (OIDC, no API
 # token). The upload carries PEP 740 attestations, so PyPI shows provenance for every file.
-# PyPI must list this repository as a trusted publisher, with environment `pypi`, for both
-# `publish-pypi.yml` (stable releases and backfills) and `release-beta.yml` (betas call this
-# workflow, and PyPI matches the calling workflow).
+# PyPI must list this repository's `publish-pypi.yml` as a trusted publisher, with environment
+# `pypi`. Never call this workflow with `uses:`: the attestations would then name the calling
+# workflow and PyPI would reject the upload.
 #
-# This is the single PyPI publish path; it is invoked three ways:
+# This is the single PyPI publish path; it is started three ways:
 #
-#   1. workflow_call  — from release-beta.yml after a beta pre-release + tag is cut on merge to
+#   1. workflow_dispatch — by release-beta.yml after a beta pre-release + tag is cut on merge to
 #                       master (the beta is published via GITHUB_TOKEN, which by design does NOT
-#                       trigger a `release`/tag workflow, so the beta flow calls this explicitly).
+#                       trigger a `release`/tag workflow, so the beta flow starts this explicitly).
 #   2. release:published — when you publish the drafted stable release from GitHub Releases (a
 #                       human action, so it DOES trigger this), shipping the stable v1.0.0 to PyPI.
-#   3. workflow_dispatch — manual backfill: build and publish an existing tag (e.g. v1.0.0b1) that
+#   3. workflow_dispatch — by hand, as a backfill: build and publish an existing tag (e.g. v1.0.0b1) that
 #                       was tagged on GitHub but never reached PyPI.
 #
 # The version is taken from the tag (v1.0.0b3 -> 1.0.0b3); PyPI auto-classifies bN as a
@@ -27,12 +27,6 @@ on:
     inputs:
       tag:
         description: "Existing git tag to build and publish (e.g. v1.0.0b1)"
-        required: true
-        type: string
-  workflow_call:
-    inputs:
-      tag:
-        description: "Git tag to build and publish (e.g. v1.0.0b3)"
         required: true
         type: string
 
