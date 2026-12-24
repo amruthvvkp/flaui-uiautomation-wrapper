@@ -253,6 +253,11 @@ UIA2/UIA3 framework-adapter internals are out of scope by design.
 | Ruff lint | 0 errors | clean ✅ |
 | Pattern parity | 34/34 | ✅ |
 | Wrapper overhead vs FlaUI C# | < 5ms avg per call | −8 to +2ms across UIA2/UIA3 × WinForms/WPF ✅ |
+| Compared with pywinauto | measured | median/p95 on the same apps; wrapper UIA descendant searches 1.4–5.6× faster than pywinauto `uia`, pywinauto `win32` fastest on WinForms ✅ |
+| Agent tree snapshot (whole main window, 5 properties per element) | measured | WPF 62–71ms cached subtree (~0.9ms/element), WinForms 190–320ms by any method (UIA-bound); wrapper ≈ raw C# ✅ |
+| Agent cold start (fresh process → first find) | measured | ~2.0–2.6s, ~1.3s of it importing (CLR + pydantic_settings); pywinauto ~0.9s ⚠️ keep one long-lived process |
+| Agent screenshot (window → PNG bytes) | measured | 17–33ms (one or two display frames), 2–4× faster than Pillow `ImageGrab` ✅ |
+| Agent reliability (find + toggle) | 100% | 500/500 on all four UIA2/UIA3 × WinForms/WPF combos ✅ |
 | Wheel size | < 10MB | 0.39MB (386KB, DLLs included) ✅ |
 
 **Absolute latency is reference-only, not a gate.** `scripts/benchmark.py` (GH-85) times each
@@ -295,6 +300,39 @@ suite's `BaseSettings` classes, which re-read environment variables, and under 0
 recipe's `BaseModel`. Run-to-run noise is about ±5ms on WinForms. The one real cost is outside this
 table: when the tab is not selected, the suite map selects it with `post_wait=True`, a deliberate
 100ms+ wait.
+
+**Compared with pywinauto.** `scripts/benchmark_pywinauto.py` (`uv run --group bench`, pywinauto in
+the optional `bench` dependency group only) runs the same operations through pywinauto 0.6.9's `uia`
+backend on both apps and its `win32` backend on WinForms, in the same process as the wrapper.
+Median / p95 in ms over 100 runs:
+
+| Operation | Wrapper UIA3 WinForms | pywinauto `uia` WinForms | pywinauto `win32` WinForms | Wrapper UIA3 WPF | pywinauto `uia` WPF |
+|-----------|-----------------------|--------------------------|----------------------------|------------------|---------------------|
+| Find descendant by automation id | 114 / 141 | 189 / 248 | n/a | 18 / 21 | 54 / 60 |
+| Find descendant by name | 35 / 43 | 198 / 240 | 1.7 / 3.0 | 25 / 28 | 49 / 57 |
+| Find all children | 16 / 18 | 23 / 45 | 0.23 / 0.31 | 3.3 / 3.9 | 4.8 / 6.4 |
+| Select radio button | 0.09 / 0.12 | 2.6 / 4.9 | 0.06 / 0.11 | 0.36 / 0.47 | 3.4 / 4.5 |
+| Toggle checkbox | 2.1 / 3.2 | 2.3 / 3.2 | 0.06 / 0.09 | 4.0 / 4.9 | 3.8 / 4.8 |
+| Mouse click | 127 / 142 | 566 / 570 | 566 / 569 | 111 / 127 | 561 / 568 |
+
+pywinauto's `win32` backend beats the wrapper wherever it applies (WinForms only, no AutomationId,
+`BM_SETCHECK` instead of UIA patterns). On UIA the gap in searches is pywinauto's strategy (fetch every
+descendant, filter in Python, insist on a unique match): the same `FindFirst` through its comtypes
+object matches FlaUI. pywinauto's clicks wait out the double-click time since the last input on every
+click, plus 90ms. Full tables and caveats: [docs/performance.md](docs/performance.md#compared-with-pywinauto).
+
+
+**Agent workloads.** `scripts/benchmark_agent.py` times what an AI computer-use agent does on each step
+(GH-85, groundwork for the MCP server in #145). It covers a full accessibility-tree snapshot (wrapper,
+`CacheRequest`, cached subtree, raw C#, pywinauto `descendants()` and raw comtypes), cold start in 10
+fresh processes, window and element capture to PNG bytes, `find_all_descendants` on the largest lists
+and grids, and 500 find-plus-toggle cycles. Snapshots are UIA-bound and the wrapper adds nothing. On WPF
+a cached-subtree walk halves the cost and beats pywinauto and comtypes. On WinForms every method costs
+3.4–5.8ms per element. Cold start (~2s, mostly imports) is the weak spot against pywinauto (~0.9s).
+Follow-ups that would help, not done in the benchmark PR: a snapshot helper that returns plain Python
+data from a cached subtree (`cached_children` returns raw C# today), a `CaptureImage` to-PNG-bytes
+helper, and lazy imports of `pydantic_settings` and the CLR. Full tables:
+[docs/performance.md](docs/performance.md#workloads-for-ai-agents).
 
 ---
 
