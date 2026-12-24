@@ -288,6 +288,81 @@ def _identifier(csharp_exception: Any, attr: str) -> Optional[Any]:
     return getattr(csharp_exception, attr, None)
 
 
+# Translation table for ``_raise_translated``: (C# type, Python type, message template, optional
+# (C# attribute, keyword) used to forward the offending identifier). Most-derived types come first so
+# a subclass is never swallowed by its base.
+_TRANSLATIONS: tuple[tuple[Any, Any, str, tuple[str, str] | None], ...] = (
+    (
+        CSharpPropertyNotSupportedException,
+        PropertyNotSupportedException,
+        "The property or method '{context}' is not supported: {e}",
+        ("Property", "property_id"),
+    ),
+    (
+        CSharpPatternNotSupportedException,
+        PatternNotSupportedException,
+        "The pattern for '{context}' is not supported: {e}",
+        ("Pattern", "pattern_id"),
+    ),
+    (
+        CSharpNotSupportedException,
+        NotSupportedException,
+        "The property or method '{context}' is not supported: {e}",
+        None,
+    ),
+    (
+        CSharpPropertyNotCachedException,
+        PropertyNotCachedException,
+        "The property or method '{context}' is not cached: {e}",
+        ("Property", "property_id"),
+    ),
+    (
+        CSharpPatternNotCachedException,
+        PatternNotCachedException,
+        "The pattern for '{context}' is not cached: {e}",
+        ("Pattern", "pattern_id"),
+    ),
+    (CSharpNotCachedException, NotCachedException, "The property or method '{context}' is not cached: {e}", None),
+    (
+        CSharpNotSupportedByFrameworkException,
+        NotSupportedByFrameworkException,
+        "The property or method '{context}' is not supported by the framework: {e}",
+        None,
+    ),
+    (
+        CSharpProxyAssemblyNotLoadedException,
+        ProxyAssemblyNotLoadedException,
+        "The property or method '{context}' caused a ProxyAssemblyNotLoadedException: {e}",
+        None,
+    ),
+    (
+        CSharpNoClickablePointException,
+        NoClickablePointException,
+        "The property or method '{context}' caused a NoClickablePointException: {e}",
+        None,
+    ),
+    (
+        CSharpMethodNotSupportedException,
+        MethodNotSupportedException,
+        "The property or method '{context}' is not supported: {e}",
+        None,
+    ),
+    (
+        CSharpElementNotEnabledException,
+        ElementNotEnabledException,
+        "The property or method '{context}' caused an ElementNotEnabledException: {e}",
+        None,
+    ),
+    (
+        CSharpElementNotAvailableException,
+        ElementNotAvailableException,
+        "The property or method '{context}' caused an ElementNotAvailableException: {e}",
+        None,
+    ),
+    (CSharpFlaUIException, FlaUIException, "The property or method '{context}' caused a FlaUIException: {e}", None),
+)
+
+
 def _raise_translated(exception: Any, context: str) -> None:
     """Re-raise a caught C# exception as its Python equivalent from the FlaUI hierarchy.
 
@@ -314,54 +389,13 @@ def _raise_translated(exception: Any, context: str) -> None:
     :raises SystemException: When the C# call raises a non-FlaUI ``System.Exception``.
     """
     e = exception
-    if isinstance(e, CSharpPropertyNotSupportedException):
-        raise PropertyNotSupportedException(
-            f"The property or method '{context}' is not supported: {e}",
-            property_id=_identifier(e, "Property"),
-        ) from e
-    if isinstance(e, CSharpPatternNotSupportedException):
-        raise PatternNotSupportedException(
-            f"The pattern for '{context}' is not supported: {e}",
-            pattern_id=_identifier(e, "Pattern"),
-        ) from e
-    if isinstance(e, CSharpNotSupportedException):
-        raise NotSupportedException(f"The property or method '{context}' is not supported: {e}") from e
-    if isinstance(e, CSharpPropertyNotCachedException):
-        raise PropertyNotCachedException(
-            f"The property or method '{context}' is not cached: {e}",
-            property_id=_identifier(e, "Property"),
-        ) from e
-    if isinstance(e, CSharpPatternNotCachedException):
-        raise PatternNotCachedException(
-            f"The pattern for '{context}' is not cached: {e}",
-            pattern_id=_identifier(e, "Pattern"),
-        ) from e
-    if isinstance(e, CSharpNotCachedException):
-        raise NotCachedException(f"The property or method '{context}' is not cached: {e}") from e
-    if isinstance(e, CSharpNotSupportedByFrameworkException):
-        raise NotSupportedByFrameworkException(
-            f"The property or method '{context}' is not supported by the framework: {e}"
-        ) from e
-    if isinstance(e, CSharpProxyAssemblyNotLoadedException):
-        raise ProxyAssemblyNotLoadedException(
-            f"The property or method '{context}' caused a ProxyAssemblyNotLoadedException: {e}"
-        ) from e
-    if isinstance(e, CSharpNoClickablePointException):
-        raise NoClickablePointException(
-            f"The property or method '{context}' caused a NoClickablePointException: {e}"
-        ) from e
-    if isinstance(e, CSharpMethodNotSupportedException):
-        raise MethodNotSupportedException(f"The property or method '{context}' is not supported: {e}") from e
-    if isinstance(e, CSharpElementNotEnabledException):
-        raise ElementNotEnabledException(
-            f"The property or method '{context}' caused an ElementNotEnabledException: {e}"
-        ) from e
-    if isinstance(e, CSharpElementNotAvailableException):
-        raise ElementNotAvailableException(
-            f"The property or method '{context}' caused an ElementNotAvailableException: {e}"
-        ) from e
-    if isinstance(e, CSharpFlaUIException):
-        raise FlaUIException(f"The property or method '{context}' caused a FlaUIException: {e}") from e
+    for cs_type, python_type, template, identifier_kwarg in _TRANSLATIONS:
+        if isinstance(e, cs_type):
+            message = template.format(context=context, e=e)
+            if identifier_kwarg is None:
+                raise python_type(message) from e
+            attr, kwarg = identifier_kwarg
+            raise python_type(message, **{kwarg: _identifier(e, attr)}) from e
     raise SystemException(f"The property or method '{context}' caused an exception: {e}") from e
 
 

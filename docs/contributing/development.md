@@ -61,7 +61,7 @@ All three tools are configured in `pyproject.toml`:
   imports. A small set of checks is disabled on purpose, and the comments next to `disable` explain
   each one: late imports and the cycles they break, C#-parity class and module sizes, broad catches
   around .NET exceptions, and the line-length and import-order checks that Ruff and isort own. C#
-  names kept for parity (`ControlType.Button`, `Retry.While`, `PropertyCondition.And`) are allowed
+  names kept for parity (`ControlType.Button`, `Retry.while_`, `PropertyCondition.And`) are allowed
   through `class-const-naming-style` and `good-names-rgxs`.
 - **Bandit** (`[tool.bandit]`). Do not silence a finding without saying why. Prefer fixing it. For
   a silent `except: pass`, log at `debug` with `exc_info=True`. If a finding really is safe, use

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from flaui.lib.config import DEFAULT_BIN_HOME, Settings, VideoRecordingMode, settings
+from flaui.lib.config import DEFAULT_BIN_HOME, Settings, settings
 
 
 def test_settings_bin_home_points_to_bundled_dlls() -> None:
@@ -56,10 +56,3 @@ def test_main_window_timeout_rejects_negative(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("FLAUI_MAIN_WINDOW_TIMEOUT", "-1")
     with pytest.raises(ValueError):
         Settings()
-
-
-def test_video_recording_mode_members() -> None:
-    """VideoRecordingMode exposes the expected members and values."""
-    assert VideoRecordingMode.NONE.value is None
-    assert VideoRecordingMode.ONEPERTEST.value == "OnePerTest"
-    assert VideoRecordingMode.ONEPERFIXTURE.value == "OnePerFixture"

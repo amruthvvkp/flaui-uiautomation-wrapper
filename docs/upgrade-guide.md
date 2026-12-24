@@ -4,6 +4,7 @@ This guide covers the two ways people arrive at **FlaUI for Python 1.x**:
 
 - **[Upgrading from 0.x](#upgrading-from-0x)**: you used the old 0.x release on PyPI, published
   several years ago.
+- **[Changes since the 1.0 betas](#changes-since-the-10-betas)**: renamed APIs, old to new.
 - **[Migrating from FlaUI C#](#migrating-from-flaui-c)**: you have FlaUI tests or tools in C# and
   want to move them, or write new ones, in Python.
 
@@ -89,6 +90,43 @@ New in 1.x and worth adopting:
 - [ ] Catch the new [Python exceptions](api/exceptions.md) instead of raw .NET errors.
 - [ ] Re-run against [Basics](basics.md) to confirm the flow.
 
+## Changes since the 1.0 betas
+
+Before 1.0 final, several names that only ever shipped in the 1.0.0bN pre-releases were made
+consistently snake_case, or had typos fixed. They were renamed outright, with **no deprecated
+aliases**, because no stable release ever carried the old names. If you wrote tests against a
+1.0 beta, update them with this table. (This does not affect 0.x users, who are re-onboarding anyway.)
+
+| Beta name | Final name |
+|-----------|------------|
+| `Retry.While`, `WhileNot`, `WhileTrue`, `WhileFalse`, `WhileNull`, `WhileNotNull`, `WhileEmpty`, `WhileException` | `Retry.while_`, `while_not`, `while_true`, `while_false`, `while_null`, `while_not_null`, `while_empty`, `while_exception` |
+| `Retry.IsTimeOutReached` | `Retry.is_timeout_reached` |
+| `condition.And(b)`, `.Or(b)`, `.Not()` | `condition.and_(b)`, `.or_(b)`, `.not_()`, or the operators `a & b`, `a \| b`, `~a` |
+| `condition.Not(b)` (meant *a AND NOT b*) | `a & ~b` |
+| `condition.Equals(other)` / `condition.ToString()` | `condition.equals(other)` / `condition.to_string()` |
+| `PropertyCondition.Property` / `.Value` / `.PropertyConditionFlags` | `.property` / `.value` / `.property_condition_flags` |
+| `ConditionFactory(raw_cf=...)`, `.raw_cf` | `raw_condition_factory` |
+| `Wait.until_responsive_hwnd(hWnd=..., timeout=...)` | `Wait.until_responsive_hwnd(hwnd=..., timeout_in_secs=...)` |
+| `Wait.until_input_is_processed(wait_timeout_in_secs=...)` | `Wait.until_input_is_processed(timeout_in_secs=...)` |
+| `Rectangle.interset(...)` | `Rectangle.intersect(...)` |
+| `Application.launch_store_app(app_user_model_ltd=...)` | `launch_store_app(app_user_model_id=...)` |
+| `Application.wait_while_busy(time_out=...)`, `wait_while_main_handle_is_missing(time_out=...)` | `timeout=...` (still milliseconds) |
+| `AutomationElement.is_property_supported_direct(property=...)` | `is_property_supported_direct(property_id=...)` |
+| `TextRange.compare(range=...)` | `TextRange.compare(other=...)` |
+| `Calendar.select_date(date=...)`, `Calendar.add_to_selection(date=...)`, `TypeCast.cs_datetime(date=...)` | `value=...` |
+| `ColorData.cs_object`, `ColorData(cs_object=...)` | `ColorData.raw_value`, `ColorData(raw_value=...)` |
+| `CacheRequest(_cs_instance=...)`, `CacheRequest(automation)` | `CacheRequest(raw_cache_request=...)`, `CacheRequest()` |
+| `flaui.lib.config.VideoRecordingMode` | Removed (it had no consumer); configure recording in your own test framework. |
+
+Also changed:
+
+- `AutomationProperty.to_string` is now a method: write `prop.to_string()`.
+- `Application.launch`, `launch_store_app`, `attach` and `attach_or_launch` return the
+  `Application` instead of `None`. `Application.launch_new(...)` and `Application.attach_to(...)`
+  are classmethod factories that return a new instance.
+- `double_click`, `right_click` and `right_double_click` gained a `post_wait=` argument, like `click`.
+- Timeouts are in **milliseconds** except the `Wait` helpers, whose parameters end in `_secs`.
+
 ## Migrating from FlaUI C#
 
 The Python API is a **1:1 port** of FlaUI. Class names, the element hierarchy, and the
@@ -139,21 +177,21 @@ show the C# next to the Python in tabs throughout. Start with [Basics](basics.md
 |----------|------------------|-------|
 | `using FlaUI.UIA3;` | `setup_pythonnet_bridge()`, then `from flaui... import ...` | The bridge call must come before any C#-backed import. |
 | `new UIA3Automation()` / `new UIA2Automation()` | `Automation(UIAutomationTypes.UIA3)` / `UIA2` | `automation.automation_base` is the typed facade; `automation.cs_automation` is the raw C# object. |
-| `Application.Launch(path)` → `app` | `automation.application.launch(path)` | Returns `None`. The application lives on `automation.application`. |
+| `Application.Launch(path)` → `app` | `automation.application.launch(path)` | Returns the `Application`, so calls chain. It also lives on `automation.application`. |
 | `Application.LaunchStoreApp(aumid)` | `automation.application.launch_store_app(aumid)` | |
 | `Application.Attach(name)` | `automation.application.attach(name)` | |
 | `app.GetMainWindow(automation)` | `automation.application.get_main_window(automation)` | |
 | `automation.ConditionFactory` | `automation.cf` | |
 | `FindFirstDescendant(cf => cf.ByName("OK"))` | `find_first_descendant(cf.by_name("OK"))` | Pass a condition, not a lambda. |
-| `FindFirst…` returns `null` | raises `ElementNotFound` | Poll with `Retry.WhileException` instead of `Retry.WhileNull`. |
+| `FindFirst…` returns `null` | raises `ElementNotFound` | Poll with `Retry.while_exception` instead of `Retry.while_null`. |
 | `FindAll…` returns `AutomationElement[]` | returns `AutomationElementCollection` (a `list`) | Adds `.first`, `.filter`, `.where`. |
 | `.AsButton()`, `.AsTextBox()`, … | `.as_button()`, `.as_text_box()`, … | |
 | `element.Name`, `checkBox.ToggleState` | `element.name`, `check_box.toggle_state` | Properties stay properties, renamed to snake_case. |
 | `button.Invoke()`, `tab.SelectTabItem(1)` | `button.invoke()`, `tab.select_tab_item(1)` | Methods stay methods, renamed to snake_case. |
-| `a.And(b)`, `a.Or(b)`, `a.Not()` | `a & b`, `a \| b`, `~a` (or `a.and_(b)`, `a.or_(b)`, `a.not_()`) | The C# names still work as aliases. The legacy `a.Not(b)` means *a AND NOT b* (`a & ~b`). |
+| `a.And(b)`, `a.Or(b)`, `a.Not()` | `a & b`, `a \| b`, `~a` (or `a.and_(b)`, `a.or_(b)`, `a.not_()`) | |
 | `TrueCondition.Default`, `FalseCondition.Default` | `ConditionFactory.true_condition()`, `ConditionFactory.false_condition()` | Also `TrueCondition.default()` / `FalseCondition.default()`. |
 | `TimeSpan.FromSeconds(5)` | `5000` (int milliseconds) | Applies to `Retry` and `timeout=` arguments. |
-| `Retry.WhileNull(...).Result` | `Retry.WhileNull(...)` | Python returns the value directly. |
+| `Retry.WhileNull(...).Result` | `Retry.while_null(...)` | Python returns the value directly. |
 | `Click(); Wait.UntilInputIsProcessed();` | `click(post_wait=True)` | `post_wait` is a Python addition. |
 | `ToggleState.On`, `ControlType.Button` | `ToggleState.On`, `ControlType.Button` | Same enum names, from `flaui.core.definitions`. |
 | .NET exceptions | [Python exceptions](api/exceptions.md) | e.g. `PatternNotSupportedException`, `ElementNotFound`. |

@@ -66,7 +66,7 @@ class Application:
     Wrapper for an application which should be automated
     """
 
-    _application = CSApplication
+    raw_application = CSApplication
 
     def __enter__(self) -> "Application":
         """Enter the runtime context and return the application instance.
@@ -90,7 +90,7 @@ class Application:
         :param traceback: The traceback for the exception, if any.
         """
         # Nothing was launched/attached, so there is no live process to clean up.
-        if self._application is CSApplication:
+        if self.raw_application is CSApplication:
             return
         try:
             self.close()
@@ -106,7 +106,7 @@ class Application:
 
         :return: Application process name
         """
-        return self._application.Name
+        return self.raw_application.Name
 
     @property
     def process_id(self) -> int:
@@ -114,7 +114,7 @@ class Application:
 
         :return: Application Process ID
         """
-        return self._application.ProcessId
+        return self.raw_application.ProcessId
 
     @property
     def is_store_app(self) -> bool:
@@ -122,7 +122,7 @@ class Application:
 
         :return: True if app is a Windows Store App else False
         """
-        return self._application.IsStoreApp
+        return self.raw_application.IsStoreApp
 
     @property
     def has_exited(self) -> bool:
@@ -130,7 +130,7 @@ class Application:
 
         :return: Exit flag
         """
-        return self._application.HasExited
+        return self.raw_application.HasExited
 
     @property
     def main_window_handle(self) -> int:
@@ -138,7 +138,7 @@ class Application:
 
         :return: Main handle ID
         """
-        return self._application.MainWindowHandle
+        return self.raw_application.MainWindowHandle
 
     @property
     def exit_code(self) -> int:
@@ -148,7 +148,7 @@ class Application:
 
         :return: Exit code
         """
-        return self._application.ExitCode
+        return self.raw_application.ExitCode
 
     @property
     def close_timeout(self) -> int:
@@ -156,7 +156,7 @@ class Application:
 
         :return: Timeout value
         """
-        return self._application.CloseTimeout
+        return self.raw_application.CloseTimeout
 
     @close_timeout.setter
     def close_timeout(self, value: int) -> None:
@@ -164,7 +164,7 @@ class Application:
 
         :param value: Timeout value
         """
-        self._application.CloseTimeout = value
+        self.raw_application.CloseTimeout = value
 
     def get_all_top_level_windows(self, automation: Any) -> List[Window]:
         """Gets all top level windows from the application.
@@ -172,7 +172,7 @@ class Application:
         :param automation: The automation object to use.
         :return: Get's all top level windows form the application
         """
-        parsed = self._application.GetAllTopLevelWindows(_coerce_cs_automation(automation))
+        parsed = self.raw_application.GetAllTopLevelWindows(_coerce_cs_automation(automation))
         return [Window(raw_element=element) for element in parsed]
 
     def get_main_window(self, automation: Any) -> Window:
@@ -193,7 +193,7 @@ class Application:
 
         # Initial wait for main handle (never longer than the overall budget)
         try:
-            self.wait_while_main_handle_is_missing(time_out=min(3000, total_timeout_ms))
+            self.wait_while_main_handle_is_missing(timeout=min(3000, total_timeout_ms))
         except Exception:
             logger.debug("Initial wait for the main window handle failed", exc_info=True)
 
@@ -214,7 +214,7 @@ class Application:
 
             # Try to get the main window
             try:
-                win = self._application.GetMainWindow(_automation, TypeCast.cs_timespan(poll_interval_ms))
+                win = self.raw_application.GetMainWindow(_automation, TypeCast.cs_timespan(poll_interval_ms))
                 if win is not None:
                     return Window(raw_element=win)
             except Exception as e:
@@ -223,7 +223,7 @@ class Application:
             # If main handle still missing, wait a bit and retry
             try:
                 if not self.main_window_handle:
-                    self.wait_while_main_handle_is_missing(time_out=poll_interval_ms)
+                    self.wait_while_main_handle_is_missing(timeout=poll_interval_ms)
             except Exception:
                 # swallow and retry
                 logger.debug("Waiting for the main window handle failed; retrying", exc_info=True)
@@ -231,7 +231,7 @@ class Application:
 
         # Final attempt before giving up
         try:
-            win = self._application.GetMainWindow(_automation, TypeCast.cs_timespan(1000))
+            win = self.raw_application.GetMainWindow(_automation, TypeCast.cs_timespan(1000))
             if win is not None:
                 return Window(raw_element=win)
         except Exception as e:
@@ -242,13 +242,33 @@ class Application:
             raise last_err
         raise RuntimeError("Failed to get main window: unknown error")
 
-    def launch(self, executable: str, arguments: Optional[str] = None) -> None:
+    @classmethod
+    def launch_new(cls, executable: str, arguments: Optional[str] = None) -> "Application":
+        """Launch the given executable in a new :class:`Application` (C# ``Application.Launch``).
+
+        :param executable: The executable to launch.
+        :param arguments: Arguments to executable, defaults to None
+        :return: The new application.
+        """
+        return cls().launch(executable, arguments)
+
+    @classmethod
+    def attach_to(cls, process: Union[str, int]) -> "Application":
+        """Attach to a process with a new :class:`Application` (C# ``Application.Attach``).
+
+        :param process: The id/process/path of executable of the process to attach to.
+        :return: The new application.
+        """
+        return cls().attach(process)
+
+    def launch(self, executable: str, arguments: Optional[str] = None) -> "Application":
         """Launches the given executable.
 
         :param executable: The executable to launch.
         :param arguments: Arguments to executable, defaults to None
+        :return: This application, so calls can be chained.
         """
-        self._application = self._application.Launch(executable, arguments)
+        self.raw_application = self.raw_application.Launch(executable, arguments)
         # Allow process association and main handle to stabilize for simple apps like Notepad
         try:
             self.wait_while_main_handle_is_missing(2000)
@@ -265,39 +285,46 @@ class Application:
                 self.wait_while_main_handle_is_missing(2000)
             except Exception:
                 logger.debug("attach_or_launch fallback failed for %s", executable, exc_info=True)
+        return self
 
-    def launch_store_app(self, app_user_model_ltd: str, arguments: Optional[str] = None) -> None:
+    def launch_store_app(self, app_user_model_id: str, arguments: Optional[str] = None) -> "Application":
         """Launches a store application.
 
-        :param app_user_model_ltd: The app id of the application to launch.
+        :param app_user_model_id: The app id of the application to launch.
         :param arguments: The arguments to pass to the application., defaults to None
+        :return: This application, so calls can be chained.
         """
-        self._application = self._application.LaunchStoreApp(app_user_model_ltd, arguments)
+        self.raw_application = self.raw_application.LaunchStoreApp(app_user_model_id, arguments)
+        return self
 
-    def attach(self, process: Union[str, int]) -> None:
+    def attach(self, process: Union[str, int]) -> "Application":
         """Attaches to a given process id.
 
         :param process: The id/process/path of executable of the process to attach to.
+        :return: This application, so calls can be chained.
         """
-        self._application = self._application.Attach(process)
+        self.raw_application = self.raw_application.Attach(process)
+        return self
 
-    def attach_or_launch(self, process: Union[str, int]) -> None:
+    def attach_or_launch(self, process: Union[str, int]) -> "Application":
         """Attaches or launches the given process.
 
         :param process: The id/process/path of executable of the process to attach to.
+        :return: This application, so calls can be chained.
         """
         from System.Diagnostics import ProcessStartInfo  # pyright: ignore
 
         _process = ProcessStartInfo(process)
-        self._application = self._application.AttachOrLaunch(_process)
+        self.raw_application = self.raw_application.AttachOrLaunch(_process)
+        return self
 
     def kill(self) -> None:
         """Kills the applications and waits until it is closed."""
-        self._application.Kill()
+        self.raw_application.Kill()
 
     def dispose(self) -> None:
         """Disposes the application."""
-        self._application.Dispose()
+        self.raw_application.Dispose()
 
     def close(self, kill_if_close_fails: bool = True) -> bool:
         """Closes the application. Force-closes it after a small timeout.
@@ -305,20 +332,20 @@ class Application:
         :param kill_if_close_fails: A flag to indicate if the process should be killed if closing fails within the timeout, defaults to True
         :return: Returns true if the application was closed normally and false if it could not be closed gracefully.
         """
-        return self._application.Close(kill_if_close_fails)
+        return self.raw_application.Close(kill_if_close_fails)
 
-    def wait_while_main_handle_is_missing(self, time_out: Optional[int] = None) -> bool:
+    def wait_while_main_handle_is_missing(self, timeout: Optional[int] = None) -> bool:
         """Waits until the main handle is set.
 
-        :param time_out: An optional timeout in milliseconds. If null is passed, the timeout is infinite., defaults to None
+        :param timeout: An optional timeout in milliseconds. If null is passed, the timeout is infinite., defaults to None
         :return: True if a main window handle is found, else False.
         """
-        return self._application.WaitWhileMainHandleIsMissing(TypeCast.cs_timespan(time_out) if time_out else time_out)
+        return self.raw_application.WaitWhileMainHandleIsMissing(TypeCast.cs_timespan(timeout) if timeout else timeout)
 
-    def wait_while_busy(self, time_out: Optional[int] = None) -> bool:
+    def wait_while_busy(self, timeout: Optional[int] = None) -> bool:
         """Waits as long as the application is busy.
 
-        :param time_out: An optional timeout in milliseconds. If null is passed, the timeout is infinite., defaults to None
+        :param timeout: An optional timeout in milliseconds. If null is passed, the timeout is infinite., defaults to None
         :return: True if the application is idle, else False.
         """
-        return self._application.WaitWhileBusy(TypeCast.cs_timespan(time_out) if time_out else time_out)
+        return self.raw_application.WaitWhileBusy(TypeCast.cs_timespan(timeout) if timeout else timeout)

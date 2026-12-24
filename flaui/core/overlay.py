@@ -61,7 +61,7 @@ class OverlayManager(BaseModel):
         :param color: The border color.
         :param duration_in_ms: How long to show the overlay, in milliseconds.
         """
-        self.raw_overlay_manager.Show(rectangle.raw_value, color.cs_object, duration_in_ms)
+        self.raw_overlay_manager.Show(rectangle.raw_value, color.raw_value, duration_in_ms)
 
     @handle_csharp_exceptions
     def show_blocking(self, rectangle: Rectangle, color: ColorData, duration_in_ms: int) -> None:
@@ -71,7 +71,7 @@ class OverlayManager(BaseModel):
         :param color: The border color.
         :param duration_in_ms: How long to show the overlay, in milliseconds.
         """
-        self.raw_overlay_manager.ShowBlocking(rectangle.raw_value, color.cs_object, duration_in_ms)
+        self.raw_overlay_manager.ShowBlocking(rectangle.raw_value, color.raw_value, duration_in_ms)
 
     @handle_csharp_exceptions
     def dispose(self) -> None:

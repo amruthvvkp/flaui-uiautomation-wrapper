@@ -20,7 +20,7 @@ def _app_with_mock() -> tuple[Application, MagicMock]:
     """Return an ``Application`` whose backing C# object is a fresh ``MagicMock``."""
     app = Application()
     fake = MagicMock()
-    app._application = fake
+    app.raw_application = fake
     return app, fake
 
 
@@ -93,7 +93,7 @@ def test_launch_rebinds_to_launched_process() -> None:
     app.launch("notepad.exe", "arg")
 
     fake.Launch.assert_called_once_with("notepad.exe", "arg")
-    assert app._application is launched
+    assert app.raw_application is launched
 
 
 def test_launch_falls_back_to_attach_or_launch_when_unbound() -> None:
@@ -108,7 +108,7 @@ def test_launch_falls_back_to_attach_or_launch_when_unbound() -> None:
     app.launch("notepad.exe")
 
     launched.AttachOrLaunch.assert_called_once()
-    assert app._application is attached
+    assert app.raw_application is attached
 
 
 def test_launch_store_app_rebinds() -> None:
@@ -118,7 +118,7 @@ def test_launch_store_app_rebinds() -> None:
     fake.LaunchStoreApp.return_value = store
     app.launch_store_app("Some.App_id", "arg")
     fake.LaunchStoreApp.assert_called_once_with("Some.App_id", "arg")
-    assert app._application is store
+    assert app.raw_application is store
 
 
 def test_attach_rebinds() -> None:
@@ -128,7 +128,7 @@ def test_attach_rebinds() -> None:
     fake.Attach.return_value = attached
     app.attach(1234)
     fake.Attach.assert_called_once_with(1234)
-    assert app._application is attached
+    assert app.raw_application is attached
 
 
 def test_attach_or_launch_rebinds() -> None:
@@ -138,7 +138,7 @@ def test_attach_or_launch_rebinds() -> None:
     fake.AttachOrLaunch.return_value = bound
     app.attach_or_launch("notepad.exe")
     fake.AttachOrLaunch.assert_called_once()
-    assert app._application is bound
+    assert app.raw_application is bound
 
 
 def test_kill_dispose_close_delegate() -> None:

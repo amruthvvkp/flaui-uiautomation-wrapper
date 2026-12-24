@@ -11,7 +11,7 @@
       focus, for example when another window overlaps it. Call `set_foreground()` on the window
       before `expand()`.
     - **Wait for the state, not a fixed sleep.** The drop-down animates open. Poll
-      `expand_collapse_state` with `Retry.While` until it reports `ExpandCollapseState.Expanded`.
+      `expand_collapse_state` with `Retry.while_` until it reports `ExpandCollapseState.Expanded`.
     - **Editable combo boxes** take text through `editable_text`; setting it selects the matching
       item.
 

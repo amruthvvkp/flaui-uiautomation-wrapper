@@ -293,6 +293,17 @@ def find_all_children(self, condition: Optional[PropertyCondition] = None) -> Li
             for _ in self.raw_element.FindAllChildren(condition.cs_condition)]
 ```
 
+### Timeouts, holder fields and renames
+
+- **Units.** Timeouts are **milliseconds** (`Retry.*`, `Application.wait_*(timeout=)`, `Automation(timeout=)`,
+  `TypeCast.cs_timespan`). The `Wait` helpers are the exception and take **seconds**; their parameters end in
+  `_secs` (`timeout_in_secs`). `Keyboard` and `Touch` have no `post_wait`; it is for mouse and element input only.
+- **Holder fields.** `raw_<thing>` is the stored C# reference (`raw_element`, `raw_application`,
+  `raw_cache_request`, `raw_condition_factory`, `raw_value`); `cs_object` is a computed "give me the C# value"
+  property on `Point`/`Rectangle`/`CaptureSettings`.
+- **Renames.** Rename outright, update every caller, test, doc and example, and record the change in the "Changes since
+  the 1.0 betas" table in `docs/upgrade-guide.md`. Add no deprecated aliases for names that only shipped in pre-releases.
+
 ### Type conversion utilities
 
 `flaui/lib/collections.py` provides helpers for crossing the boundary:

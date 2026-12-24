@@ -45,7 +45,7 @@ class Automation:
             UIA3Automation() if ui_automation_type == UIAutomationTypes.UIA3 else UIA2Automation()
         )
         self.cs_automation: Any = self.automation_base.raw_automation
-        self.cf = ConditionFactory(raw_cf=self.cs_automation.ConditionFactory)
+        self.cf = ConditionFactory(raw_condition_factory=self.cs_automation.ConditionFactory)
         self.tree_walker: Any = self.cs_automation.TreeWalkerFactory.GetRawViewWalker()
         self.application: Application = Application()
 

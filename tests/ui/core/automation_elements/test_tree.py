@@ -38,7 +38,7 @@ class TestTree:
         :param item: Tree or tree item whose children to wait for.
         :param count: Minimum number of child items to wait for.
         """
-        Retry.WhileFalse(lambda: len(item.items) >= count, timeout=5000, interval=100)
+        Retry.while_false(lambda: len(item.items) >= count, timeout=5000, interval=100)
 
     def test_selection(self, tree_elements: Tree) -> None:
         """Tests Selection of Tree controls"""

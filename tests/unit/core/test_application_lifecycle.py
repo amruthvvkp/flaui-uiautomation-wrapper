@@ -22,7 +22,7 @@ def test_exit_closes_a_launched_application() -> None:
     """__exit__ gracefully closes the underlying application when one is bound."""
     app = Application()
     fake = MagicMock()
-    app._application = fake
+    app.raw_application = fake
     app.__exit__(None, None, None)
     fake.Close.assert_called_once()
 
@@ -32,7 +32,7 @@ def test_exit_disposes_when_close_fails() -> None:
     app = Application()
     fake = MagicMock()
     fake.Close.side_effect = RuntimeError("close failed")
-    app._application = fake
+    app.raw_application = fake
     app.__exit__(None, None, None)
     fake.Dispose.assert_called_once()
 
@@ -43,6 +43,6 @@ def test_exit_swallows_dispose_failure() -> None:
     fake = MagicMock()
     fake.Close.side_effect = RuntimeError("close failed")
     fake.Dispose.side_effect = RuntimeError("dispose failed")
-    app._application = fake
+    app.raw_application = fake
     # Should not raise.
     assert app.__exit__(None, None, None) is None

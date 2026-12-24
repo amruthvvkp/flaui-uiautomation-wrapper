@@ -63,7 +63,7 @@ class AutomationBase(BaseModel):
     @handle_csharp_exceptions
     def condition_factory(self) -> ConditionFactory:
         """Return a Python wrapper around the C# ConditionFactory."""
-        return ConditionFactory(raw_cf=self.raw_automation.ConditionFactory)
+        return ConditionFactory(raw_condition_factory=self.raw_automation.ConditionFactory)
 
     @property
     @handle_csharp_exceptions

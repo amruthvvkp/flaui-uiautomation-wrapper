@@ -25,13 +25,13 @@ class Wait:
     DEFAULT_TIMEOUT = 1  # in seconds
 
     @staticmethod
-    def until_input_is_processed(wait_timeout_in_secs: Optional[float] = None) -> None:
+    def until_input_is_processed(timeout_in_secs: Optional[float] = None) -> None:
         """
         Waits a little to allow inputs (mouse, keyboard, ...) to be processed.
 
-        :param wait_timeout_in_secs: An optional timeout. If no value or None is passed, the timeout is 100ms.
+        :param timeout_in_secs: An optional timeout in **seconds**. If no value or None is passed, the timeout is 100ms.
         """
-        wait_time = wait_timeout_in_secs if wait_timeout_in_secs is not None else 0.1  # default to 100ms
+        wait_time = timeout_in_secs if timeout_in_secs is not None else 0.1  # default to 100ms
         time.sleep(wait_time)
 
     @staticmethod
@@ -51,19 +51,19 @@ class Wait:
         return bool(CSWait.UntilResponsive(raw, TimeSpan.FromSeconds(seconds)))
 
     @staticmethod
-    def until_responsive_hwnd(hWnd: Any, timeout: Optional[float] = None) -> bool:
+    def until_responsive_hwnd(hwnd: Any, timeout_in_secs: Optional[float] = None) -> bool:
         """Wait until the window with the given native handle accepts input again.
 
         Mirrors C# ``Wait.UntilResponsive(IntPtr, TimeSpan)``.
 
-        :param hWnd: The window handle, as an ``int`` (e.g. ``app.main_window_handle``) or ``IntPtr``.
-        :param timeout: How long to wait, in **seconds**, defaults to ``Wait.DEFAULT_TIMEOUT`` (1 s).
+        :param hwnd: The window handle, as an ``int`` (e.g. ``app.main_window_handle``) or ``IntPtr``.
+        :param timeout_in_secs: How long to wait, in **seconds**, defaults to ``Wait.DEFAULT_TIMEOUT`` (1 s).
         :return: True if the window became responsive in time, False otherwise.
         """
         from System import IntPtr, TimeSpan  # pyright: ignore
 
-        handle = hWnd if isinstance(hWnd, IntPtr) else IntPtr(int(hWnd))
-        seconds = timeout if timeout is not None else Wait.DEFAULT_TIMEOUT
+        handle = hwnd if isinstance(hwnd, IntPtr) else IntPtr(int(hwnd))
+        seconds = timeout_in_secs if timeout_in_secs is not None else Wait.DEFAULT_TIMEOUT
         return bool(CSWait.UntilResponsive(handle, TimeSpan.FromSeconds(seconds)))
 
     @staticmethod
@@ -245,14 +245,14 @@ class PressedKeys:
 
         :param cs_disposable: The C# ``IDisposable`` that releases the keys when disposed.
         """
-        self._cs_disposable = cs_disposable
+        self.raw_disposable = cs_disposable
         self._released = False
 
     def release(self) -> None:
         """Release the held keys. Calling it again does nothing."""
         if not self._released:
             self._released = True
-            self._cs_disposable.Dispose()
+            self.raw_disposable.Dispose()
 
     def __enter__(self) -> "PressedKeys":
         """Return this handle; the keys are already held down."""

@@ -55,13 +55,13 @@ method by what you're waiting for:
 === "C#"
 
     ```csharp
-    var button = Retry.WhileNull(
+    var button = Retry.while_null(
         () => window.FindFirstDescendant(cf.ByAutomationId("InvokableButton")),
         timeout: TimeSpan.FromSeconds(5),
         interval: TimeSpan.FromMilliseconds(100),
         throwOnTimeout: true).Result.AsButton();
 
-    var ready = Retry.WhileFalse(() => button.IsEnabled, TimeSpan.FromSeconds(2)).Result;
+    var ready = Retry.while_false(() => button.IsEnabled, TimeSpan.FromSeconds(2)).Result;
     ```
 
 How it differs from C#:
@@ -71,7 +71,7 @@ How it differs from C#:
   other methods only retry on `ValueError` / `AssertionError` (and only with
   `ignore_exception=True`); any other exception stops them straight away.
 - **No `RetryResult`.** Python returns the value or `bool` directly, rather than `.Result`.
-- **No separate check function.** C#'s `Retry.While(method, checkMethod)` tests a second callable;
+- **No separate check function.** C#'s `Retry.while_(method, checkMethod)` tests a second callable;
   Python's `While` tests the method's own return value for truthiness.
 - **`throw_on_timeout`** behaves differently depending on the method: `WhileFalse` / `WhileTrue` /
   `WhileNull` / `WhileNotNull` return quietly on timeout unless it is set, while `While`,
@@ -189,7 +189,7 @@ Build your own from Python values with `raw_value=`:
     var blue = Color.FromName("Blue");
     ```
 
-Each wrapper exposes `.raw_value` (or `.cs_object` for colours) when you need to hand the real
+Each wrapper exposes `.raw_value` when you need to hand the real
 .NET value to FlaUI yourself.
 
 ## Screenshots and video

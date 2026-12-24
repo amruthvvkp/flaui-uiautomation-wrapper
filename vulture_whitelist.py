@@ -128,12 +128,6 @@ _.try_get_pattern  # unused method
 # Public API (C# parity), used by callers and tests rather than inside the package.
 SystemInfo  # unused class
 
-# --- flaui/lib/config.py -----------------------------------------------------------------------------
-# `VideoRecordingMode` enum kept for API stability (see follow-ups in the GH-85 static-analysis PR).
-VideoRecordingMode  # unused class
-ONEPERTEST  # unused variable
-ONEPERFIXTURE  # unused variable
-
 # --- flaui/lib/enums.py ------------------------------------------------------------------------------
 # `KnownClassNames` member mirroring the C# class-name constant.
 TabControl  # unused variable
@@ -163,7 +157,6 @@ _.to_point  # unused method
 _.contains  # unused method
 _.from_ltrb  # unused method
 _.inflate  # unused method
-_.interset  # unused method
 _.intersects_with  # unused method
 _.union  # unused method
 _.immediate_exterior_north  # unused method
@@ -186,3 +179,5 @@ get_sta_executor  # unused function
 _._ui_automation_types  # unused attribute
 _.cf  # unused attribute
 _.tree_walker  # unused attribute
+
+_.intersect  # unused method

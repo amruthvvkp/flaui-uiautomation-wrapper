@@ -22,6 +22,8 @@ from tests.test_utilities.elements.wpf_application import WPFApplicationElements
 # A WPF drop-down also closes as soon as its window loses activation, and the four matrix apps
 # overlap on screen, so the fixtures bring this combo's window to the foreground first.
 _ANIMATION_WAIT_MS = 2000
+
+
 @pytest.mark.platform_limitation
 class TestComboBoxElements:
     """Tests for the Combobox class."""
@@ -82,7 +84,7 @@ class TestComboBoxElements:
         """Tests the expand and collapse methods."""
         for combobox in [editable_combo_box, non_editable_combo_box]:
             combobox.expand()
-            Retry.WhileFalse(
+            Retry.while_false(
                 lambda c=combobox: c.expand_collapse_state == ExpandCollapseState.Expanded,
                 timeout=_ANIMATION_WAIT_MS,
             )
@@ -90,7 +92,7 @@ class TestComboBoxElements:
                 "Combobox not expanded."
             )
             combobox.collapse()
-            Retry.WhileFalse(
+            Retry.while_false(
                 lambda c=combobox: c.expand_collapse_state == ExpandCollapseState.Collapsed,
                 timeout=_ANIMATION_WAIT_MS,
             )
@@ -115,9 +117,7 @@ class TestComboBoxElements:
         """
         try:
             item = non_editable_combo_box.items[item_index]
-            Retry.WhileFalse(lambda: not item.is_offscreen, timeout=_ANIMATION_WAIT_MS)
-            assert item == HasAttributes(is_offscreen=IsFalseLike), (
-                "Combobox item is offscreen."
-            )
+            Retry.while_false(lambda: not item.is_offscreen, timeout=_ANIMATION_WAIT_MS)
+            assert item == HasAttributes(is_offscreen=IsFalseLike), "Combobox item is offscreen."
         finally:
             non_editable_combo_box.collapse()

@@ -221,7 +221,7 @@ class KnownColor(Enum):
 class ColorData(BaseSettings):
     """Represents an ARGB (alpha, red, green, blue) System.Drawing.Color color object."""
 
-    cs_object: Any = Field(...)
+    raw_value: Any = Field(...)
 
     @property
     def is_named_color(self) -> bool:
@@ -231,7 +231,7 @@ class ColorData(BaseSettings):
         :return: True if this System.Drawing.Color was created by using either the System.Drawing.Color.FromName(System.String)
         method or the System.Drawing.Color.FromKnownColor(System.Drawing.KnownColor) method; otherwise, False.
         """
-        return self.cs_object.IsNamedColor
+        return self.raw_value.IsNamedColor
 
     @property
     def is_known_color(self) -> bool:
@@ -243,7 +243,7 @@ class ColorData(BaseSettings):
         either the System.Drawing.Color.FromName(System.String) method or the System.Drawing.Color.FromKnownColor(System.Drawing.KnownColor)
         method; otherwise, False.
         """
-        return self.cs_object.IsKnownColor
+        return self.raw_value.IsKnownColor
 
     @property
     def is_empty(self) -> bool:
@@ -251,7 +251,7 @@ class ColorData(BaseSettings):
 
         :return: This property returns True if this color is uninitialized; otherwise, False.
         """
-        return self.cs_object.IsEmpty
+        return self.raw_value.IsEmpty
 
     @property
     def is_system_color(self) -> str:
@@ -263,7 +263,7 @@ class ColorData(BaseSettings):
         the System.Drawing.Color.FromName(System.String) method or the System.Drawing.Color.FromKnownColor(System.Drawing.KnownColor)
         method; otherwise, False.
         """
-        return self.cs_object.IsSystemColor
+        return self.raw_value.IsSystemColor
 
     @property
     def name(self) -> str:
@@ -271,7 +271,7 @@ class ColorData(BaseSettings):
 
         :return: The name of this System.Drawing.Color.
         """
-        return self.cs_object.Name
+        return self.raw_value.Name
 
     @property
     def a(self) -> bytes:
@@ -279,7 +279,7 @@ class ColorData(BaseSettings):
 
         :return: The alpha component value of this System.Drawing.Color.
         """
-        return self.cs_object.A
+        return self.raw_value.A
 
     @property
     def b(self) -> bytes:
@@ -287,7 +287,7 @@ class ColorData(BaseSettings):
 
         :return: The blue component value of this System.Drawing.Color.
         """
-        return self.cs_object.B
+        return self.raw_value.B
 
     @property
     def r(self) -> bytes:
@@ -295,7 +295,7 @@ class ColorData(BaseSettings):
 
         :return: The red component value of this System.Drawing.Color.
         """
-        return self.cs_object.R
+        return self.raw_value.R
 
     @property
     def g(self) -> bytes:
@@ -303,7 +303,7 @@ class ColorData(BaseSettings):
 
         :return: The green component value of this System.Drawing.Color.
         """
-        return self.cs_object.G
+        return self.raw_value.G
 
     def equals(self, another_color: ColorData) -> bool:
         """Indicates whether the current object is equal to another object of the same type.
@@ -311,7 +311,7 @@ class ColorData(BaseSettings):
         :param another_color: An object to compare with this object.
         :return: True if the current object is equal to other; otherwise, False.
         """
-        return self.cs_object.Equals(another_color.cs_object)
+        return self.raw_value.Equals(another_color.raw_value)
 
     def get_brightness(self) -> float:
         """Gets the hue-saturation-lightness (HSL) lightness value for this System.Drawing.Color
@@ -320,14 +320,14 @@ class ColorData(BaseSettings):
         :return: The lightness of this System.Drawing.Color. The lightness ranges from 0.0 through
         1.0, where 0.0 represents black and 1.0 represents white.
         """
-        return self.cs_object.GetBrightness()
+        return self.raw_value.GetBrightness()
 
     def get_hash_code(self) -> int:
         """Returns a hash code for this System.Drawing.Color structure.
 
         :return: An integer value that specifies the hash code for this System.Drawing.Color.
         """
-        return self.cs_object.GetHashCode()
+        return self.raw_value.GetHashCode()
 
     def get_hue(self) -> float:
         """Gets the hue-saturation-lightness (HSL) hue value, in degrees, for this System.Drawing.Color
@@ -336,7 +336,7 @@ class ColorData(BaseSettings):
         :return: The hue, in degrees, of this System.Drawing.Color. The hue is measured in degrees,
         ranging from 0.0 through 360.0, in HSL color space.
         """
-        return self.cs_object.GetHashCode()
+        return self.raw_value.GetHashCode()
 
     def get_saturation(self) -> float:
         """Gets the hue-saturation-lightness (HSL) saturation value for this System.Drawing.Color
@@ -345,14 +345,14 @@ class ColorData(BaseSettings):
         :return: The saturation of this System.Drawing.Color. The saturation ranges from 0.0 through
         1.0, where 0.0 is grayscale and 1.0 is the most saturated.
         """
-        return self.cs_object.GetSaturation()
+        return self.raw_value.GetSaturation()
 
     def to_argb(self) -> int:
         """Gets the 32-bit ARGB value of this System.Drawing.Color structure.
 
         :return: The 32-bit ARGB value of this System.Drawing.Color.
         """
-        return self.cs_object.ToArgb()
+        return self.raw_value.ToArgb()
 
     def to_known_color(self) -> KnownColor:
         """Gets the System.Drawing.KnownColor value of this System.Drawing.Color structure.
@@ -362,7 +362,7 @@ class ColorData(BaseSettings):
         method or the System.Drawing.Color.FromKnownColor(System.Drawing.KnownColor)
         method; otherwise, 0.
         """
-        return KnownColor(self.cs_object.ToKnownColor())
+        return KnownColor(self.raw_value.ToKnownColor())
 
     def to_string(self) -> int:
         """Converts this System.Drawing.Color structure to a human-readable string.
@@ -373,7 +373,7 @@ class ColorData(BaseSettings):
         method; otherwise, a string that consists of the ARGB component names and their
         values.
         """
-        return self.cs_object.ToString()
+        return self.raw_value.ToString()
 
 
 # Treating this as an Enum class is resulting in the below error -
@@ -393,149 +393,149 @@ class Color:
     # X11 colour table from https://drafts.csswg.org/css-color-4/, with
     # gray/grey spelling issues fixed.  This is a superset of HTML 4.0
     # colour names used in CSS 1.
-    AliceBlue = ColorData(cs_object=CSColor.AliceBlue)
-    AntiqueWhite = ColorData(cs_object=CSColor.AntiqueWhite)
-    Aqua = ColorData(cs_object=CSColor.Aqua)
-    Aquamarine = ColorData(cs_object=CSColor.Aquamarine)
-    Azure = ColorData(cs_object=CSColor.Azure)
-    Beige = ColorData(cs_object=CSColor.Beige)
-    Bisque = ColorData(cs_object=CSColor.Bisque)
-    Black = ColorData(cs_object=CSColor.Black)
-    BlanchedAlmond = ColorData(cs_object=CSColor.BlanchedAlmond)
-    Blue = ColorData(cs_object=CSColor.Blue)
-    BlueViolet = ColorData(cs_object=CSColor.BlueViolet)
-    Brown = ColorData(cs_object=CSColor.Brown)
-    BurlyWood = ColorData(cs_object=CSColor.BurlyWood)
-    CadetBlue = ColorData(cs_object=CSColor.CadetBlue)
-    Chartreuse = ColorData(cs_object=CSColor.Chartreuse)
-    Chocolate = ColorData(cs_object=CSColor.Chocolate)
-    Coral = ColorData(cs_object=CSColor.Coral)
-    CornflowerBlue = ColorData(cs_object=CSColor.CornflowerBlue)
-    Cornsilk = ColorData(cs_object=CSColor.Cornsilk)
-    Crimson = ColorData(cs_object=CSColor.Crimson)
-    Cyan = ColorData(cs_object=CSColor.Cyan)
-    DarkBlue = ColorData(cs_object=CSColor.DarkBlue)
-    DarkCyan = ColorData(cs_object=CSColor.DarkCyan)
-    DarkGoldenrod = ColorData(cs_object=CSColor.DarkGoldenrod)
-    DarkGray = ColorData(cs_object=CSColor.DarkGray)
-    DarkGreen = ColorData(cs_object=CSColor.DarkGreen)
-    DarkKhaki = ColorData(cs_object=CSColor.DarkKhaki)
-    DarkMagenta = ColorData(cs_object=CSColor.DarkMagenta)
-    DarkOliveGreen = ColorData(cs_object=CSColor.DarkOliveGreen)
-    DarkOrange = ColorData(cs_object=CSColor.DarkOrange)
-    DarkOrchid = ColorData(cs_object=CSColor.DarkOrchid)
-    DarkRed = ColorData(cs_object=CSColor.DarkRed)
-    DarkSalmon = ColorData(cs_object=CSColor.DarkSalmon)
-    DarkSeaGreen = ColorData(cs_object=CSColor.DarkSeaGreen)
-    DarkSlateBlue = ColorData(cs_object=CSColor.DarkSlateBlue)
-    DarkSlateGray = ColorData(cs_object=CSColor.DarkSlateGray)
-    DarkTurquoise = ColorData(cs_object=CSColor.DarkTurquoise)
-    DarkViolet = ColorData(cs_object=CSColor.DarkViolet)
-    DeepPink = ColorData(cs_object=CSColor.DeepPink)
-    DeepSkyBlue = ColorData(cs_object=CSColor.DeepSkyBlue)
-    DimGray = ColorData(cs_object=CSColor.DimGray)
-    DodgerBlue = ColorData(cs_object=CSColor.DodgerBlue)
-    Firebrick = ColorData(cs_object=CSColor.Firebrick)
-    FloralWhite = ColorData(cs_object=CSColor.FloralWhite)
-    ForestGreen = ColorData(cs_object=CSColor.ForestGreen)
-    Fuchsia = ColorData(cs_object=CSColor.Fuchsia)
-    Gainsboro = ColorData(cs_object=CSColor.Gainsboro)
-    GhostWhite = ColorData(cs_object=CSColor.GhostWhite)
-    Gold = ColorData(cs_object=CSColor.Gold)
-    Goldenrod = ColorData(cs_object=CSColor.Goldenrod)
-    Gray = ColorData(cs_object=CSColor.Gray)
-    Green = ColorData(cs_object=CSColor.Green)
-    GreenYellow = ColorData(cs_object=CSColor.GreenYellow)
-    Honeydew = ColorData(cs_object=CSColor.Honeydew)
-    HotPink = ColorData(cs_object=CSColor.HotPink)
-    IndianRed = ColorData(cs_object=CSColor.IndianRed)
-    Indigo = ColorData(cs_object=CSColor.Indigo)
-    Ivory = ColorData(cs_object=CSColor.Ivory)
-    Khaki = ColorData(cs_object=CSColor.Khaki)
-    Lavender = ColorData(cs_object=CSColor.Lavender)
-    LavenderBlush = ColorData(cs_object=CSColor.LavenderBlush)
-    LawnGreen = ColorData(cs_object=CSColor.LawnGreen)
-    LemonChiffon = ColorData(cs_object=CSColor.LemonChiffon)
-    LightBlue = ColorData(cs_object=CSColor.LightBlue)
-    LightCoral = ColorData(cs_object=CSColor.LightCoral)
-    LightCyan = ColorData(cs_object=CSColor.LightCyan)
-    LightGoldenrodYellow = ColorData(cs_object=CSColor.LightGoldenrodYellow)
-    LightGray = ColorData(cs_object=CSColor.LightGray)
-    LightGreen = ColorData(cs_object=CSColor.LightGreen)
-    LightPink = ColorData(cs_object=CSColor.LightPink)
-    LightSalmon = ColorData(cs_object=CSColor.LightSalmon)
-    LightSeaGreen = ColorData(cs_object=CSColor.LightSeaGreen)
-    LightSkyBlue = ColorData(cs_object=CSColor.LightSkyBlue)
-    LightSlateGray = ColorData(cs_object=CSColor.LightSlateGray)
-    LightSteelBlue = ColorData(cs_object=CSColor.LightSteelBlue)
-    LightYellow = ColorData(cs_object=CSColor.LightYellow)
-    Lime = ColorData(cs_object=CSColor.Lime)
-    LimeGreen = ColorData(cs_object=CSColor.LimeGreen)
-    Linen = ColorData(cs_object=CSColor.Linen)
-    Magenta = ColorData(cs_object=CSColor.Magenta)
-    Maroon = ColorData(cs_object=CSColor.Maroon)
-    MediumAquamarine = ColorData(cs_object=CSColor.MediumAquamarine)
-    MediumBlue = ColorData(cs_object=CSColor.MediumBlue)
-    MediumOrchid = ColorData(cs_object=CSColor.MediumOrchid)
-    MediumPurple = ColorData(cs_object=CSColor.MediumPurple)
-    MediumSeaGreen = ColorData(cs_object=CSColor.MediumSeaGreen)
-    MediumSlateBlue = ColorData(cs_object=CSColor.MediumSlateBlue)
-    MediumSpringGreen = ColorData(cs_object=CSColor.MediumSpringGreen)
-    MediumTurquoise = ColorData(cs_object=CSColor.MediumTurquoise)
-    MediumVioletRed = ColorData(cs_object=CSColor.MediumVioletRed)
-    MemberwiseClone = ColorData(cs_object=CSColor.MemberwiseClone)
-    MidnightBlue = ColorData(cs_object=CSColor.MidnightBlue)
-    MintCream = ColorData(cs_object=CSColor.MintCream)
-    MistyRose = ColorData(cs_object=CSColor.MistyRose)
-    Moccasin = ColorData(cs_object=CSColor.Moccasin)
-    NavajoWhite = ColorData(cs_object=CSColor.NavajoWhite)
-    Navy = ColorData(cs_object=CSColor.Navy)
-    OldLace = ColorData(cs_object=CSColor.OldLace)
-    Olive = ColorData(cs_object=CSColor.Olive)
-    OliveDrab = ColorData(cs_object=CSColor.OliveDrab)
-    Orange = ColorData(cs_object=CSColor.Orange)
-    OrangeRed = ColorData(cs_object=CSColor.OrangeRed)
-    Orchid = ColorData(cs_object=CSColor.Orchid)
-    Overloads = ColorData(cs_object=CSColor.Overloads)
-    PaleGoldenrod = ColorData(cs_object=CSColor.PaleGoldenrod)
-    PaleGreen = ColorData(cs_object=CSColor.PaleGreen)
-    PaleTurquoise = ColorData(cs_object=CSColor.PaleTurquoise)
-    PaleVioletRed = ColorData(cs_object=CSColor.PaleVioletRed)
-    PapayaWhip = ColorData(cs_object=CSColor.PapayaWhip)
-    PeachPuff = ColorData(cs_object=CSColor.PeachPuff)
-    Peru = ColorData(cs_object=CSColor.Peru)
-    Pink = ColorData(cs_object=CSColor.Pink)
-    Plum = ColorData(cs_object=CSColor.Plum)
-    PowderBlue = ColorData(cs_object=CSColor.PowderBlue)
-    Purple = ColorData(cs_object=CSColor.Purple)
-    Red = ColorData(cs_object=CSColor.Red)
-    RosyBrown = ColorData(cs_object=CSColor.RosyBrown)
-    RoyalBlue = ColorData(cs_object=CSColor.RoyalBlue)
-    SaddleBrown = ColorData(cs_object=CSColor.SaddleBrown)
-    Salmon = ColorData(cs_object=CSColor.Salmon)
-    SandyBrown = ColorData(cs_object=CSColor.SandyBrown)
-    SeaGreen = ColorData(cs_object=CSColor.SeaGreen)
-    SeaShell = ColorData(cs_object=CSColor.SeaShell)
-    Sienna = ColorData(cs_object=CSColor.Sienna)
-    Silver = ColorData(cs_object=CSColor.Silver)
-    SkyBlue = ColorData(cs_object=CSColor.SkyBlue)
-    SlateBlue = ColorData(cs_object=CSColor.SlateBlue)
-    SlateGray = ColorData(cs_object=CSColor.SlateGray)
-    Snow = ColorData(cs_object=CSColor.Snow)
-    SpringGreen = ColorData(cs_object=CSColor.SpringGreen)
-    SteelBlue = ColorData(cs_object=CSColor.SteelBlue)
-    Tan = ColorData(cs_object=CSColor.Tan)
-    Teal = ColorData(cs_object=CSColor.Teal)
-    Thistle = ColorData(cs_object=CSColor.Thistle)
-    Tomato = ColorData(cs_object=CSColor.Tomato)
-    Transparent = ColorData(cs_object=CSColor.Transparent)
-    Turquoise = ColorData(cs_object=CSColor.Turquoise)
-    Violet = ColorData(cs_object=CSColor.Violet)
-    Wheat = ColorData(cs_object=CSColor.Wheat)
-    White = ColorData(cs_object=CSColor.White)
-    WhiteSmoke = ColorData(cs_object=CSColor.WhiteSmoke)
-    Yellow = ColorData(cs_object=CSColor.Yellow)
-    YellowGreen = ColorData(cs_object=CSColor.YellowGreen)
+    AliceBlue = ColorData(raw_value=CSColor.AliceBlue)
+    AntiqueWhite = ColorData(raw_value=CSColor.AntiqueWhite)
+    Aqua = ColorData(raw_value=CSColor.Aqua)
+    Aquamarine = ColorData(raw_value=CSColor.Aquamarine)
+    Azure = ColorData(raw_value=CSColor.Azure)
+    Beige = ColorData(raw_value=CSColor.Beige)
+    Bisque = ColorData(raw_value=CSColor.Bisque)
+    Black = ColorData(raw_value=CSColor.Black)
+    BlanchedAlmond = ColorData(raw_value=CSColor.BlanchedAlmond)
+    Blue = ColorData(raw_value=CSColor.Blue)
+    BlueViolet = ColorData(raw_value=CSColor.BlueViolet)
+    Brown = ColorData(raw_value=CSColor.Brown)
+    BurlyWood = ColorData(raw_value=CSColor.BurlyWood)
+    CadetBlue = ColorData(raw_value=CSColor.CadetBlue)
+    Chartreuse = ColorData(raw_value=CSColor.Chartreuse)
+    Chocolate = ColorData(raw_value=CSColor.Chocolate)
+    Coral = ColorData(raw_value=CSColor.Coral)
+    CornflowerBlue = ColorData(raw_value=CSColor.CornflowerBlue)
+    Cornsilk = ColorData(raw_value=CSColor.Cornsilk)
+    Crimson = ColorData(raw_value=CSColor.Crimson)
+    Cyan = ColorData(raw_value=CSColor.Cyan)
+    DarkBlue = ColorData(raw_value=CSColor.DarkBlue)
+    DarkCyan = ColorData(raw_value=CSColor.DarkCyan)
+    DarkGoldenrod = ColorData(raw_value=CSColor.DarkGoldenrod)
+    DarkGray = ColorData(raw_value=CSColor.DarkGray)
+    DarkGreen = ColorData(raw_value=CSColor.DarkGreen)
+    DarkKhaki = ColorData(raw_value=CSColor.DarkKhaki)
+    DarkMagenta = ColorData(raw_value=CSColor.DarkMagenta)
+    DarkOliveGreen = ColorData(raw_value=CSColor.DarkOliveGreen)
+    DarkOrange = ColorData(raw_value=CSColor.DarkOrange)
+    DarkOrchid = ColorData(raw_value=CSColor.DarkOrchid)
+    DarkRed = ColorData(raw_value=CSColor.DarkRed)
+    DarkSalmon = ColorData(raw_value=CSColor.DarkSalmon)
+    DarkSeaGreen = ColorData(raw_value=CSColor.DarkSeaGreen)
+    DarkSlateBlue = ColorData(raw_value=CSColor.DarkSlateBlue)
+    DarkSlateGray = ColorData(raw_value=CSColor.DarkSlateGray)
+    DarkTurquoise = ColorData(raw_value=CSColor.DarkTurquoise)
+    DarkViolet = ColorData(raw_value=CSColor.DarkViolet)
+    DeepPink = ColorData(raw_value=CSColor.DeepPink)
+    DeepSkyBlue = ColorData(raw_value=CSColor.DeepSkyBlue)
+    DimGray = ColorData(raw_value=CSColor.DimGray)
+    DodgerBlue = ColorData(raw_value=CSColor.DodgerBlue)
+    Firebrick = ColorData(raw_value=CSColor.Firebrick)
+    FloralWhite = ColorData(raw_value=CSColor.FloralWhite)
+    ForestGreen = ColorData(raw_value=CSColor.ForestGreen)
+    Fuchsia = ColorData(raw_value=CSColor.Fuchsia)
+    Gainsboro = ColorData(raw_value=CSColor.Gainsboro)
+    GhostWhite = ColorData(raw_value=CSColor.GhostWhite)
+    Gold = ColorData(raw_value=CSColor.Gold)
+    Goldenrod = ColorData(raw_value=CSColor.Goldenrod)
+    Gray = ColorData(raw_value=CSColor.Gray)
+    Green = ColorData(raw_value=CSColor.Green)
+    GreenYellow = ColorData(raw_value=CSColor.GreenYellow)
+    Honeydew = ColorData(raw_value=CSColor.Honeydew)
+    HotPink = ColorData(raw_value=CSColor.HotPink)
+    IndianRed = ColorData(raw_value=CSColor.IndianRed)
+    Indigo = ColorData(raw_value=CSColor.Indigo)
+    Ivory = ColorData(raw_value=CSColor.Ivory)
+    Khaki = ColorData(raw_value=CSColor.Khaki)
+    Lavender = ColorData(raw_value=CSColor.Lavender)
+    LavenderBlush = ColorData(raw_value=CSColor.LavenderBlush)
+    LawnGreen = ColorData(raw_value=CSColor.LawnGreen)
+    LemonChiffon = ColorData(raw_value=CSColor.LemonChiffon)
+    LightBlue = ColorData(raw_value=CSColor.LightBlue)
+    LightCoral = ColorData(raw_value=CSColor.LightCoral)
+    LightCyan = ColorData(raw_value=CSColor.LightCyan)
+    LightGoldenrodYellow = ColorData(raw_value=CSColor.LightGoldenrodYellow)
+    LightGray = ColorData(raw_value=CSColor.LightGray)
+    LightGreen = ColorData(raw_value=CSColor.LightGreen)
+    LightPink = ColorData(raw_value=CSColor.LightPink)
+    LightSalmon = ColorData(raw_value=CSColor.LightSalmon)
+    LightSeaGreen = ColorData(raw_value=CSColor.LightSeaGreen)
+    LightSkyBlue = ColorData(raw_value=CSColor.LightSkyBlue)
+    LightSlateGray = ColorData(raw_value=CSColor.LightSlateGray)
+    LightSteelBlue = ColorData(raw_value=CSColor.LightSteelBlue)
+    LightYellow = ColorData(raw_value=CSColor.LightYellow)
+    Lime = ColorData(raw_value=CSColor.Lime)
+    LimeGreen = ColorData(raw_value=CSColor.LimeGreen)
+    Linen = ColorData(raw_value=CSColor.Linen)
+    Magenta = ColorData(raw_value=CSColor.Magenta)
+    Maroon = ColorData(raw_value=CSColor.Maroon)
+    MediumAquamarine = ColorData(raw_value=CSColor.MediumAquamarine)
+    MediumBlue = ColorData(raw_value=CSColor.MediumBlue)
+    MediumOrchid = ColorData(raw_value=CSColor.MediumOrchid)
+    MediumPurple = ColorData(raw_value=CSColor.MediumPurple)
+    MediumSeaGreen = ColorData(raw_value=CSColor.MediumSeaGreen)
+    MediumSlateBlue = ColorData(raw_value=CSColor.MediumSlateBlue)
+    MediumSpringGreen = ColorData(raw_value=CSColor.MediumSpringGreen)
+    MediumTurquoise = ColorData(raw_value=CSColor.MediumTurquoise)
+    MediumVioletRed = ColorData(raw_value=CSColor.MediumVioletRed)
+    MemberwiseClone = ColorData(raw_value=CSColor.MemberwiseClone)
+    MidnightBlue = ColorData(raw_value=CSColor.MidnightBlue)
+    MintCream = ColorData(raw_value=CSColor.MintCream)
+    MistyRose = ColorData(raw_value=CSColor.MistyRose)
+    Moccasin = ColorData(raw_value=CSColor.Moccasin)
+    NavajoWhite = ColorData(raw_value=CSColor.NavajoWhite)
+    Navy = ColorData(raw_value=CSColor.Navy)
+    OldLace = ColorData(raw_value=CSColor.OldLace)
+    Olive = ColorData(raw_value=CSColor.Olive)
+    OliveDrab = ColorData(raw_value=CSColor.OliveDrab)
+    Orange = ColorData(raw_value=CSColor.Orange)
+    OrangeRed = ColorData(raw_value=CSColor.OrangeRed)
+    Orchid = ColorData(raw_value=CSColor.Orchid)
+    Overloads = ColorData(raw_value=CSColor.Overloads)
+    PaleGoldenrod = ColorData(raw_value=CSColor.PaleGoldenrod)
+    PaleGreen = ColorData(raw_value=CSColor.PaleGreen)
+    PaleTurquoise = ColorData(raw_value=CSColor.PaleTurquoise)
+    PaleVioletRed = ColorData(raw_value=CSColor.PaleVioletRed)
+    PapayaWhip = ColorData(raw_value=CSColor.PapayaWhip)
+    PeachPuff = ColorData(raw_value=CSColor.PeachPuff)
+    Peru = ColorData(raw_value=CSColor.Peru)
+    Pink = ColorData(raw_value=CSColor.Pink)
+    Plum = ColorData(raw_value=CSColor.Plum)
+    PowderBlue = ColorData(raw_value=CSColor.PowderBlue)
+    Purple = ColorData(raw_value=CSColor.Purple)
+    Red = ColorData(raw_value=CSColor.Red)
+    RosyBrown = ColorData(raw_value=CSColor.RosyBrown)
+    RoyalBlue = ColorData(raw_value=CSColor.RoyalBlue)
+    SaddleBrown = ColorData(raw_value=CSColor.SaddleBrown)
+    Salmon = ColorData(raw_value=CSColor.Salmon)
+    SandyBrown = ColorData(raw_value=CSColor.SandyBrown)
+    SeaGreen = ColorData(raw_value=CSColor.SeaGreen)
+    SeaShell = ColorData(raw_value=CSColor.SeaShell)
+    Sienna = ColorData(raw_value=CSColor.Sienna)
+    Silver = ColorData(raw_value=CSColor.Silver)
+    SkyBlue = ColorData(raw_value=CSColor.SkyBlue)
+    SlateBlue = ColorData(raw_value=CSColor.SlateBlue)
+    SlateGray = ColorData(raw_value=CSColor.SlateGray)
+    Snow = ColorData(raw_value=CSColor.Snow)
+    SpringGreen = ColorData(raw_value=CSColor.SpringGreen)
+    SteelBlue = ColorData(raw_value=CSColor.SteelBlue)
+    Tan = ColorData(raw_value=CSColor.Tan)
+    Teal = ColorData(raw_value=CSColor.Teal)
+    Thistle = ColorData(raw_value=CSColor.Thistle)
+    Tomato = ColorData(raw_value=CSColor.Tomato)
+    Transparent = ColorData(raw_value=CSColor.Transparent)
+    Turquoise = ColorData(raw_value=CSColor.Turquoise)
+    Violet = ColorData(raw_value=CSColor.Violet)
+    Wheat = ColorData(raw_value=CSColor.Wheat)
+    White = ColorData(raw_value=CSColor.White)
+    WhiteSmoke = ColorData(raw_value=CSColor.WhiteSmoke)
+    Yellow = ColorData(raw_value=CSColor.Yellow)
+    YellowGreen = ColorData(raw_value=CSColor.YellowGreen)
 
     @staticmethod
     def from_argb(
@@ -564,20 +564,20 @@ class Color:
             x is not None for x in [alpha, red, green, blue]
         ):  # Check if all components are provided (including None)
             # ARGB with all components provided
-            return ColorData(cs_object=CSColor.FromArgb(alpha, red, green, blue))
+            return ColorData(raw_value=CSColor.FromArgb(alpha, red, green, blue))
         if all(x is not None for x in [red, green, blue]) and alpha is None:
             # RGB with implicit alpha 255
-            return ColorData(cs_object=CSColor.FromArgb(red, green, blue))
+            return ColorData(raw_value=CSColor.FromArgb(red, green, blue))
         if alpha is not None and base_color is not None:
             # Set alpha for existing color
-            return ColorData(cs_object=CSColor.FromArgb(alpha, base_color.cs_object))
+            return ColorData(raw_value=CSColor.FromArgb(alpha, base_color.raw_value))
         if argb is not None and any([alpha, red, green, blue]) is False:
             # Single ARGB value
             alpha = (argb >> 24) & 0xFF  # Extract alpha (shift 24 bits and mask with 0xFF)
             red = (argb >> 16) & 0xFF  # Extract red (shift 16 bits and mask with 0xFF)
             green = (argb >> 8) & 0xFF  # Extract green (shift 8 bits and mask with 0xFF)
             blue = argb & 0xFF  # Extract blue (mask with 0xFF)
-            return ColorData(cs_object=CSColor.FromArgb(alpha, red, green, blue))
+            return ColorData(raw_value=CSColor.FromArgb(alpha, red, green, blue))
         raise ValueError("Invalid arguments sent as input, cannot create ColorData object.")
 
     @staticmethod
@@ -587,7 +587,7 @@ class Color:
         :param known_color: An element of the System.Drawing.KnownColor enumeration.
         :return: The System.Drawing.Color that this method creates.
         """
-        return ColorData(cs_object=CSColor.FromKnownColor(known_color.value))
+        return ColorData(raw_value=CSColor.FromKnownColor(known_color.value))
 
     @staticmethod
     def from_name(name: str) -> ColorData:
@@ -598,7 +598,7 @@ class Color:
         the names of the elements of the System.Drawing.KnownColor enumeration.
         :return: The System.Drawing.Color that this method creates.
         """
-        return ColorData(cs_object=CSColor.FromName(name))
+        return ColorData(raw_value=CSColor.FromName(name))
 
 
 class Point(BaseModel):
@@ -955,9 +955,7 @@ class Rectangle(BaseModel):
             return v
         if isinstance(v, List) and len(v) == 4:
             return CSRectangle(*v)
-        if isinstance(v, (List, Tuple)) and (
-            len(v) == 2 and isinstance(v[0], Point) and isinstance(v[1], Size)
-        ):
+        if isinstance(v, (List, Tuple)) and (len(v) == 2 and isinstance(v[0], Point) and isinstance(v[1], Size)):
             return CSRectangle(v[0].raw_value, v[1].raw_value)
 
         raise ValueError(f"Unable to parse input value to Rectable C# object, invalid input - {v}")
@@ -1140,7 +1138,7 @@ class Rectangle(BaseModel):
         # use the static ``Rectangle.Inflate(rect, x, y)`` overload to return a new Rectangle.
         return Rectangle(raw_value=CSRectangle.Inflate(self.raw_value, value[0], value[1]))  # type: ignore
 
-    def interset(self, other: Union[Rectangle, Tuple[Rectangle, Rectangle]]) -> Rectangle:
+    def intersect(self, other: Union[Rectangle, Tuple[Rectangle, Rectangle]]) -> Rectangle:
         """Replaces this Rectangle with the intersection of itself and the specified Rectangle.
         Returns a third Rectangle structure that represents the intersection of two other Rectangle structures. If there is no intersection, an empty Rectangle is returned.
 

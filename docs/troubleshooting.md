@@ -156,7 +156,7 @@ uv, the Microsoft Store, conda, ...).
 
 ## Element not found
 - Verify `automation_id` spelling (use Accessibility Insights or FlaUIInspect).
-- Use `Retry.While` for slow-loading UI.
+- Use `Retry.while_` for slow-loading UI.
 - Prefer `condition_factory.by_automation_id` over XPath when possible.
 - Log `element.details()` for a nearby element to see its real properties and patterns, and
   `element.get_xpath_to_element(desktop)` to get a locator for one you found another way. See
@@ -164,7 +164,7 @@ uv, the Microsoft Store, conda, ...).
 
 ## Timing and sync
 - Use `post_wait=True|seconds|callable` on mouse/keyboard actions.
-- `Retry.While/WhileNot` for async UI.
+- `Retry.while_/WhileNot` for async UI.
 - `Wait.until_input_is_processed()` after sequences when needed.
 
 ## C# exception translation

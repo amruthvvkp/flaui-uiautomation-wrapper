@@ -15,7 +15,6 @@ from FlaUI.Core import CacheRequest as CSCacheRequest  # pyright: ignore
 from flaui.core.definitions import TreeScope
 from flaui.core.identifiers import IdentifierBase, PatternId, PropertyId
 from flaui.lib.exceptions import handle_csharp_exceptions
-from flaui.modules.automation import Automation
 
 logger = logging.getLogger(__name__)
 
@@ -25,28 +24,17 @@ class CacheRequest:
     Python wrapper for FlaUI.Core.CacheRequest.
     """
 
-    def __init__(self, _cs_instance: Optional[Any] = None) -> None:
+    def __init__(self, raw_cache_request: Optional[Any] = None) -> None:
         """Initialize CacheRequest.
 
-        Accepts either:
-        - None: constructs a new C# CacheRequest()
-        - A C# CacheRequest instance
-        - An Automation wrapper: constructs C# CacheRequest(automation.cs_automation)
+        :param raw_cache_request: A C# ``CacheRequest`` to wrap; ``None`` constructs a new one.
         """
-        if _cs_instance is None:
-            self._cs_instance = CSCacheRequest()
-        elif isinstance(_cs_instance, Automation):
-            # Some FlaUI versions expose only the parameterless constructor.
-            # When an Automation wrapper is provided, fall back to a default CacheRequest.
-            self._cs_instance = CSCacheRequest()
-        else:
-            # Assume it's already a C# CacheRequest instance
-            self._cs_instance = _cs_instance
+        self.raw_cache_request = CSCacheRequest() if raw_cache_request is None else raw_cache_request
 
     @property
     def automation_element_mode(self) -> Any:
         """Get or set the automation element mode."""
-        return self._cs_instance.AutomationElementMode
+        return self.raw_cache_request.AutomationElementMode
 
     @automation_element_mode.setter
     def automation_element_mode(self, value: Any) -> None:
@@ -55,39 +43,39 @@ class CacheRequest:
         from flaui.core.definitions import AutomationElementMode
 
         if isinstance(value, AutomationElementMode):
-            self._cs_instance.AutomationElementMode = value.value
+            self.raw_cache_request.AutomationElementMode = value.value
         else:
-            self._cs_instance.AutomationElementMode = value
+            self.raw_cache_request.AutomationElementMode = value
 
     @property
     def tree_filter(self) -> Any:
         """Get or set the tree filter."""
-        return self._cs_instance.TreeFilter
+        return self.raw_cache_request.TreeFilter
 
     @tree_filter.setter
     def tree_filter(self, value: Any) -> None:
         """Get or set the tree filter."""
-        self._cs_instance.TreeFilter = value
+        self.raw_cache_request.TreeFilter = value
 
     @property
     def tree_scope(self) -> TreeScope:
         """Get or set the tree scope."""
-        return self._cs_instance.TreeScope
+        return self.raw_cache_request.TreeScope
 
     @tree_scope.setter
     def tree_scope(self, value: TreeScope) -> None:
         """Get or set the tree scope."""
-        self._cs_instance.TreeScope = value.value
+        self.raw_cache_request.TreeScope = value.value
 
     @property
     def patterns(self) -> Any:
         """Get or set the patterns."""
-        return self._cs_instance.Patterns
+        return self.raw_cache_request.Patterns
 
     @property
     def properties(self) -> Any:
         """Get or set the properties."""
-        return self._cs_instance.Properties
+        return self.raw_cache_request.Properties
 
     @handle_csharp_exceptions
     def add(self, identifier: Union[PatternId, PropertyId, Any]) -> None:
@@ -99,7 +87,7 @@ class CacheRequest:
 
         :param identifier: The pattern or property identifier to cache.
         """
-        self._cs_instance.Add(identifier.raw if isinstance(identifier, IdentifierBase) else identifier)
+        self.raw_cache_request.Add(identifier.raw if isinstance(identifier, IdentifierBase) else identifier)
 
     def add_pattern(self, pattern: Union[PatternId, Any]) -> None:
         """Add a pattern to the cache request.
@@ -118,7 +106,7 @@ class CacheRequest:
     @contextmanager
     def activate(self) -> Any:
         """Activate the cache request. Returns a context manager/disposable."""
-        disposable = self._cs_instance.Activate()
+        disposable = self.raw_cache_request.Activate()
         try:
             yield
         finally:
@@ -142,13 +130,13 @@ class CacheRequest:
         """Get the current active CacheRequest, if any."""
         cs_current = CSCacheRequest.Current
         if cs_current is not None:
-            return CacheRequest(_cs_instance=cs_current)
+            return CacheRequest(raw_cache_request=cs_current)
         return None
 
     @classmethod
     def push(cls, cache_request: "CacheRequest") -> None:
         """Push a CacheRequest onto the stack."""
-        CSCacheRequest.Push(cache_request._cs_instance)
+        CSCacheRequest.Push(cache_request.raw_cache_request)
 
     @classmethod
     def pop(cls) -> None:
