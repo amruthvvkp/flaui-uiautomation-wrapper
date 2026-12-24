@@ -196,7 +196,10 @@ use_parentheses = true
 py_version = 310
 
 [tool.pytest.ini_options]
-addopts = "-ra -q -p no:warnings --report-log=test-report.jsonl"
+# no:faulthandler: killing an app under test makes Windows raise RPC_S_SERVER_UNAVAILABLE (0x800706BA)
+# inside the UIA client, which handles it. faulthandler still dumps every thread's stack for each one,
+# without holding the GIL, and that dump can crash the interpreter ("Fatal Python error: Aborted").
+addopts = "-ra -q -p no:warnings -p no:faulthandler --report-log=test-report.jsonl"
 markers = [
   "wpf_only: Tests that only run on WPF applications",
   "winforms_only: Tests that only run on WinForms applications",

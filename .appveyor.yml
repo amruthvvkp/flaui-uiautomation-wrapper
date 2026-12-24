@@ -10,6 +10,8 @@ version: 1.0.{build}
 image: Visual Studio 2026
 build: off
 skip_branch_with_pr: true
+# release-beta.yml tags every master merge, and the tagged commit already has a master build.
+skip_tags: true
 
 environment:
   UV_FROZEN: "1"

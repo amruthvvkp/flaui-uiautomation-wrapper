@@ -282,11 +282,10 @@ appear as siblings of their `TabItem`s instead of children, so the element maps 
 tree shape. `tests/ui` has the same dependency. Full runs are unaffected because the UIA2 ids run
 first.
 
-Python's `faulthandler` is switched off while each journey runs (autouse fixture in
-`tests/integration/conftest.py`) and switched back on afterwards. Journeys kill app processes, so
-the UIA client keeps raising first-chance `RPC_S_SERVER_UNAVAILABLE` exceptions that .NET handles;
-with `faulthandler` on, one of them intermittently became `Fatal Python error: Aborted` and killed
-the whole pytest run.
+Pytest's `faulthandler` plugin is switched off for the whole suite (`-p no:faulthandler` in
+`pyproject.toml`). Journeys kill app processes, so the UIA client keeps raising
+`RPC_S_SERVER_UNAVAILABLE` errors that Windows handles, during later tests as well. See
+[Troubleshooting](../troubleshooting.md#pytest-dies-with-fatal-python-error-aborted).
 
 ### Journeys covered
 
