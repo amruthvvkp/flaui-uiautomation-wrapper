@@ -29,9 +29,9 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 
 | Status | Types | % |
 | --- | ---: | ---: |
-| ✅ Covered | 176 | 34% |
-| 🟡 Partial | 21 | 4% |
-| ❌ Missing | 309 | 61% |
+| ✅ Covered | 201 | 39% |
+| 🟡 Partial | 16 | 3% |
+| ❌ Missing | 289 | 57% |
 | **Total** | **506** | 100% |
 
 ## FlaUI.Core
@@ -61,10 +61,10 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 | Label | class | ✅ |  |
 | ListBox | class | ✅ |  |
 | ListBoxItem | class | ✅ |  |
-| Menu | class | 🟡 | unwrapped: `IsWin32Menu` |
+| Menu | class | ✅ |  |
 | MenuItem | class | ✅ |  |
 | MenuItems | class | ❌ | no Python class |
-| ProgressBar | class | 🟡 | unwrapped: `RangeValuePattern` |
+| ProgressBar | class | ✅ |  |
 | RadioButton | class | ✅ |  |
 | Slider | class | ✅ |  |
 | Spinner | class | ✅ |  |
@@ -83,16 +83,16 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 | Type | Kind | Status | Notes |
 | --- | --- | --- | --- |
 | Capture | class | ✅ |  |
-| CaptureImage | class | 🟡 | unwrapped: `BitmapImage`, `Settings` |
+| CaptureImage | class | ✅ |  |
 | CaptureSettings | class | 🟡 | unwrapped: `OutputHeight`, `OutputScale`, `OutputWidth` |
-| CaptureUtilities | class | ❌ | no Python class |
-| ICaptureOverlay | interface | ❌ | no Python class |
-| InfoOverlay | class | ❌ | no Python class |
-| InfoOverlayPosition | enum | ❌ | no Python class |
-| MouseOverlay | class | ❌ | no Python class |
-| OverlayBase | class | ❌ | no Python class |
+| CaptureUtilities | class | ✅ |  |
+| ICaptureOverlay | interface | ✅ |  |
+| InfoOverlay | class | ✅ |  |
+| InfoOverlayPosition | enum | ✅ |  |
+| MouseOverlay | class | ✅ |  |
+| OverlayBase | class | ✅ |  |
 | VideoFormat | enum | ✅ |  |
-| VideoRecorder | class | 🟡 | unwrapped: `RecordTimeSpan` |
+| VideoRecorder | class | ✅ |  |
 | VideoRecorderSettings | class | 🟡 | unwrapped: `EncodeWithLowPriority`, `FrameRate`, `LogMissingFrames`, `TargetVideoPath`, `UseCompressedImages`, `VideoFormat` (+2 more) |
 
 ### Conditions
@@ -117,11 +117,11 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 | ActionDisposable | class | ❌ | no Python class |
 | Application | class | ✅ |  |
 | AutomationBase | class | ✅ |  |
-| AutomationElementXPathNavigator | class | 🟡 | unwrapped: `BaseURI`, `HasAttributes`, `IsEmptyElement`, `IsSamePosition`, `LocalName`, `MoveTo` (+10 more) |
+| AutomationElementXPathNavigator | class | 🟡 | unwrapped: `BaseURI`, `MoveToFirstNamespace`, `MoveToId`, `MoveToNextNamespace`, `NameTable`, `NamespaceURI` (+1 more) |
 | AutomationPattern`2 | class | ❌ | no Python class |
 | AutomationProperty`1 | class | ❌ | no Python class |
 | AutomationType | enum | ✅ |  |
-| CacheRequest | class | 🟡 | unwrapped: `Add` |
+| CacheRequest | class | ✅ |  |
 | Debug | class | ❌ | no Python class |
 | FrameworkAutomationElementBase | class | ❌ | no Python class |
 | FrameworkType | enum | ✅ |  |
@@ -141,34 +141,34 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 
 | Type | Kind | Status | Notes |
 | --- | --- | --- | --- |
-| AnnotationType | enum | ❌ | no Python class |
+| AnnotationType | enum | ✅ |  |
 | AutomationElementMode | enum | ✅ |  |
-| CoalesceEventsOptions | enum | ❌ | no Python class |
-| ConnectionRecoveryBehaviorOptions | enum | ❌ | no Python class |
+| CoalesceEventsOptions | enum | ✅ |  |
+| ConnectionRecoveryBehaviorOptions | enum | ✅ |  |
 | ControlType | enum | ✅ |  |
 | DockPosition | enum | ✅ |  |
 | ExpandCollapseState | enum | ✅ |  |
-| FrameworkIds | class | ❌ | no Python class |
-| HeadingLevel | enum | ❌ | no Python class |
-| LandmarkType | enum | ❌ | no Python class |
-| LiveSetting | enum | ❌ | no Python class |
-| NotificationKind | enum | ❌ | no Python class |
-| NotificationProcessing | enum | ❌ | no Python class |
-| OrientationType | enum | ❌ | no Python class |
+| FrameworkIds | class | ✅ |  |
+| HeadingLevel | enum | ✅ |  |
+| LandmarkType | enum | ✅ |  |
+| LiveSetting | enum | ✅ |  |
+| NotificationKind | enum | ✅ |  |
+| NotificationProcessing | enum | ✅ |  |
+| OrientationType | enum | ✅ |  |
 | PropertyConditionFlags | enum | ✅ |  |
 | RowOrColumnMajor | enum | ✅ |  |
 | ScrollAmount | enum | ✅ |  |
-| StructureChangeType | enum | ❌ | no Python class |
-| StyleType | enum | ❌ | no Python class |
+| StructureChangeType | enum | ✅ |  |
+| StyleType | enum | ✅ |  |
 | SupportedTextSelection | enum | ✅ |  |
 | SynchronizedInputType | enum | ✅ |  |
-| TextEditChangeType | enum | ❌ | no Python class |
+| TextEditChangeType | enum | ✅ |  |
 | TextPatternRangeEndpoint | enum | ✅ |  |
 | TextUnit | enum | ✅ |  |
 | ToggleState | enum | ✅ |  |
 | TreeScope | enum | ✅ |  |
 | TreeTraversalOptions | enum | ✅ |  |
-| VisualEffects | enum | ❌ | no Python class |
+| VisualEffects | enum | ✅ |  |
 | WindowInteractionState | enum | ✅ |  |
 | WindowVisualState | enum | ✅ |  |
 | ZoomUnit | enum | ✅ |  |
@@ -199,10 +199,10 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 | NotCachedException | class | ✅ |  |
 | NotSupportedByFrameworkException | class | ✅ |  |
 | NotSupportedException | class | ✅ |  |
-| PatternNotCachedException | class | 🟡 | unwrapped: `GetObjectData`, `Pattern` |
-| PatternNotSupportedException | class | 🟡 | unwrapped: `GetObjectData`, `Pattern` |
-| PropertyNotCachedException | class | 🟡 | unwrapped: `GetObjectData`, `Property` |
-| PropertyNotSupportedException | class | 🟡 | unwrapped: `GetObjectData`, `Property` |
+| PatternNotCachedException | class | 🟡 | unwrapped: `GetObjectData` |
+| PatternNotSupportedException | class | 🟡 | unwrapped: `GetObjectData` |
+| PropertyNotCachedException | class | 🟡 | unwrapped: `GetObjectData` |
+| PropertyNotSupportedException | class | 🟡 | unwrapped: `GetObjectData` |
 | ProxyAssemblyNotLoadedException | class | ✅ |  |
 
 ### Identifiers
@@ -213,7 +213,7 @@ elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g
 | EventId | class | ✅ |  |
 | IdentifierBase | class | ✅ |  |
 | PatternId | class | ✅ |  |
-| PropertyId | class | 🟡 | unwrapped: `GetCondition`, `SetConverter` |
+| PropertyId | class | 🟡 | unwrapped: `SetConverter` |
 | TextAttributeId | class | 🟡 | unwrapped: `SetConverter` |
 
 ### Infrastructure
