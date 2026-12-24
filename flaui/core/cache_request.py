@@ -22,6 +22,10 @@ logger = logging.getLogger(__name__)
 class CacheRequest:
     """
     Python wrapper for FlaUI.Core.CacheRequest.
+
+    As in C#, a new request has :attr:`automation_element_mode` set to ``AutomationElementMode.None_``.
+    Elements found with it hold only the cached data: reading anything else, or using the element
+    after the request ends, raises. Set the mode to ``AutomationElementMode.Full`` to keep them usable.
     """
 
     def __init__(self, raw_cache_request: Optional[Any] = None) -> None:

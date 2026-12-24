@@ -206,7 +206,8 @@ elements:
 - **cached**: the same calls with a `CacheRequest` (`TreeScope.Element`) active for the five
   properties, so `FindAll` returns them along with each element.
 - **cached subtree**: fetches the window once under a `TreeScope.Subtree` request, then walks
-  `cached_children`. One UIA call returns the whole tree.
+  `cached_children`. One UIA call returns the whole tree. Set `automation_element_mode` to
+  `AutomationElementMode.Full` if you also need to act on those elements.
 - **raw C#**: the same calls made directly on the FlaUI objects.
 - **pywinauto `uia`**: `descendants()`, then reads from `element_info`.
 - **comtypes**: pywinauto's own `IUIAutomation` called directly, in two forms: `FindAll` with

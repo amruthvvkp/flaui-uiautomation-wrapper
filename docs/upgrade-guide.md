@@ -116,6 +116,7 @@ aliases**, because no stable release ever carried the old names. If you wrote te
 | `Calendar.select_date(date=...)`, `Calendar.add_to_selection(date=...)`, `TypeCast.cs_datetime(date=...)` | `value=...` |
 | `ColorData.cs_object`, `ColorData(cs_object=...)` | `ColorData.raw_value`, `ColorData(raw_value=...)` |
 | `CacheRequest(_cs_instance=...)`, `CacheRequest(automation)` | `CacheRequest(raw_cache_request=...)`, `CacheRequest()` |
+| `ComboBox.select(index)` raising `SystemException` for a missing index | raises `ElementNotFound` |
 | `flaui.lib.config.VideoRecordingMode` | Removed (it had no consumer); configure recording in your own test framework. |
 
 Also changed:

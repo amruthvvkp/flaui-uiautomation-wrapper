@@ -1639,12 +1639,28 @@ class ComboBox(AutomationElement):
 
     @handle_csharp_exceptions
     def select(self, value: Union[int, str]) -> ComboBoxItem:
-        """Select an item by index/the first item which matches the given text..
+        """Select an item by index, or the first item which matches the given text.
 
-        :param value: Index value/The text to search for
-        :return: The first found item or null if no item matches.
+        :param value: Index of the item, or the text to search for.
+        :return: The selected item.
+        :raises ElementNotFound: When no item has that index or text. WinForms combo boxes expose no
+            items to UI Automation, so selecting by index always ends here.
         """
-        return ComboBoxItem(raw_element=self.raw_element.Select(value))
+        from System import ArgumentOutOfRangeException, IndexOutOfRangeException  # pyright: ignore
+
+        try:
+            item = self.raw_element.Select(value)
+        except (ArgumentOutOfRangeException, IndexOutOfRangeException) as e:
+            count = len(self.items)
+            hint = (
+                f"it has {count} item(s)"
+                if count
+                else "UI Automation reports no items, which is a known Windows limitation for WinForms (GH-75)"
+            )
+            raise ElementNotFound(f"No combo box item at index {value}: {hint}") from e
+        if item is None:
+            raise ElementNotFound(f"No combo box item with the text {value!r}")
+        return ComboBoxItem(raw_element=item)
 
 
 class ComboBoxItem(AutomationElement, SelectionItemAutomationElement):  # pragma: no cover
@@ -2660,7 +2676,8 @@ class Slider(AutomationElement):
     def value(self, value: float) -> None:
         """Sets the value of the slider
 
-        :param value: Value to set
+        :param value: Value to set. It is a percentage (0-100) when :attr:`is_only_value` is ``True``,
+            as on WinForms with UIA3; otherwise it is between :attr:`minimum` and :attr:`maximum`.
         """
         self.raw_element.Value = value
 

@@ -611,6 +611,22 @@ class Point(BaseModel):
 
     raw_value: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]
 
+    def __init__(self, raw_value: Any = None, *, x: Optional[float] = None, y: Optional[float] = None) -> None:
+        """Create a point from ``x`` and ``y``, or from a value to convert.
+
+        :param raw_value: An ``(x, y)`` tuple, a C# ``Point``, a :class:`Size` or a packed ``int``.
+        :param x: The x-coordinate; floats are rounded. Needs ``y``.
+        :param y: The y-coordinate; floats are rounded. Needs ``x``.
+        :raises ValueError: When only one of ``x`` and ``y`` is given, or they are combined with ``raw_value``.
+        """
+        if x is not None or y is not None:
+            if raw_value is not None:
+                raise ValueError("Pass either raw_value or x and y, not both")
+            if x is None or y is None:
+                raise ValueError("Point needs both x and y")
+            raw_value = (x, y)
+        super().__init__(raw_value=raw_value)
+
     @field_validator("raw_value")
     @classmethod
     def parse_cs_object(cls, v: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]) -> CSPoint:

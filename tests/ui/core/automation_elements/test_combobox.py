@@ -6,6 +6,7 @@ from dirty_equals import HasAttributes, IsFalseLike
 from flaui.core.automation_elements import ComboBox
 from flaui.core.definitions import ExpandCollapseState
 from flaui.core.tools import Retry
+from flaui.lib.exceptions import ElementNotFound
 import pytest
 
 from tests.test_utilities.elements.winforms_application import WinFormsApplicationElements
@@ -79,6 +80,16 @@ class TestComboBoxElements:
         for combobox in [editable_combo_box, non_editable_combo_box]:
             combobox.select("Item 2")
             assert combobox.selected_item == HasAttributes(text="Item 2"), "Selected item text is not correct."
+
+    def test_select_missing_index_raises(
+        self, test_application: WinFormsApplicationElements | WPFApplicationElements
+    ) -> None:
+        """Selecting an index that isn't there raises ``ElementNotFound``, on WinForms as well.
+
+        :param test_application: Test application elements.
+        """
+        with pytest.raises(ElementNotFound, match="No combo box item at index 99"):
+            test_application.simple_controls_tab.non_editable_combo_box.select(99)
 
     def test_expand_collapse(self, editable_combo_box: ComboBox, non_editable_combo_box: ComboBox) -> None:
         """Tests the expand and collapse methods."""

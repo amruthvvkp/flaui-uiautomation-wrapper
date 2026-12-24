@@ -206,6 +206,10 @@ elements found while it is active, which pays off when you read many elements at
     }
     ```
 
+By default, elements found this way hold only the cached data, so they stop working when the `with`
+block ends. To click them or read other properties later, set
+`cache_request.automation_element_mode = AutomationElementMode.Full` before activating the request.
+
 Cache trees that don't change while you read them. Leave caching off for UI that updates live.
 
 ## Retry and polling

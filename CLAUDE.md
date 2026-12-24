@@ -382,20 +382,20 @@ class ElementModel(BaseModel):
 ```
 
 **System.Drawing wrappers** — accept either a raw C# value or Python coordinates, expose
-`cs_object` to hand back to C# (`flaui/lib/system/drawing.py`):
+`raw_value` to hand back to C# (`flaui/lib/system/drawing.py`):
 
 ```python
 class Point(BaseModel):
     """Python wrapper for System.Drawing.Point."""
     model_config = ConfigDict(arbitrary_types_allowed=True)
-    raw_value: Optional[CSPoint] = None
-    x: Optional[int] = None
-    y: Optional[int] = None
+    raw_value: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]
 
-    @property
-    def cs_object(self) -> CSPoint:
-        """Return the underlying C# Point."""
-        return self.raw_value if self.raw_value is not None else CSPoint(self.x, self.y)
+    def __init__(self, raw_value=None, *, x=None, y=None) -> None:
+        """Create a point from x and y, or from a value to convert."""
+
+
+Point(x=10, y=20)
+Point(raw_value=(10, 20))
 ```
 
 Benefits: IDE autocomplete, runtime validation before interop, clear Python error messages, and
