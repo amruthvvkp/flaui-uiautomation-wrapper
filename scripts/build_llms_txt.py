@@ -13,6 +13,10 @@ The page list and order come from ``nav`` in ``zensical.toml``. Run this script 
 ``extract_versions.py`` and ``build_changelog.py`` (so the generated includes and changelog exist)
 and before ``zensical build``. Both outputs are gitignored.
 
+Links in ``llms.txt`` point at the Markdown copy of each page, which Zensical's ``llmstxt`` plugin
+publishes. The plugin also writes a plain ``llms.txt`` of its own over ours in the built site, so
+``.github/workflows/docs.yml`` copies the files made here back into the published version.
+
 Links are absolute. They point at the ``latest`` docs by default. Pass ``--base-url`` (or set
 ``FLAUI_DOCS_BASE_URL``) to point them at another published version, for example ``stable``.
 """
@@ -81,6 +85,16 @@ def page_url(base_url: str, path: str) -> str:
     else:
         stem += "/"
     return base_url + stem.lstrip("/")
+
+
+def markdown_url(base_url: str, path: str) -> str:
+    """Return the URL of the Markdown copy that the ``llmstxt`` plugin publishes next to a page.
+
+    :param base_url: Site root URL, ending with ``/``.
+    :param path: Page source path relative to ``docs/``.
+    :return: The absolute URL of the page's ``index.md``.
+    """
+    return page_url(base_url, path) + "index.md"
 
 
 def _plain(text: str) -> str:
@@ -411,7 +425,7 @@ def build(base_url: str) -> Dict[Path, str]:
         key = "Optional" if page.group in OPTIONAL_GROUPS else page.group
         title = f"{page.group}: {page.title}" if key == "Optional" else page.title
         description = describe(sources[page.path], api)
-        entry = f"- [{title}]({page_url(base_url, page.path)})"
+        entry = f"- [{title}]({markdown_url(base_url, page.path)})"
         groups.setdefault(key, []).append(f"{entry}: {description}" if description else entry)
 
     index = list(intro)

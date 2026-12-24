@@ -580,7 +580,8 @@ Full procedural detail (scripts, artifacts, caching, deployment variables) lives
   `flaui/bin/Version.md` changes.
 - `docs/llms.txt` and `docs/llms-full.txt` are generated at build time by `scripts/build_llms_txt.py`
   (from the `nav`, the `examples/` snippets and the docstrings; gitignored). Zensical copies them to
-  the site root. Never edit or commit them by hand.
+  the site root. Never edit or commit them by hand. The `llmstxt` plugin publishes a Markdown copy of
+  every page and overwrites `llms.txt` in `site/`; `docs.yml` puts ours back when publishing.
 - The agent skills live in `plugins/flaui/skills/` and ship as a Claude Code and Codex plugin
   (`.claude-plugin/`, `.agents/plugins/`, `plugins/flaui/.claude-plugin/`, `plugins/flaui/.codex-plugin/`).
   Their Python snippets must be verbatim excerpts of `examples/`, and both plugin manifests carry the

@@ -369,6 +369,18 @@ site as one Markdown file, with snippets expanded and the API reference rendered
 Both are gitignored and land at the site root. Links point at `latest/` unless you pass `--base-url`
 (or set `FLAUI_DOCS_BASE_URL`). See [Use with AI agents](../ai-agents.md#llmstxt).
 
+Zensical plugins configured in `zensical.toml` add the rest at build time:
+
+- **`social` and `meta-descriptions`**: preview cards and descriptions for shared links. Both use the
+  first paragraph of a page, so start each page with a sentence that says what it covers.
+- **`git-revision-date-localized`**: the "last update" date. It needs full Git history.
+- **`privacy`**: downloads the fonts and Mermaid so the site serves them itself. The first build needs
+  internet access; later builds use `.cache/`.
+- **`llmstxt`**: a Markdown copy of every page. It also writes its own `llms.txt` into `site/`, which
+  the publishing workflow replaces with ours.
+- **`mkdocstrings`**: links standard library and Pydantic types to their docs, and lists where each
+  class is used.
+
 ## Troubleshooting
 
 For common runtime issues (PythonNet bridge errors, element-not-found, timing/sync, DLL loading,

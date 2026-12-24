@@ -166,6 +166,7 @@ jobs:
         if: steps.resolve.outputs.skip != 'true'
         env:
           SET_DEFAULT: ${{ steps.resolve.outputs.set_default }}
+          VERSION: ${{ steps.resolve.outputs.version }}
         run: |
           set -euo pipefail
           git fetch origin gh-pages
@@ -178,15 +179,16 @@ jobs:
           else
             files+=(docs/llms.txt docs/llms-full.txt)
           fi
-          if [ "${#files[@]}" -eq 0 ]; then
-            echo "No root files to publish."; exit 0
-          fi
           git worktree add "$RUNNER_TEMP/gh-pages" origin/gh-pages --detach
-          cp "${files[@]}" "$RUNNER_TEMP/gh-pages/"
+          # Zensical's llmstxt plugin wrote its own llms.txt; put the curated one back in this version.
+          cp docs/llms.txt docs/llms-full.txt "$RUNNER_TEMP/gh-pages/$VERSION/"
+          if [ "${#files[@]}" -gt 0 ]; then
+            cp "${files[@]}" "$RUNNER_TEMP/gh-pages/"
+          fi
           cd "$RUNNER_TEMP/gh-pages"
           git add -A
           if git diff --cached --quiet; then
-            echo "Root files unchanged."; exit 0
+            echo "Files unchanged."; exit 0
           fi
-          git commit -m "docs: update root files"
+          git commit -m "docs: update llms.txt and root files"
           git push origin HEAD:gh-pages

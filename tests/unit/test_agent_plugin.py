@@ -148,6 +148,14 @@ def test_llms_page_url(path: str, expected: str) -> None:
     assert _llms_script().page_url("https://example.test/latest/", path) == "https://example.test/latest/" + expected
 
 
+def test_llms_markdown_url() -> None:
+    """Index links point at the Markdown copy published next to each page."""
+    script = _llms_script()
+    assert script.markdown_url("https://example.test/latest/", "index.md") == "https://example.test/latest/index.md"
+    assert script.markdown_url("https://example.test/", "api/index.md") == "https://example.test/api/index.md"
+    assert script.markdown_url("https://example.test/", "basics.md") == "https://example.test/basics/index.md"
+
+
 def test_llms_expands_snippets() -> None:
     """``--8<--`` includes are replaced by the example section, re-indented, without markers."""
     expanded = _llms_script().expand_snippets('    --8<-- "examples/scripts/quickstart.py:setup"')

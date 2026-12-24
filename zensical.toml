@@ -9,11 +9,13 @@ site_description = "Complete Windows UI Automation for Python with 1:1 FlaUI par
 site_url = "https://amruthvvkp.github.io/flaui-uiautomation-wrapper/"
 repo_url = "https://github.com/amruthvvkp/flaui-uiautomation-wrapper"
 repo_name = "amruthvvkp/flaui-uiautomation-wrapper"
-edit_uri = ""
+edit_uri = "edit/master/docs/"
 copyright = 'Copyright &copy; 2024&ndash;2026 Amruth VVKP &amp; contributors &middot; <a href="https://github.com/amruthvvkp/flaui-uiautomation-wrapper">Star us on GitHub</a>'
 
 extra_css = ["stylesheets/extra.css"]
-extra_javascript = ["https://unpkg.com/mermaid@10.6.1/dist/mermaid.min.js"]
+
+# Files that are only included in other pages through snippets, never published on their own.
+exclude_docs = "_includes/"
 
 nav = [
   { "Home" = "index.md" },
@@ -135,13 +137,20 @@ features = [
   "header.autohide",
   "announce.dismiss",
   "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.progress",
   "navigation.tracking",
   "navigation.indexes",
   "navigation.tabs",
   "navigation.tabs.sticky",
+  "navigation.top",
+  "content.action.copy",
+  "content.action.edit",
+  "content.action.view",
   "content.code.copy",
   "content.code.annotate",
   "content.tabs.link",
+  "content.tooltips",
   "search.highlight",
   "search.suggest",
   "toc.follow",
@@ -204,8 +213,37 @@ minify_html = true
 
 [project.plugins.redirects]
 
+# Open Graph / Twitter preview images for links shared on social media and in chat.
+[project.plugins.social]
+
+# Page descriptions for search engines and social cards, taken from each page's first paragraph.
+[project.plugins.meta-descriptions]
+trim = true
+
+# "Last update" date at the end of each page. Needs full Git history, so CI checks out with depth 0.
+[project.plugins.git-revision-date-localized]
+exclude = ["changelog.md"] # generated at build time, not in Git
+
+# Serve fonts and Mermaid from our own site instead of Google and unpkg. Badges stay remote: they
+# must show live values.
+[project.plugins.privacy]
+assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*", "unpkg.com/mermaid@*"]
+
+# A Markdown copy of every page, behind the "Copy as Markdown" button. The curated llms.txt and
+# llms-full.txt still come from scripts/build_llms_txt.py.
+[project.plugins.llmstxt.sections]
+Documentation = ["*.md", "**/*.md"]
+
+[project.plugins.mkdocstrings]
+custom_templates = "mkdocstrings_templates"
+
 [project.plugins.mkdocstrings.handlers.python]
 paths = ["."]
+# Link standard library and Pydantic types to their own documentation.
+inventories = [
+  "https://docs.python.org/3/objects.inv",
+  "https://docs.pydantic.dev/latest/objects.inv",
+]
 
 [project.plugins.mkdocstrings.handlers.python.options]
 show_root_heading = true
@@ -214,10 +252,19 @@ show_symbol_type_heading = true
 heading_level = 2
 merge_init_into_class = true
 docstring_style = "sphinx"
+# List where an object is used, folded by mkdocstrings_templates/python/material/backlinks.html.jinja.
+backlinks = "tree"
+separate_signature = true
+show_signature_annotations = true
+signature_crossrefs = true
 
 # ----------------------------------------------------------------------------
 # Markdown extensions
 # ----------------------------------------------------------------------------
+# Preview API and guide sections on hover, without leaving the page.
+[[project.markdown_extensions.zensical.extensions.preview.configurations]]
+targets.include = ["api/*", "api/**/*", "configuration.md", "troubleshooting.md", "uia2-uia3.md"]
+
 [project.markdown_extensions.admonition]
 
 [project.markdown_extensions.attr_list]
