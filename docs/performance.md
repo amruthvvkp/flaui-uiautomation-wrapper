@@ -353,8 +353,9 @@ uv run --group bench python scripts/benchmark_agent.py --json agent.json  # agen
 ```
 
 `benchmark_agent.py` runs without the `bench` group too. It then skips the pywinauto and comtypes
-rows, and skips the Pillow rows if Pillow is not installed. `--sections` runs only some workloads,
-for example `--sections snapshot capture`. The script exits 1 if any reliability cycle fails.
+rows. Pillow is not a project dependency, so add `--with pillow` after `uv run` to include the Pillow
+rows. `--sections` runs only some workloads, for example `--sections snapshot capture`. The script
+exits 1 if any reliability cycle fails.
 
 `benchmark.py` exits 1 if the wrapper adds 5 ms or more to any operation, so you can use it to
 check a change for performance regressions. `benchmark_name_map.py` and `benchmark_pywinauto.py`
