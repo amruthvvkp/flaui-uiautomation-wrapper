@@ -90,7 +90,7 @@ New in 1.x and worth adopting:
 - [ ] Catch the new [Python exceptions](api/exceptions.md) instead of raw .NET errors.
 - [ ] Re-run against [Basics](basics.md) to confirm the flow.
 
-## Upgrading within the 1.x betas
+## Breaking changes (beta API only)
 
 ### Identifiers, enums and TimeSpans now cross the boundary typed
 
@@ -103,7 +103,7 @@ code that called C# members on the old return value needs the changes below.
 | `CacheRequest.tree_scope`, `automation_element_mode` | raw C# enum | `TreeScope` / `AutomationElementMode` | Compare with the Python enums |
 | `CacheRequest.tree_filter` | raw C# condition | Python condition (`TrueCondition`, `AndCondition`, ...) | Use `.cs_condition` for the raw value |
 | `CacheRequest.patterns`, `properties` | raw C# collection of ids | `List[PatternId]` / `List[PropertyId]` | `.Id` becomes `.id`, `.Name` becomes `.name`; `.raw` is the C# id |
-| `CacheRequest.force_no_cache()` | raw `IDisposable` | context manager | `with CacheRequest.force_no_cache(): ...`; `Dispose()` still works |
+| `CacheRequest.force_no_cache()` | raw `IDisposable` | context manager | `with CacheRequest.force_no_cache(): ...` |
 | `AutomationElement.cached_children`, `cached_parent` | raw C# array / element | `List[AutomationElement]` / `Optional[AutomationElement]` | Use `.raw_element` for the C# object |
 | `AutomationElement.get_supported_patterns()`, `get_supported_patterns_direct()` | raw C# `PatternId` list | `List[PatternId]` | `.Id` becomes `.id` |
 | `AutomationElement.get_supported_properties_direct()` | raw C# `PropertyId` list | `List[PropertyId]` | `.Id` becomes `.id` |
@@ -115,7 +115,7 @@ code that called C# members on the old return value needs the changes below.
 | `AutomationBase.transaction_timeout`, `connection_timeout` | raw `TimeSpan` | `int` milliseconds | Setters take milliseconds, a `timedelta` or a raw `TimeSpan` |
 | Event callbacks: `register_automation_event`, `register_property_changed_event` | raw `EventId` / `PropertyId` | `EventId` / `PropertyId` wrappers | `.Id` becomes `.id` |
 
-New in the same change, and backward compatible:
+Also accepted now:
 
 - `is_pattern_supported`, `is_pattern_supported_direct`, `is_property_supported_direct`,
   `get_current_metadata_value`, `ItemContainerPattern.find_item_by_property` and

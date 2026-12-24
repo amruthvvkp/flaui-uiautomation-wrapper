@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import logging
-from typing import Any, List, Optional, Union
+from typing import Any, Iterator, List, Optional, Union
 
 # Import the C# CacheRequest class via PythonNet
 from FlaUI.Core import CacheRequest as CSCacheRequest  # pyright: ignore
@@ -19,39 +19,6 @@ from flaui.lib.exceptions import handle_csharp_exceptions
 from flaui.modules.automation import Automation
 
 logger = logging.getLogger(__name__)
-
-
-class _Disposable:
-    """Context manager around a C# ``IDisposable`` that also keeps ``Dispose()`` callable."""
-
-    def __init__(self, cs_disposable: Any) -> None:
-        """Store the C# disposable.
-
-        :param cs_disposable: The C# ``IDisposable`` returned by FlaUI.
-        """
-        self._cs_disposable = cs_disposable
-
-    def dispose(self) -> None:
-        """Dispose the underlying C# object (idempotent)."""
-        disposable, self._cs_disposable = self._cs_disposable, None
-        if disposable is not None:
-            disposable.Dispose()
-
-    Dispose = dispose
-
-    def __enter__(self) -> _Disposable:
-        """Return self for use in a ``with`` block.
-
-        :return: This disposable.
-        """
-        return self
-
-    def __exit__(self, *exc: Any) -> None:
-        """Dispose on leaving the ``with`` block.
-
-        :param exc: Exception info (unused).
-        """
-        self.dispose()
 
 
 class CacheRequest:
@@ -217,13 +184,11 @@ class CacheRequest:
         CSCacheRequest.Pop()
 
     @classmethod
-    def force_no_cache(cls) -> _Disposable:
-        """Force no cache for the duration of a ``with`` block (C# ``CacheRequest.ForceNoCache``).
-
-        The result is a context manager, like :meth:`activate`. For backwards compatibility it also
-        exposes ``Dispose()``/``dispose()`` so the old ``disposable = force_no_cache(); ...; disposable.Dispose()``
-        style keeps working.
-
-        :return: A context manager that restores caching on exit.
-        """
-        return _Disposable(CSCacheRequest.ForceNoCache())
+    @contextmanager
+    def force_no_cache(cls) -> Iterator[None]:
+        """Force no cache for the duration of a ``with`` block (C# ``CacheRequest.ForceNoCache``)."""
+        disposable = CSCacheRequest.ForceNoCache()
+        try:
+            yield
+        finally:
+            disposable.Dispose()

@@ -119,11 +119,9 @@ class TestCachingLifecycle:
         CacheRequest.pop()
 
     def test_force_no_cache(self) -> None:
-        """``force_no_cache`` returns a disposable that suppresses caching."""
-        disposable = CacheRequest.force_no_cache()
-
-        assert disposable is not None
-        disposable.Dispose()
+        """``force_no_cache`` is a context manager that suppresses caching."""
+        with CacheRequest.force_no_cache():
+            pass
 
 
 class TestActivateDisposalFallbacks:
