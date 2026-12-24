@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import logging
-from typing import Any, Iterator, List, Optional, Union
+from typing import Any, Generator, List, Optional, Union
 
 # Import the C# CacheRequest class via PythonNet
 from FlaUI.Core import CacheRequest as CSCacheRequest  # pyright: ignore
@@ -185,7 +185,7 @@ class CacheRequest:
 
     @classmethod
     @contextmanager
-    def force_no_cache(cls) -> Iterator[None]:
+    def force_no_cache(cls) -> Generator[None, None, None]:
         """Force no cache for the duration of a ``with`` block (C# ``CacheRequest.ForceNoCache``)."""
         disposable = CSCacheRequest.ForceNoCache()
         try:
