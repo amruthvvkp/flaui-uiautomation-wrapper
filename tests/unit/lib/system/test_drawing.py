@@ -19,21 +19,21 @@ def test_known_color() -> None:
 
 def test_color_model() -> None:
     """Unit tests for the Pydantic model Color"""
-    color = ColorData(cs_object=CSColor.AliceBlue)
+    color = ColorData(raw_value=CSColor.AliceBlue)
     assert color.name == "AliceBlue"
     assert color.r == 240
     assert color.g == 248
     assert color.b == 255
     assert color.a == 255
-    assert color.cs_object == CSColor.AliceBlue
+    assert color.raw_value == CSColor.AliceBlue
     assert color.is_empty is False
     assert color.is_known_color is True
     assert color.is_named_color is True
     assert color.is_system_color is False
 
-    assert color != ColorData(cs_object=CSColor.AntiqueWhite)
-    assert color.equals(ColorData(cs_object=CSColor.AliceBlue)) is True
-    assert color.equals(ColorData(cs_object=CSColor.AntiqueWhite)) is False
+    assert color != ColorData(raw_value=CSColor.AntiqueWhite)
+    assert color.equals(ColorData(raw_value=CSColor.AliceBlue)) is True
+    assert color.equals(ColorData(raw_value=CSColor.AntiqueWhite)) is False
 
     assert color.get_brightness() is not None
     assert color.get_hue() is not None
@@ -45,8 +45,8 @@ def test_color_model() -> None:
     assert color.to_string() == "Color [AliceBlue]"
 
     assert Color.from_argb(-984833) == Color.from_argb(alpha=255, red=240, green=248, blue=255)
-    assert Color.from_known_color(KnownColor["AliceBlue"]) == ColorData(cs_object=CSColor.AliceBlue)
-    assert Color.from_name("AliceBlue") == ColorData(cs_object=CSColor.AliceBlue)
+    assert Color.from_known_color(KnownColor["AliceBlue"]) == ColorData(raw_value=CSColor.AliceBlue)
+    assert Color.from_name("AliceBlue") == ColorData(raw_value=CSColor.AliceBlue)
 
 
 def test_from_argb_rgb_only() -> None:
@@ -57,7 +57,7 @@ def test_from_argb_rgb_only() -> None:
 
 def test_from_argb_alpha_over_base_color() -> None:
     """Alpha plus a base color applies the alpha to that color's RGB."""
-    base = ColorData(cs_object=CSColor.AliceBlue)
+    base = ColorData(raw_value=CSColor.AliceBlue)
     color = Color.from_argb(alpha=128, base_color=base)
     assert color.a == 128
     assert (color.r, color.g, color.b) == (base.r, base.g, base.b)
@@ -110,6 +110,6 @@ def test_color_data_ignores_environment(monkeypatch: pytest.MonkeyPatch) -> None
 
 def test_color_data_components_are_ints() -> None:
     """The A/R/G/B components are ints (PythonNet converts C# Byte to int)."""
-    color = ColorData(cs_object=CSColor.FromArgb(10, 20, 30, 40))
+    color = ColorData(raw_value=CSColor.FromArgb(10, 20, 30, 40))
     assert (color.a, color.r, color.g, color.b) == (10, 20, 30, 40)
     assert all(isinstance(v, int) for v in (color.a, color.r, color.g, color.b))

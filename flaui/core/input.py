@@ -16,7 +16,12 @@ from FlaUI.Core.Input import (  # pyright: ignore
 from flaui.core.automation_elements import AutomationElement
 from flaui.core.windows_api import VirtualKeyShort
 from flaui.lib.collections import TypeCast
+from flaui.lib.exceptions import handle_csharp_exceptions
 from flaui.lib.system.drawing import Point
+
+#: Type of the optional ``post_wait`` argument: ``True`` waits 100 ms, a number waits that many
+#: seconds, a callable is invoked, and ``None``/``False`` skips the wait.
+PostWait = Optional[Union[bool, float, Callable[[], None]]]
 
 
 class Wait:
@@ -25,16 +30,17 @@ class Wait:
     DEFAULT_TIMEOUT = 1  # in seconds
 
     @staticmethod
-    def until_input_is_processed(wait_timeout_in_secs: Optional[float] = None) -> None:
+    def until_input_is_processed(timeout_in_secs: Optional[float] = None) -> None:
         """
         Waits a little to allow inputs (mouse, keyboard, ...) to be processed.
 
-        :param wait_timeout_in_secs: An optional timeout. If no value or None is passed, the timeout is 100ms.
+        :param timeout_in_secs: An optional timeout in **seconds**. If no value or None is passed, the timeout is 100ms.
         """
-        wait_time = wait_timeout_in_secs if wait_timeout_in_secs is not None else 0.1  # default to 100ms
+        wait_time = timeout_in_secs if timeout_in_secs is not None else 0.1  # default to 100ms
         time.sleep(wait_time)
 
     @staticmethod
+    @handle_csharp_exceptions
     def until_responsive(automation_element: AutomationElement, timeout_in_secs: Optional[float] = None) -> bool:
         """Wait until the window that owns the element accepts input again.
 
@@ -51,19 +57,20 @@ class Wait:
         return bool(CSWait.UntilResponsive(raw, TimeSpan.FromSeconds(seconds)))
 
     @staticmethod
-    def until_responsive_hwnd(hWnd: Any, timeout: Optional[float] = None) -> bool:
+    @handle_csharp_exceptions
+    def until_responsive_hwnd(hwnd: Any, timeout_in_secs: Optional[float] = None) -> bool:
         """Wait until the window with the given native handle accepts input again.
 
         Mirrors C# ``Wait.UntilResponsive(IntPtr, TimeSpan)``.
 
-        :param hWnd: The window handle, as an ``int`` (e.g. ``app.main_window_handle``) or ``IntPtr``.
-        :param timeout: How long to wait, in **seconds**, defaults to ``Wait.DEFAULT_TIMEOUT`` (1 s).
+        :param hwnd: The window handle, as an ``int`` (e.g. ``app.main_window_handle``) or ``IntPtr``.
+        :param timeout_in_secs: How long to wait, in **seconds**, defaults to ``Wait.DEFAULT_TIMEOUT`` (1 s).
         :return: True if the window became responsive in time, False otherwise.
         """
         from System import IntPtr, TimeSpan  # pyright: ignore
 
-        handle = hWnd if isinstance(hWnd, IntPtr) else IntPtr(int(hWnd))
-        seconds = timeout if timeout is not None else Wait.DEFAULT_TIMEOUT
+        handle = hwnd if isinstance(hwnd, IntPtr) else IntPtr(int(hwnd))
+        seconds = timeout_in_secs if timeout_in_secs is not None else Wait.DEFAULT_TIMEOUT
         return bool(CSWait.UntilResponsive(handle, TimeSpan.FromSeconds(seconds)))
 
     @staticmethod
@@ -130,6 +137,7 @@ class Keyboard:
     """Simulates Key input, wrapper over Keyboard class in FlaUI.Core.Input namespace"""
 
     @staticmethod
+    @handle_csharp_exceptions
     def type(text: Union[str, List[VirtualKeyShort]]) -> None:
         """Types the given character.
 
@@ -138,6 +146,7 @@ class Keyboard:
         CSKeyboard.Type(text if isinstance(text, str) else [_.value for _ in text])
 
     @staticmethod
+    @handle_csharp_exceptions
     def type_key(virtual_key: VirtualKeyShort) -> None:
         """Types a single virtual key (press and release).
 
@@ -146,6 +155,7 @@ class Keyboard:
         CSKeyboard.Type(virtual_key.value)
 
     @staticmethod
+    @handle_csharp_exceptions
     def type_simultaneously(text: List[VirtualKeyShort]) -> None:
         """Types the given keys simultaneously (starting with the first).
 
@@ -154,6 +164,7 @@ class Keyboard:
         CSKeyboard.TypeSimultaneously([_.value for _ in text])
 
     @staticmethod
+    @handle_csharp_exceptions
     def type_scan_code(scan_code: int, is_extended_key: bool) -> None:
         """Types the given scan-code.
 
@@ -163,6 +174,7 @@ class Keyboard:
         CSKeyboard.TypeScanCode(scan_code, is_extended_key)
 
     @staticmethod
+    @handle_csharp_exceptions
     def type_virtual_key_code(virtual_keycode: int) -> None:
         """Types the given virtual key-code.
 
@@ -171,6 +183,7 @@ class Keyboard:
         CSKeyboard.TypeVirtualKeyCode(virtual_keycode)
 
     @staticmethod
+    @handle_csharp_exceptions
     def press(virtual_key: VirtualKeyShort) -> None:
         """Presses the given key.
 
@@ -179,6 +192,7 @@ class Keyboard:
         CSKeyboard.Press(virtual_key.value)
 
     @staticmethod
+    @handle_csharp_exceptions
     def press_scan_code(scan_code: int, is_extended_key: bool) -> None:
         """Presses the given scan-code.
 
@@ -188,6 +202,7 @@ class Keyboard:
         CSKeyboard.PressScanCode(scan_code, is_extended_key)
 
     @staticmethod
+    @handle_csharp_exceptions
     def press_virtual_key_code(virtual_keycode: int) -> None:
         """Presses the given virtual key-code.
 
@@ -196,6 +211,7 @@ class Keyboard:
         CSKeyboard.PressVirtualKeyCode(virtual_keycode)
 
     @staticmethod
+    @handle_csharp_exceptions
     def release(virtual_key: VirtualKeyShort) -> None:
         """Releases the given key
 
@@ -204,6 +220,7 @@ class Keyboard:
         CSKeyboard.Release(virtual_key.value)
 
     @staticmethod
+    @handle_csharp_exceptions
     def release_scan_code(scan_code: int, is_extended_key: bool) -> None:
         """Releases the given scan-code.
 
@@ -213,6 +230,7 @@ class Keyboard:
         CSKeyboard.ReleaseScanCode(scan_code, is_extended_key)
 
     @staticmethod
+    @handle_csharp_exceptions
     def release_virtual_key_code(virtual_keycode: int) -> None:
         """Releases the given virtual key-code.
 
@@ -221,6 +239,7 @@ class Keyboard:
         CSKeyboard.ReleaseVirtualKeyCode(virtual_keycode)
 
     @staticmethod
+    @handle_csharp_exceptions
     def pressing(virtual_keys: List[VirtualKeyShort]) -> "PressedKeys":
         """Hold the given keys down until the returned handle is released.
 
@@ -245,14 +264,15 @@ class PressedKeys:
 
         :param cs_disposable: The C# ``IDisposable`` that releases the keys when disposed.
         """
-        self._cs_disposable = cs_disposable
+        self.raw_disposable = cs_disposable
         self._released = False
 
+    @handle_csharp_exceptions
     def release(self) -> None:
         """Release the held keys. Calling it again does nothing."""
         if not self._released:
             self._released = True
-            self._cs_disposable.Dispose()
+            self.raw_disposable.Dispose()
 
     def __enter__(self) -> "PressedKeys":
         """Return this handle; the keys are already held down."""
@@ -327,12 +347,13 @@ class Mouse(metaclass=_MouseMeta):
     position = _MousePositionDescriptor()  # The current position of the mouse cursor
 
     @staticmethod
+    @handle_csharp_exceptions
     def are_buttons_swapped() -> bool:
         """Flag to indicate if the buttons are swapped (left-handed)."""
         return CSMouse.AreButtonsSwapped
 
     @staticmethod
-    def _apply_post_wait(post_wait: Optional[Union[bool, float, Callable[[], None]]]) -> None:
+    def _apply_post_wait(post_wait: PostWait) -> None:
         """Applies post-wait logic after mouse operations."""
         if not post_wait:
             return
@@ -350,6 +371,7 @@ class Mouse(metaclass=_MouseMeta):
         Wait.until_input_is_processed()
 
     @staticmethod
+    @handle_csharp_exceptions
     def move_by(
         delta_x: int,
         delta_y: int,
@@ -365,6 +387,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def move_to(
         new_x: Optional[int] = None,
         new_y: Optional[int] = None,
@@ -390,6 +413,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def click(
         point: Optional[Point] = None,
         mouse_button: MouseButton = MouseButton.Left,
@@ -408,6 +432,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def double_click(
         point: Optional[Point] = None,
         mouse_button: MouseButton = MouseButton.Left,
@@ -426,6 +451,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def down(
         mouse_button: MouseButton = MouseButton.Left,
         post_wait: Optional[Union[bool, float, Callable[[], None]]] = None,
@@ -439,6 +465,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def up(
         mouse_button: MouseButton = MouseButton.Left,
         post_wait: Optional[Union[bool, float, Callable[[], None]]] = None,
@@ -452,6 +479,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def scroll(lines: int, post_wait: Optional[Union[bool, float, Callable[[], None]]] = None) -> None:
         """Simulates scrolling of the mouse wheel up or down.
 
@@ -462,6 +490,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def horizontal_scroll(lines: int, post_wait: Optional[Union[bool, float, Callable[[], None]]] = None) -> None:
         """Simulates horizontal scrolling of the mouse wheel left or right.
 
@@ -472,6 +501,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def drag_horizontally(
         starting_point: Point,
         distance: int,
@@ -489,6 +519,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def drag_vertically(
         starting_point: Point,
         distance: int,
@@ -506,6 +537,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def drag(
         starting_point: Point,
         ending_point: Optional[Point] = None,
@@ -532,6 +564,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def left_click(point: Optional[Point], post_wait: Optional[Union[bool, float, Callable[[], None]]] = None) -> None:
         """Performs a left click.
 
@@ -545,6 +578,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def left_double_click(
         point: Optional[Point], post_wait: Optional[Union[bool, float, Callable[[], None]]] = None
     ) -> None:
@@ -560,6 +594,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def right_click(point: Optional[Point], post_wait: Optional[Union[bool, float, Callable[[], None]]] = None) -> None:
         """Performs a right click.
 
@@ -573,6 +608,7 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
     @staticmethod
+    @handle_csharp_exceptions
     def right_double_click(
         point: Optional[Point], post_wait: Optional[Union[bool, float, Callable[[], None]]] = None
     ) -> None:
@@ -588,12 +624,24 @@ class Mouse(metaclass=_MouseMeta):
         Mouse._apply_post_wait(post_wait)
 
 
+def apply_post_wait(post_wait: PostWait) -> None:
+    """Apply a ``post_wait`` value after an input operation.
+
+    Public counterpart of the private ``Mouse._apply_post_wait``, for use outside this module.
+
+    :param post_wait: ``True`` waits 100 ms, a number waits that many seconds, a callable is invoked,
+        and ``None``/``False`` does nothing.
+    """
+    Mouse._apply_post_wait(post_wait)  # pylint: disable=protected-access
+
+
 class Interpolation:
     """Interpolation tool to transition points during a time frame, wrapper over Interpolation class in FlaUI.Core.Input namespace"""
 
     @staticmethod
+    @handle_csharp_exceptions
     def execute(
-        action: Any,
+        action: Callable[[List[Point]], None],
         start_end_points: List[Tuple[Point, Point]],
         duration_ms: int,
         interval_ms: int = 10,
@@ -636,8 +684,9 @@ class Interpolation:
         )
 
     @staticmethod
+    @handle_csharp_exceptions
     def execute_single(
-        action: Any,
+        action: Callable[[Point], None],
         start_point: Point,
         end_point: Point,
         duration_ms: int,
@@ -673,8 +722,9 @@ class Interpolation:
         )
 
     @staticmethod
+    @handle_csharp_exceptions
     def execute_rotation(
-        action: Any,
+        action: Callable[[Point], None],
         center_point: Point,
         radius: float,
         start_angle: float,
@@ -720,6 +770,7 @@ class Touch:
     """Touch class to simulate touch input, wrapper over Touch class in FlaUI.Core.Input namespace"""
 
     @staticmethod
+    @handle_csharp_exceptions
     def tap(points: Optional[List[Point]] = None) -> None:
         """Performs a tap on the given point or points.
 
@@ -731,6 +782,7 @@ class Touch:
             CSTouch.Tap([_.raw_value for _ in points])
 
     @staticmethod
+    @handle_csharp_exceptions
     def hold(duration: int, points: Optional[List[Point]] = None) -> None:
         """Performs a hold on the given point or points.
 
@@ -740,6 +792,7 @@ class Touch:
         CSTouch.Hold(TypeCast.cs_timespan(duration), [_.raw_value for _ in points] if points else None)
 
     @staticmethod
+    @handle_csharp_exceptions
     def pinch(center: Point, start_radius: int, end_radius: int, duration: int, angle: int = 45) -> None:
         """Performs a pinch with two fingers.
 
@@ -752,6 +805,7 @@ class Touch:
         CSTouch.Pinch(center.raw_value, start_radius, end_radius, TypeCast.cs_timespan(duration), angle)
 
     @staticmethod
+    @handle_csharp_exceptions
     def transition(duration: int, start_end_points: Tuple[Point, Point]) -> None:
         """Transitions all the points from the start point to the end points.
 
@@ -761,6 +815,7 @@ class Touch:
         CSTouch.Transition(TypeCast.cs_timespan(duration), [_.raw_value for _ in start_end_points])
 
     @staticmethod
+    @handle_csharp_exceptions
     def drag(duration: int, start_point: Point, end_point: Point) -> None:
         """Performs a touch-drag from the start point to the end point.
 
@@ -771,6 +826,7 @@ class Touch:
         CSTouch.Drag(TypeCast.cs_timespan(duration), start_point.raw_value, end_point.raw_value)
 
     @staticmethod
+    @handle_csharp_exceptions
     def rotate(center: Point, radius: int, start_angle: int, end_angle: int, duration: int) -> None:
         """Performs a 2-finger rotation around the given point where the first finger is at the center and the second is rotated around.
 

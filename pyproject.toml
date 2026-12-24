@@ -6,10 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11,<3.16"
 dependencies = [
   "arrow>=1.3.0",
-  "pillow>=10.4.0",
   "psutil>=6.1.1",
   "pydantic>=2.10.6",
-  "pydantic-settings>=2.7.1",
+  "pydantic-settings>=2.14.2",
   "pythonnet==3.2.1",
 ]
 authors = [
@@ -69,7 +68,7 @@ dev = [
   "bandit>=1.9.4",
   "interrogate>=1.7.0",
   "isort>=9.0.2",
-  "jupyter>=1.1.1",
+  "pillow>=10.4.0",
   "pre-commit>=4.7.0",
   "pylint>=4.1.4",
   "ruff>=0.17.6",
@@ -313,20 +312,15 @@ max-line-length = 120
 # C# parity: enum members and C#-facing constants keep FlaUI's PascalCase names
 # (`ControlType.Button`, `KnownColor.AliceBlue`, `VirtualKeyShort.KEY_A`).
 class-const-naming-style = "any"
-# Names kept for 1:1 FlaUI parity where the snake_case form would collide with a Python keyword or
-# break the published API (`PropertyCondition.And/Or/Not/Property/Value`, `Retry.While*`), plus the Win32 `hWnd`
-# argument and the C#-style `TPattern` type variable. Module-private mutable singletons
+# The C#-style `TPattern` type variable is kept as is. Module-private mutable singletons
 # (`_active_sink`, `_executor_singleton`) are not constants.
 good-names-rgxs = [
-  "^(And|Or|Not|Equals|ToString|Property|PropertyConditionFlags|Value)$",
-  "^(While|WhileNot|WhileTrue|WhileFalse|WhileNull|WhileNotNull|WhileEmpty|WhileException|IsTimeOutReached)$",
-  "^hWnd$",
   "^TPattern$",
   "^_[a-z][a-z0-9_]*$",
 ]
 
 [tool.pylint.design]
-# Signatures mirror FlaUI's C# overloads (e.g. `Retry.While*`, `Interpolation.execute_rotation`,
+# Signatures mirror FlaUI's C# overloads (e.g. `Interpolation.execute_rotation`,
 # `Color.from_argb`), so allow more parameters than pylint's default of 5.
 max-args = 8
 max-positional-arguments = 8

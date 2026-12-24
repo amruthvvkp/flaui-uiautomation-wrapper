@@ -105,11 +105,6 @@ Python precedence applies: `~` binds tighter than `&`, and `&` tighter than `|`,
 `a & ~b | c` is `(a & (~b)) | c`. Add parentheses when you mean something else. Either side of `&`
 and `|` may also be a raw C# condition.
 
-!!! note "The C#-named `And` / `Or` / `Not` still work"
-    They are kept as aliases so existing code keeps running. `a.Not()` with no argument negates
-    `a`, like C#. `a.Not(b)` keeps its older Python meaning, **a AND NOT b** (that is, `a & ~b`).
-    New code should use the operators or `and_` / `or_` / `not_`.
-
 ### True and false conditions
 
 `ConditionFactory.true_condition()` matches every element and `ConditionFactory.false_condition()`
@@ -211,6 +206,10 @@ elements found while it is active, which pays off when you read many elements at
     }
     ```
 
+By default, elements found this way hold only the cached data, so they stop working when the `with`
+block ends. To click them or read other properties later, set
+`cache_request.automation_element_mode = AutomationElementMode.Full` before activating the request.
+
 Cache trees that don't change while you read them. Leave caching off for UI that updates live.
 
 ## Retry and polling
@@ -224,13 +223,13 @@ Cache trees that don't change while you read them. Leave caching off for UI that
 === "C#"
 
     ```csharp
-    var button = Retry.WhileNull(
+    var button = Retry.while_null(
         () => window.FindFirstDescendant(cf.ByAutomationId("InvokableButton")),
         timeout: TimeSpan.FromSeconds(5),
         interval: TimeSpan.FromMilliseconds(100),
         throwOnTimeout: true).Result.AsButton();
 
-    var ready = Retry.WhileFalse(() => button.IsEnabled, TimeSpan.FromSeconds(2)).Result;
+    var ready = Retry.while_false(() => button.IsEnabled, TimeSpan.FromSeconds(2)).Result;
     ```
 
 !!! note "Timeouts are milliseconds in Python"
@@ -253,9 +252,9 @@ your test framework's asserts.
 
     ```csharp
     textBox.Text = "42";
-    Assert.That(Retry.WhileFalse(() => !textBox.IsOffscreen, TimeSpan.FromSeconds(5)).Result);
-    Assert.That(Retry.WhileFalse(() => textBox.IsEnabled, TimeSpan.FromSeconds(2)).Result);
-    Assert.That(Retry.WhileFalse(() => textBox.Text == "42", TimeSpan.FromSeconds(5)).Result);
+    Assert.That(Retry.while_false(() => !textBox.IsOffscreen, TimeSpan.FromSeconds(5)).Result);
+    Assert.That(Retry.while_false(() => textBox.IsEnabled, TimeSpan.FromSeconds(2)).Result);
+    Assert.That(Retry.while_false(() => textBox.Text == "42", TimeSpan.FromSeconds(5)).Result);
     ```
 
 ## Input timing (`post_wait`)

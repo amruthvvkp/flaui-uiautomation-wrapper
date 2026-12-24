@@ -1,78 +1,182 @@
 name: Documentation
 
-# Builds the Zensical docs site and publishes it to GitHub Pages
-# (https://amruthvvkp.github.io/flaui-uiautomation-wrapper/) on every push to master.
+# Builds the Zensical docs site and publishes it, versioned, to the `gh-pages` branch with mike
+# (Zensical's fork): https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
 #
-# The build mirrors the Azure Pipelines `docs_strict` job: uv-managed toolchain, the
-# `extract_versions.py` pre-step, and a strict Zensical build into `site/`. It runs on Linux
-# because mkdocstrings/Griffe analyses the source statically and does not import the
-# Windows-only FlaUI DLLs.
+# | Trigger                                  | Version        | Alias    | Default?                      |
+# |------------------------------------------|----------------|----------|-------------------------------|
+# | push to master                           | dev            | latest   | `latest`, only if none is set |
+# | release published (stable, vX.Y.Z)       | X.Y            | stable   | yes (`mike set-default`)      |
+# | release published (prerelease, vX.Y.ZbN) | skipped        | -        | -                             |
+# | workflow_dispatch                        | input          | input    | optional                      |
 #
-# NOTE: Repository Settings -> Pages -> "Build and deployment" -> Source must be set to
-# "GitHub Actions" for the deploy step to publish. This is mutually exclusive with the dormant,
-# branch-based `deploy_docs` stage in azure-pipelines.yml (gated off via PUBLISH_DOCS=false) —
-# keep deployment on exactly one of the two systems.
+# Betas are tagged on every merge to master, so a prerelease never gets its own version: master
+# already publishes `dev`. Stable releases are published by hand from a drafted GitHub release.
+#
+# ONE-TIME MANUAL STEP: after the first run creates `gh-pages`, set
+# Settings -> Pages -> Build and deployment -> Source = "Deploy from a branch" ->
+# `gh-pages` / `/ (root)`. Until then the site keeps serving the old "GitHub Actions" artifact.
+#
+# Only this workflow publishes the docs; the Azure `deploy_docs` stage no longer exists.
+# mike only rewrites version directories, `versions.json` and the root `index.html` redirect, so
+# other root files (`llms.txt`, a future `CNAME`) survive deploys. `CNAME` needs no handling here.
 
 on:
   push:
     branches:
       - master
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Docs version to publish (e.g. 0.9 or dev). Builds the ref selected above."
+        required: true
+        default: dev
+      alias:
+        description: "Moving alias to point at the version (e.g. latest or stable). Optional."
+        required: false
+        default: ""
+      set_default:
+        description: "Make the alias (or the version, if no alias) the landing version."
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
-# Allow one concurrent deployment; don't cancel an in-progress publish.
+# Never let two runs push gh-pages at once, and never cancel a push midway.
 concurrency:
-  group: pages
+  group: docs-gh-pages
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build docs
+  publish:
+    name: Publish versioned docs
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve version and alias
+        id: resolve
+        env:
+          EVENT: ${{ github.event_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          TAG: ${{ github.event.release.tag_name }}
+          IN_VERSION: ${{ inputs.version }}
+          IN_ALIAS: ${{ inputs.alias }}
+          IN_DEFAULT: ${{ inputs.set_default }}
+        run: |
+          set -euo pipefail
+          skip=false; version=""; alias=""; set_default=false
+          case "$EVENT" in
+            push)
+              version=dev; alias=latest
+              ;;
+            release)
+              if [ "$PRERELEASE" = "true" ]; then
+                skip=true
+                echo "Prerelease $TAG: master already publishes 'dev'; nothing to do."
+              elif [[ "$TAG" =~ ^v?([0-9]+)\.([0-9]+)\.[0-9]+$ ]]; then
+                version="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"; alias=stable; set_default=true
+              else
+                echo "::error::Cannot derive MAJOR.MINOR from tag '$TAG'"; exit 1
+              fi
+              ;;
+            workflow_dispatch)
+              version="$IN_VERSION"; alias="$IN_ALIAS"; set_default="$IN_DEFAULT"
+              ;;
+          esac
+          for v in "$version" "$alias"; do
+            if [ -n "$v" ] && ! [[ "$v" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+              echo "::error::Invalid version/alias '$v'"; exit 1
+            fi
+          done
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "alias=$alias" >> "$GITHUB_OUTPUT"
+          echo "set_default=$set_default" >> "$GITHUB_OUTPUT"
+          echo "Resolved: skip=$skip version='$version' alias='$alias' set_default=$set_default"
+
       - name: Checkout
+        if: steps.resolve.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
+          # Full history and every branch: mike needs the existing gh-pages branch.
           fetch-depth: 0
 
       - name: Install uv
+        if: steps.resolve.outputs.skip != 'true'
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
 
       - name: Set up Python
+        if: steps.resolve.outputs.skip != 'true'
         run: uv python install 3.12
 
-      - name: Build docs (strict)
+      - name: Build docs (strict gate)
+        if: steps.resolve.outputs.skip != 'true'
         env:
           # Raises the GitHub API rate limit for scripts/build_changelog.py.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # llms.txt links point into the version being published.
+          DOCS_PATH: ${{ steps.resolve.outputs.alias || steps.resolve.outputs.version }}
         run: |
           uv sync --group docs
           uv run python scripts/extract_versions.py
           uv run python scripts/build_changelog.py
+          uv run --group docs python scripts/build_llms_txt.py \
+            --base-url "https://amruthvvkp.github.io/flaui-uiautomation-wrapper/${DOCS_PATH}/"
           uv run zensical build --strict -f zensical.toml
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - name: Configure git identity
+        if: steps.resolve.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
+      - name: Publish with mike
+        if: steps.resolve.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.resolve.outputs.version }}
+          ALIAS: ${{ steps.resolve.outputs.alias }}
+          SET_DEFAULT: ${{ steps.resolve.outputs.set_default }}
+        run: |
+          set -euo pipefail
+          # mike (Zensical's fork) is installed from GitHub on the fly; it is not on PyPI.
+          MIKE=(uv run --group docs --with "mike @ git+https://github.com/squidfunk/mike.git" mike)
 
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          "${MIKE[@]}" deploy --push --update-aliases "$VERSION" ${ALIAS:+"$ALIAS"}
+
+          if [ "$SET_DEFAULT" = "true" ]; then
+            "${MIKE[@]}" set-default --push "${ALIAS:-$VERSION}"
+          elif [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            # Until the first stable release exists, `latest` is the landing version. Only set
+            # it when no default exists yet, so a later `stable` default is never overridden.
+            if git cat-file -e origin/gh-pages:index.html 2>/dev/null; then
+              echo "gh-pages already has a default (root index.html); leaving it alone."
+            else
+              "${MIKE[@]}" set-default --push latest
+            fi
+          fi
+
+      # llms.txt belongs at the site root, which mike leaves alone. Copy it there when this version is
+      # the default: every stable release, and master builds until the first `stable` exists.
+      - name: Publish llms.txt at the site root
+        if: steps.resolve.outputs.skip != 'true'
+        env:
+          SET_DEFAULT: ${{ steps.resolve.outputs.set_default }}
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          if [ "$SET_DEFAULT" != "true" ] && { [ "$GITHUB_EVENT_NAME" != "push" ] || git cat-file -e origin/gh-pages:stable 2>/dev/null; }; then
+            echo "Not the default version; leaving the root llms.txt alone."; exit 0
+          fi
+          git worktree add "$RUNNER_TEMP/gh-pages" origin/gh-pages --detach
+          cp docs/llms.txt docs/llms-full.txt "$RUNNER_TEMP/gh-pages/"
+          cd "$RUNNER_TEMP/gh-pages"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Root files unchanged."; exit 0
+          fi
+          git commit -m "docs: update root files"
+          git push origin HEAD:gh-pages

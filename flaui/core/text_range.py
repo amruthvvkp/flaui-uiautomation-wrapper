@@ -7,13 +7,17 @@ The wrapper mirrors ``ITextRange`` one-to-one; the native object stays reachable
 
 from __future__ import annotations
 
-from typing import Any, List, Optional
+from typing import TYPE_CHECKING, Any, List, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 from flaui.core.definitions import TextPatternRangeEndpoint, TextUnit
+from flaui.core.identifiers import TextAttributeId
 from flaui.lib.exceptions import ElementNotFound, handle_csharp_exceptions
 from flaui.lib.system.drawing import Rectangle
+
+if TYPE_CHECKING:
+    from flaui.core.automation_elements import AutomationElement
 
 
 class TextRange(BaseModel):
@@ -51,13 +55,13 @@ class TextRange(BaseModel):
         return TextRange(raw_text_range=self.raw_text_range.Clone())
 
     @handle_csharp_exceptions
-    def compare(self, range: "TextRange") -> bool:
+    def compare(self, other: "TextRange") -> bool:
         """Return whether this range spans the same text as another.
 
-        :param range: The range to compare against.
+        :param other: The range to compare against.
         :return: ``True`` if both ranges have identical endpoints.
         """
-        return self.raw_text_range.Compare(range.raw_text_range)
+        return self.raw_text_range.Compare(other.raw_text_range)
 
     @handle_csharp_exceptions
     def compare_endpoints(
@@ -110,13 +114,18 @@ class TextRange(BaseModel):
         return None if result is None else TextRange(raw_text_range=result)
 
     @handle_csharp_exceptions
-    def get_attribute_value(self, attribute: Any) -> Any:
+    def get_attribute_value(self, attribute: Union[TextAttributeId, Any]) -> Any:
         """Return the value of a text attribute over the range.
 
-        :param attribute: The C# ``TextAttributeId`` to read.
-        :return: The attribute value (a mixed value if the attribute varies over the range).
+        :param attribute: The :class:`~flaui.core.identifiers.TextAttributeId` (or raw C# id) to read.
+        :return: The attribute value converted like :attr:`AutomationProperty.value` (Python enums,
+            ``Point``, ``Rectangle``, ...); the native "mixed" sentinel is returned as-is when the
+            attribute varies over the range.
         """
-        return self.raw_text_range.GetAttributeValue(attribute)
+        from flaui.core.automation_elements import AutomationProperty
+
+        raw_value = self.raw_text_range.GetAttributeValue(getattr(attribute, "raw", attribute))
+        return AutomationProperty.cast_to_py_wrapper(raw_value)
 
     @handle_csharp_exceptions
     def get_bounding_rectangles(self) -> List[Rectangle]:
@@ -127,7 +136,7 @@ class TextRange(BaseModel):
         return [Rectangle(raw_value=_) for _ in self.raw_text_range.GetBoundingRectangles()]
 
     @handle_csharp_exceptions
-    def get_children(self) -> List[Any]:
+    def get_children(self) -> List[AutomationElement]:
         """Return the embedded child elements within the range.
 
         :return: A list of child automation elements.
@@ -137,7 +146,7 @@ class TextRange(BaseModel):
         return [AutomationElement(raw_element=_) for _ in self.raw_text_range.GetChildren()]
 
     @handle_csharp_exceptions
-    def get_enclosing_element(self) -> Any:
+    def get_enclosing_element(self) -> AutomationElement:
         """Return the innermost element that encloses the range.
 
         :return: The enclosing :class:`~flaui.core.automation_elements.AutomationElement`.

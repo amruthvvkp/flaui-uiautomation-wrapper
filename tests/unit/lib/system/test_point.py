@@ -4,9 +4,11 @@ Covers the dual raw-value/Python-coords constructors, property getters/setters, 
 conversion helpers, equality/inequality, and the ``distance`` helper.
 """
 
+from typing import Any
+
 import pytest
 
-from flaui.lib.system.drawing import Point, Size
+from flaui.lib.system.drawing import Point, Rectangle, Size
 from System.Drawing import Point as CSPoint, Size as CSSize  # pyright: ignore
 
 
@@ -40,6 +42,35 @@ class TestPointConstruction:
         """A Size can seed a Point via its underlying C# value."""
         point = Point(raw_value=Size(raw_value=(7, 8)))
         assert (point.x, point.y) == (7, 8)
+
+
+class TestPointFromCoordinates:
+    """Construction from ``x`` and ``y`` keywords."""
+
+    def test_from_x_and_y(self) -> None:
+        """``Point(x=, y=)`` matches ``Point(raw_value=(x, y))``."""
+        point = Point(x=1, y=2)
+        assert (point.x, point.y) == (1, 2)
+        assert isinstance(point.raw_value, CSPoint)
+
+    def test_zero_and_float_coordinates(self) -> None:
+        """Zero counts as given, and floats are rounded like the tuple form."""
+        point = Point(x=0, y=20.6)
+        assert (point.x, point.y) == (0, 21)
+
+    @pytest.mark.parametrize("kwargs", [{"x": 1}, {"y": 1}, {"raw_value": (1, 2), "x": 1, "y": 2}, {}])
+    def test_incomplete_or_mixed_arguments_raise(self, kwargs: dict[str, Any]) -> None:
+        """Missing or conflicting arguments raise ``ValueError``.
+
+        :param kwargs: The invalid constructor arguments.
+        """
+        with pytest.raises(ValueError):
+            Point(**kwargs)
+
+    def test_revalidation_keeps_coordinates(self) -> None:
+        """A Point nested in another model survives pydantic revalidation."""
+        rectangle = Rectangle(raw_value=(Point(x=1, y=2), Size(raw_value=(3, 4))))
+        assert (rectangle.x, rectangle.y, rectangle.width, rectangle.height) == (1, 2, 3, 4)
 
 
 class TestPointProperties:

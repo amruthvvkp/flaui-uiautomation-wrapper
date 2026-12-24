@@ -15,6 +15,8 @@ class ObjectModelPattern(PatternBase):
     def get_underlying_object_model(self) -> Any:
         """Return the control's underlying object model.
 
-        :return: The native object model (a COM/.NET object specific to the control).
+        :return: The native object model (a COM/.NET object specific to the control). This is
+            deliberately returned raw: its type is defined by the application, so there is no Python
+            wrapper to convert it to.
         """
         return self.raw_pattern.GetUnderlyingObjectModel()

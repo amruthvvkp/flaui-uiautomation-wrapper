@@ -76,7 +76,7 @@ class SimpleControlsTest(unittest.TestCase):
         """Invoking the button renames it, proving the Invoke pattern fired."""
         button = self.window.find_first_descendant(self.cf.by_automation_id("InvokableButton")).as_button()
         button.invoke()
-        self.assertTrue(Retry.WhileFalse(lambda: button.name == "Invoked!", timeout=2000))
+        self.assertTrue(Retry.while_false(lambda: button.name == "Invoked!", timeout=2000))
 
     def test_toggle_checkbox(self) -> None:
         """Toggling flips the state; ``addCleanup`` restores it for the next test."""

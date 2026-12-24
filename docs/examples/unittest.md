@@ -74,7 +74,7 @@ FlaUI's own UI tests use.
         {
             var button = _window.FindFirstDescendant(_cf.ByAutomationId("InvokableButton")).AsButton();
             button.Invoke();
-            Assert.That(Retry.WhileFalse(() => button.Name == "Invoked!", TimeSpan.FromSeconds(2)).Result);
+            Assert.That(Retry.while_false(() => button.Name == "Invoked!", TimeSpan.FromSeconds(2)).Result);
         }
 
         [Test]

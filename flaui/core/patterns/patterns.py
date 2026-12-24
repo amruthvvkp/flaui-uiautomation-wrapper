@@ -57,6 +57,7 @@ from flaui.core.patterns.transform_pattern import TransformPattern
 from flaui.core.patterns.value_pattern import ValuePattern
 from flaui.core.patterns.virtualized_item_pattern import VirtualizedItemPattern
 from flaui.core.patterns.window_pattern import WindowPattern
+from flaui.lib.exceptions import handle_csharp_exceptions
 
 
 class Patterns(BaseModel):
@@ -67,6 +68,7 @@ class Patterns(BaseModel):
     raw_patterns: Any = Field(..., description="The underlying C# IFrameworkPatterns object")
 
     @property
+    @handle_csharp_exceptions
     def invoke(self) -> AutomationPattern[InvokePattern]:
         """Access the Invoke pattern.
 
@@ -77,6 +79,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def toggle(self) -> AutomationPattern[TogglePattern]:
         """Access the Toggle pattern.
 
@@ -87,6 +90,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def value(self) -> AutomationPattern[ValuePattern]:
         """Access the Value pattern.
 
@@ -97,6 +101,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def range_value(self) -> AutomationPattern[RangeValuePattern]:
         """Access the RangeValue pattern.
 
@@ -107,6 +112,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def expand_collapse(self) -> AutomationPattern[ExpandCollapsePattern]:
         """Access the ExpandCollapse pattern.
 
@@ -117,6 +123,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def grid(self) -> AutomationPattern[GridPattern]:
         """Access the Grid pattern.
 
@@ -125,6 +132,7 @@ class Patterns(BaseModel):
         return AutomationPattern[GridPattern](raw_automation_pattern=self.raw_patterns.Grid, pattern_type=GridPattern)
 
     @property
+    @handle_csharp_exceptions
     def grid_item(self) -> AutomationPattern[GridItemPattern]:
         """Access the GridItem pattern.
 
@@ -135,6 +143,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def table(self) -> AutomationPattern[TablePattern]:
         """Access the Table pattern.
 
@@ -145,6 +154,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def table_item(self) -> AutomationPattern[TableItemPattern]:
         """Access the TableItem pattern.
 
@@ -155,6 +165,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def scroll(self) -> AutomationPattern[ScrollPattern]:
         """Access the Scroll pattern.
 
@@ -165,6 +176,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def scroll_item(self) -> AutomationPattern[ScrollItemPattern]:
         """Access the ScrollItem pattern.
 
@@ -175,6 +187,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def selection(self) -> AutomationPattern[SelectionPattern]:
         """Access the Selection pattern.
 
@@ -185,6 +198,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def selection2(self) -> AutomationPattern[Selection2Pattern]:
         """Access the Selection2 pattern.
 
@@ -195,6 +209,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def selection_item(self) -> AutomationPattern[SelectionItemPattern]:
         """Access the SelectionItem pattern.
 
@@ -205,6 +220,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def text(self) -> AutomationPattern[TextPattern]:
         """Access the Text pattern.
 
@@ -213,6 +229,7 @@ class Patterns(BaseModel):
         return AutomationPattern[TextPattern](raw_automation_pattern=self.raw_patterns.Text, pattern_type=TextPattern)
 
     @property
+    @handle_csharp_exceptions
     def text2(self) -> AutomationPattern[Text2Pattern]:
         """Access the Text2 pattern.
 
@@ -223,6 +240,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def text_edit(self) -> AutomationPattern[TextEditPattern]:
         """Access the TextEdit pattern.
 
@@ -233,6 +251,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def text_child(self) -> AutomationPattern[TextChildPattern]:
         """Access the TextChild pattern.
 
@@ -243,6 +262,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def window(self) -> AutomationPattern[WindowPattern]:
         """Access the Window pattern.
 
@@ -253,6 +273,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def transform(self) -> AutomationPattern[TransformPattern]:
         """Access the Transform pattern.
 
@@ -263,6 +284,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def transform2(self) -> AutomationPattern[Transform2Pattern]:
         """Access the Transform2 pattern.
 
@@ -273,6 +295,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def dock(self) -> AutomationPattern[DockPattern]:
         """Access the Dock pattern.
 
@@ -281,6 +304,7 @@ class Patterns(BaseModel):
         return AutomationPattern[DockPattern](raw_automation_pattern=self.raw_patterns.Dock, pattern_type=DockPattern)
 
     @property
+    @handle_csharp_exceptions
     def annotation(self) -> AutomationPattern[AnnotationPattern]:
         """Access the Annotation pattern.
 
@@ -291,6 +315,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def styles(self) -> AutomationPattern[StylesPattern]:
         """Access the Styles pattern.
 
@@ -301,6 +326,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def multiple_view(self) -> AutomationPattern[MultipleViewPattern]:
         """Access the MultipleView pattern.
 
@@ -311,6 +337,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def item_container(self) -> AutomationPattern[ItemContainerPattern]:
         """Access the ItemContainer pattern.
 
@@ -321,6 +348,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def virtualized_item(self) -> AutomationPattern[VirtualizedItemPattern]:
         """Access the VirtualizedItem pattern.
 
@@ -331,6 +359,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def object_model(self) -> AutomationPattern[ObjectModelPattern]:
         """Access the ObjectModel pattern.
 
@@ -341,6 +370,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def spreadsheet(self) -> AutomationPattern[SpreadsheetPattern]:
         """Access the Spreadsheet pattern.
 
@@ -351,6 +381,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def spreadsheet_item(self) -> AutomationPattern[SpreadsheetItemPattern]:
         """Access the SpreadsheetItem pattern.
 
@@ -361,6 +392,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def legacy_i_accessible(self) -> AutomationPattern[LegacyIAccessiblePattern]:
         """Access the LegacyIAccessible pattern.
 
@@ -371,6 +403,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def drag(self) -> AutomationPattern[DragPattern]:
         """Access the Drag pattern.
 
@@ -379,6 +412,7 @@ class Patterns(BaseModel):
         return AutomationPattern[DragPattern](raw_automation_pattern=self.raw_patterns.Drag, pattern_type=DragPattern)
 
     @property
+    @handle_csharp_exceptions
     def drop_target(self) -> AutomationPattern[DropTargetPattern]:
         """Access the DropTarget pattern.
 
@@ -389,6 +423,7 @@ class Patterns(BaseModel):
         )
 
     @property
+    @handle_csharp_exceptions
     def synchronized_input(self) -> AutomationPattern[SynchronizedInputPattern]:
         """Access the SynchronizedInput pattern.
 

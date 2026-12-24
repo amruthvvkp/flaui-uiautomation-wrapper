@@ -89,7 +89,7 @@ class ElementAssertions:
         """
         want = not self._is_negated
         effective_timeout = self._timeout if timeout is None else timeout
-        matched = Retry.While(
+        matched = Retry.while_(
             retry_method=lambda: predicate() == want,
             timeout=effective_timeout,
             interval=self._interval,
@@ -97,9 +97,7 @@ class ElementAssertions:
         )
         if not matched:
             negate = "not " if self._is_negated else ""
-            raise AssertionError(
-                f"Expected {self._element!r} {negate}{description} within {effective_timeout}ms."
-            )
+            raise AssertionError(f"Expected {self._element!r} {negate}{description} within {effective_timeout}ms.")
 
     def to_be_visible(self, timeout: int | None = None) -> None:
         """Assert the element is available and on-screen.
@@ -108,7 +106,9 @@ class ElementAssertions:
         :raises AssertionError: If the expectation is not met within the timeout.
         """
         self._check(
-            lambda: _safe_bool(lambda: self._element.is_available) and not _safe_bool(lambda: self._element.is_offscreen),
+            lambda: (
+                _safe_bool(lambda: self._element.is_available) and not _safe_bool(lambda: self._element.is_offscreen)
+            ),
             "to be visible",
             timeout,
         )

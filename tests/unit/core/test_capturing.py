@@ -464,7 +464,7 @@ class TestOverlays:
     def test_info_overlay_setters_accept_csharp_values(self, small_capture: CaptureImage) -> None:
         """Setters also accept raw C# ``Color``, ``Font`` and ``TimeSpan`` values."""
         overlay = InfoOverlay(small_capture)
-        overlay.overlay_text_color = Color.Red.cs_object
+        overlay.overlay_text_color = Color.Red.raw_value
         overlay.overlay_text_font = Font("Arial", 12.0)
         overlay.record_time_span = TimeSpan.FromSeconds(2)
         assert overlay.overlay_text_color.name == "Red"
