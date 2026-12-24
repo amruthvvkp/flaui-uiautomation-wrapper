@@ -8,12 +8,13 @@ These can be actively used during test automation for reliability and improved p
 
 from collections.abc import Iterable
 import time
-from typing import TYPE_CHECKING, Any, Callable, Optional, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, Optional, TypeVar, Union
 
 import psutil
 
 if TYPE_CHECKING:
     from flaui.core.automation_elements import AutomationElement
+    from flaui.core.windows_api import AccessibilityRole, AccessibilityState
 
 T = TypeVar("T")
 
@@ -492,37 +493,58 @@ class AccessibilityTextResolver:
     """
 
     @staticmethod
-    def get_role_text(role: Any) -> str:
+    def _to_cs(value: Any, cs_enum_name: str) -> Any:
+        """Convert an accessibility enum member or integer to the C# enum value.
+
+        :param value: A Python ``AccessibilityRole``/``AccessibilityState`` member, an ``int``, or a raw C# value.
+        :param cs_enum_name: Name of the C# enum in ``FlaUI.Core.WindowsAPI``.
+        :return: The value as the C# enum type (raw C# values pass through).
+        """
+        from enum import Enum
+
+        import System  # pyright: ignore
+        from FlaUI.Core import WindowsAPI  # pyright: ignore
+
+        if isinstance(value, Enum):
+            return value.value
+        if isinstance(value, int) and not isinstance(value, System.Enum):
+            return System.Enum.ToObject(getattr(WindowsAPI, cs_enum_name), value)
+        return value
+
+    @staticmethod
+    def get_role_text(role: Union["AccessibilityRole", int, Any]) -> str:
         """Return the localized text for an accessibility role.
 
-        :param role: The C# ``AccessibilityRole`` value.
+        :param role: An :class:`~flaui.core.windows_api.AccessibilityRole`, its integer value, or a raw C# value.
         :return: Human-readable role text (e.g. ``"push button"``).
         """
         from FlaUI.Core.Tools import AccessibilityTextResolver as CSResolver  # pyright: ignore
 
-        return CSResolver.GetRoleText(role)
+        return CSResolver.GetRoleText(AccessibilityTextResolver._to_cs(role, "AccessibilityRole"))
 
     @staticmethod
-    def get_state_bit_text(state: Any) -> str:
+    def get_state_bit_text(state: Union["AccessibilityState", int, Any]) -> str:
         """Return the localized text for a single accessibility state bit.
 
-        :param state: The C# ``AccessibilityState`` value (single bit).
+        :param state: An :class:`~flaui.core.windows_api.AccessibilityState` (single bit), its integer value,
+            or a raw C# value.
         :return: Human-readable state text (e.g. ``"focused"``).
         """
         from FlaUI.Core.Tools import AccessibilityTextResolver as CSResolver  # pyright: ignore
 
-        return CSResolver.GetStateBitText(state)
+        return CSResolver.GetStateBitText(AccessibilityTextResolver._to_cs(state, "AccessibilityState"))
 
     @staticmethod
-    def get_state_text(state: Any) -> str:
+    def get_state_text(state: Union["AccessibilityState", int, Any]) -> str:
         """Return the comma-separated localized text for all set accessibility state flags.
 
-        :param state: The C# ``AccessibilityState`` value (possibly multiple flags).
+        :param state: An :class:`~flaui.core.windows_api.AccessibilityState`, an integer bit mask (possibly
+            multiple flags), or a raw C# value.
         :return: Comma-separated human-readable state text.
         """
         from FlaUI.Core.Tools import AccessibilityTextResolver as CSResolver  # pyright: ignore
 
-        return CSResolver.GetStateText(state)
+        return CSResolver.GetStateText(AccessibilityTextResolver._to_cs(state, "AccessibilityState"))
 
 
 class WindowsStoreAppLauncher:

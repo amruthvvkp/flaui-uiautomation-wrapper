@@ -88,8 +88,8 @@ class TestProperties:
         cache_request.add(PatternId(10000, "Invoke", None))
         cache_request.add(PyPatternId(raw=PatternId(10002, "Value", None)))
 
-        assert sorted(p.Id for p in cache_request.properties) == [30005, 30011]
-        assert sorted(p.Id for p in cache_request.patterns) == [10000, 10002]
+        assert sorted(p.id for p in cache_request.properties) == [30005, 30011]
+        assert sorted(p.id for p in cache_request.patterns) == [10000, 10002]
 
 
 class TestCachingLifecycle:

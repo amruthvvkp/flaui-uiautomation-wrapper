@@ -8,6 +8,7 @@ never reach (they are caught by the ``isinstance`` checks first).
 """
 
 import ctypes
+from datetime import timedelta
 from typing import Generator
 from unittest.mock import MagicMock
 
@@ -77,17 +78,27 @@ class TestTimeoutAndBehaviorProperties:
     """Validate the get/set round-trips on the timeout and behavior properties."""
 
     def test_transaction_timeout_round_trip(self, engine: UIA3Automation) -> None:
-        """``transaction_timeout`` is readable and settable."""
+        """``transaction_timeout`` reads as int milliseconds and accepts ms, ``timedelta`` and ``TimeSpan``."""
         original = engine.transaction_timeout
-        engine.transaction_timeout = TimeSpan.FromSeconds(30)
-        assert engine.transaction_timeout == TimeSpan.FromSeconds(30)
+        assert isinstance(original, int)
+        engine.transaction_timeout = 30000
+        assert engine.transaction_timeout == 30000
+        engine.transaction_timeout = timedelta(seconds=20)
+        assert engine.transaction_timeout == 20000
+        engine.transaction_timeout = TimeSpan.FromSeconds(10)
+        assert engine.transaction_timeout == 10000
         engine.transaction_timeout = original
 
     def test_connection_timeout_round_trip(self, engine: UIA3Automation) -> None:
-        """``connection_timeout`` is readable and settable."""
+        """``connection_timeout`` reads as int milliseconds and accepts ms, ``timedelta`` and ``TimeSpan``."""
         original = engine.connection_timeout
-        engine.connection_timeout = TimeSpan.FromSeconds(5)
-        assert engine.connection_timeout == TimeSpan.FromSeconds(5)
+        assert isinstance(original, int)
+        engine.connection_timeout = 5000
+        assert engine.connection_timeout == 5000
+        engine.connection_timeout = timedelta(seconds=4)
+        assert engine.connection_timeout == 4000
+        engine.connection_timeout = TimeSpan.FromSeconds(3)
+        assert engine.connection_timeout == 3000
         engine.connection_timeout = original
 
     def test_connection_recovery_behavior_round_trip(self, engine: UIA3Automation) -> None:

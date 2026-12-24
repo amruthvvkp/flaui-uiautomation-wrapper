@@ -7,12 +7,13 @@ ElementBase provides properties to access various attributes of the wrapped Auto
 from __future__ import annotations
 
 import abc
-from datetime import date
+from datetime import date, timedelta
 import logging
 from typing import TYPE_CHECKING, Any, Callable, List, Optional, Tuple, TypeVar, Union, overload
 
 import arrow
 from pydantic import BaseModel, Field, ValidationInfo, field_validator
+from FlaUI.Core.AutomationElements import AutomationElement as CSAutomationElement  # pyright: ignore
 from System import NullReferenceException  # pyright: ignore
 
 from flaui.core.automation_type import AutomationType
@@ -31,7 +32,9 @@ from flaui.core.definitions import (
     to_cs_enum,
     to_python_enum,
 )
+from flaui.core.event_handlers import coerce_property_id
 from flaui.core.framework_types import FrameworkType
+from flaui.core.identifiers import EventId, PatternId, PropertyId
 from flaui.lib.collections import TypeCast
 from flaui.core.automation_base import AutomationBase as PyAutomationBase, wrap_cs_automation
 from flaui.lib.exceptions import ElementNotFound, handle_csharp_exceptions
@@ -156,21 +159,22 @@ class ElementBase(ElementModel, abc.ABC):  # pragma: no cover
 
     @property
     @handle_csharp_exceptions
-    def cached_children(self) -> Any:
+    def cached_children(self) -> List[AutomationElement]:
         """Gets the cached children for this element
 
-        :return: Cached Children
+        :return: Cached children as :class:`AutomationElement` wrappers
         """
-        return self.raw_element.CachedChildren
+        return [AutomationElement(raw_element=_) for _ in self.raw_element.CachedChildren]
 
     @property
     @handle_csharp_exceptions
-    def cached_parent(self) -> Any:
+    def cached_parent(self) -> Optional[AutomationElement]:
         """Gets the cached parent for this element
 
-        :return: Cached Parent
+        :return: Cached parent as an :class:`AutomationElement`, or ``None`` when it has none
         """
-        return self.raw_element.CachedParent
+        parent = self.raw_element.CachedParent
+        return None if parent is None else AutomationElement(raw_element=parent)
 
     @property
     @handle_csharp_exceptions
@@ -789,14 +793,14 @@ class AutomationElement(ElementBase):
         return Point(raw_value=self.raw_element.GetClickablePoint())
 
     @handle_csharp_exceptions
-    def get_current_metadata_value(self, property_id: Any, meta_data_id: int) -> Any:
+    def get_current_metadata_value(self, property_id: Union[PropertyId, Any], meta_data_id: int) -> Any:
         """Gets metadata from the UI Automation element that indicates how the information should be interpreted.
 
-        :param property_id: The property to retrieve.
+        :param property_id: The property to retrieve (a :class:`~flaui.core.identifiers.PropertyId` or a raw C# id).
         :param meta_data_id: Specifies the type of metadata to retrieve.
         :return: The metadata.
         """
-        return self.raw_element.GetCurrentMetadataValue(property_id, meta_data_id)
+        return self.raw_element.GetCurrentMetadataValue(coerce_property_id(property_id), meta_data_id)
 
     @handle_csharp_exceptions
     def get_hash_code(self) -> int:
@@ -807,55 +811,55 @@ class AutomationElement(ElementBase):
         return self.raw_element.GetHashCode()
 
     @handle_csharp_exceptions
-    def get_supported_patterns(self) -> Any:
+    def get_supported_patterns(self) -> List[PatternId]:
         """Gets the available patterns for an element via properties.
 
         :return: Available patterns for an element via properties.
         """
-        return TypeCast.py_list(self.raw_element.GetSupportedPatterns())
+        return [PatternId(raw=_) for _ in TypeCast.py_list(self.raw_element.GetSupportedPatterns())]
 
     @handle_csharp_exceptions
-    def get_supported_patterns_direct(self) -> Any:
+    def get_supported_patterns_direct(self) -> List[PatternId]:
         """Gets the available patterns for an element via UIA method. Does not work with cached elements and might be unreliable.
 
         :return: Available patterns
         """
-        return TypeCast.py_list(self.raw_element.GetSupportedPatternsDirect())
+        return [PatternId(raw=_) for _ in TypeCast.py_list(self.raw_element.GetSupportedPatternsDirect())]
 
     @handle_csharp_exceptions
-    def get_supported_properties_direct(self) -> Any:
+    def get_supported_properties_direct(self) -> List[PropertyId]:
         """Gets the available properties for an element via UIA method. Does not work with cached elements and might be unreliable.
 
         :return: Available properties
         """
-        return TypeCast.py_list(self.raw_element.GetSupportedPropertiesDirect())
+        return [PropertyId(raw=_) for _ in TypeCast.py_list(self.raw_element.GetSupportedPropertiesDirect())]
 
     @handle_csharp_exceptions
-    def is_pattern_supported(self, pattern_id: Any) -> bool:
+    def is_pattern_supported(self, pattern_id: Union[PatternId, Any]) -> bool:
         """Checks if the given pattern is available for the element via properties.
 
         :param pattern_id: Pattern
         :return: True if supported else False
         """
-        return self.raw_element.IsPatternSupported(pattern_id)
+        return self.raw_element.IsPatternSupported(coerce_property_id(pattern_id))
 
     @handle_csharp_exceptions
-    def is_pattern_supported_direct(self, pattern_id: Any) -> bool:
+    def is_pattern_supported_direct(self, pattern_id: Union[PatternId, Any]) -> bool:
         """Checks if the given pattern is available for the element via UIA method. Does not work with cached elements and might be unreliable.
 
         :param pattern_id: Pattern ID
         :return: True if supported else False
         """
-        return self.raw_element.IsPatternSupportedDirect(pattern_id)
+        return self.raw_element.IsPatternSupportedDirect(coerce_property_id(pattern_id))
 
     @handle_csharp_exceptions
-    def is_property_supported_direct(self, property: Any) -> bool:
+    def is_property_supported_direct(self, property: Union[PropertyId, Any]) -> bool:
         """Method to check if the element supports the given property via UIA method. Does not work with cached elements and might be unreliable.
 
         :param property: Property to check
         :return: True if supported else False
         """
-        return self.raw_element.IsPropertySupportedDirect(property)
+        return self.raw_element.IsPropertySupportedDirect(coerce_property_id(property))
 
     @handle_csharp_exceptions
     def register_active_text_position_changed_event(
@@ -890,13 +894,17 @@ class AutomationElement(ElementBase):
 
     @handle_csharp_exceptions
     def register_automation_event(
-        self, event: Any, tree_scope: TreeScope, action: Callable[["AutomationElement", Any], None]
+        self,
+        event: Union[EventId, Any],
+        tree_scope: TreeScope,
+        action: Callable[["AutomationElement", EventId], None],
     ) -> "EventRegistration":
         """Register an automation event handler.
 
         :param event: The event to listen for (an ``EventId`` wrapper or a raw C# ``EventId``).
         :param tree_scope: The tree scope to listen on.
-        :param action: Callback ``(element, event_id) -> None`` invoked when the event fires.
+        :param action: Callback ``(element, event_id) -> None`` invoked when the event fires; ``event_id`` is an
+            :class:`~flaui.core.identifiers.EventId`.
         :return: An :class:`~flaui.core.event_handlers.EventRegistration` handle.
         """
         from flaui.core.event_handlers import (
@@ -909,7 +917,7 @@ class AutomationElement(ElementBase):
 
         def _handler(sender: Any, event_id: Any) -> None:
             """Bridge the C# callback to the Python action."""
-            safe_invoke(action, AutomationElement(raw_element=sender), event_id)
+            safe_invoke(action, AutomationElement(raw_element=sender), EventId(raw=event_id))
 
         handler = self.raw_element.RegisterAutomationEvent(
             coerce_event_id(event), coerce_tree_scope(tree_scope), make_automation_event_delegate(_handler)
@@ -965,13 +973,14 @@ class AutomationElement(ElementBase):
     def register_property_changed_event(
         self,
         tree_scope: TreeScope,
-        action: Callable[["AutomationElement", Any, Any], None],
-        properties: List[Any],
+        action: Callable[["AutomationElement", PropertyId, Any], None],
+        properties: List[Union[PropertyId, Any]],
     ) -> "EventRegistration":
         """Register a property-changed event handler for the given properties.
 
         :param tree_scope: The tree scope to listen on.
-        :param action: Callback ``(element, property_id, new_value) -> None`` invoked on change.
+        :param action: Callback ``(element, property_id, new_value) -> None`` invoked on change; ``property_id`` is a
+            :class:`~flaui.core.identifiers.PropertyId`.
         :param properties: Properties to watch (``PropertyId`` wrappers or raw C# ``PropertyId``).
         :return: An :class:`~flaui.core.event_handlers.EventRegistration` handle.
         """
@@ -989,7 +998,7 @@ class AutomationElement(ElementBase):
 
         def _handler(sender: Any, property_id: Any, new_value: Any) -> None:
             """Bridge the C# callback to the Python action."""
-            safe_invoke(action, AutomationElement(raw_element=sender), property_id, new_value)
+            safe_invoke(action, AutomationElement(raw_element=sender), PropertyId(raw=property_id), new_value)
 
         raw_properties = Array[CSPropertyId]([coerce_property_id(_) for _ in properties])
         handler = self.raw_element.RegisterPropertyChangedEvent(
@@ -1511,19 +1520,19 @@ class ComboBox(AutomationElement):
 
     @property
     @handle_csharp_exceptions
-    def animation_duration(self) -> Any:
+    def animation_duration(self) -> int:
         """Timespan to wait until the animation for opening/closing is finished.
 
-        :return: C# TimeSpan object from System namespace
+        :return: The duration in milliseconds
         """
-        return self.raw_element.AnimationDuration
+        return TypeCast.py_timespan_ms(self.raw_element.AnimationDuration)
 
     @animation_duration.setter
     @handle_csharp_exceptions
-    def animation_duration(self, time_span: int = 100) -> None:
+    def animation_duration(self, time_span: Union[int, timedelta, Any] = 100) -> None:
         """Timespan to wait until the animation for opening/closing is finished.
 
-        :param time_span: Timespan in milliseconds, defaults to 100
+        :param time_span: Timespan in milliseconds (or a :class:`~datetime.timedelta` / raw C# ``TimeSpan``), defaults to 100
         """
         self.raw_element.AnimationDuration = TypeCast.cs_timespan(time_span)
 
@@ -2122,7 +2131,7 @@ class GridRow(AutomationElement, SelectionItemAutomationElement):
 
     @property
     @handle_csharp_exceptions
-    def cached_children(self) -> List[GridCell]:
+    def cached_children(self) -> List[GridCell]:  # ty: ignore[incompatible-property-override]
         """Gets cached child cells when a CacheRequest is active.
 
         :return: List of cached GridCell elements
@@ -3282,7 +3291,7 @@ class IAutomationProperty(BaseModel, abc.ABC):
 
     @abc.abstractmethod
     @handle_csharp_exceptions
-    def try_get_value(self) -> Tuple[bool, str]:
+    def try_get_value(self) -> Tuple[bool, Any]:
         """Tries to get the value of the automation property.
 
         :return: A tuple with the first element being True if the value was retrieved successfully, False otherwise.
@@ -3322,12 +3331,12 @@ class AutomationProperty(IAutomationProperty):
 
     @property
     @handle_csharp_exceptions
-    def property_id(self) -> str:
+    def property_id(self) -> PropertyId:
         """Returns the property ID.
 
-        :return: The property ID.
+        :return: The :class:`~flaui.core.identifiers.PropertyId` wrapper (use ``.id`` for the integer id).
         """
-        return self.raw_property.PropertyId.Id
+        return PropertyId(raw=self.raw_property.PropertyId)
 
     @property
     @handle_csharp_exceptions
@@ -3354,6 +3363,8 @@ class AutomationProperty(IAutomationProperty):
             return Size(raw_value=value)
         elif isinstance(value, CSRectangle):
             return Rectangle(raw_value=value)
+        elif isinstance(value, CSAutomationElement):
+            return AutomationElement(raw_element=value)
         else:
             return to_python_enum(value)
 
@@ -3376,12 +3387,14 @@ class AutomationProperty(IAutomationProperty):
         return self.cast_to_py_wrapper(self.raw_property.ValueOrDefault)
 
     @handle_csharp_exceptions
-    def try_get_value(self) -> Tuple[bool, str]:
+    def try_get_value(self) -> Tuple[bool, Any]:
         """Tries to get the value of the property.
 
-        :return: A tuple with the first element being True if the value was retrieved successfully, False otherwise.
+        :return: A tuple ``(ok, value)``; ``ok`` is True if the value was retrieved, and ``value`` has been
+            converted like :attr:`value` (Python enums, ``Point``, ``Rectangle``, ...).
         """
-        return self.raw_property.TryGetValue()
+        ok, value = self.raw_property.TryGetValue()
+        return ok, self.cast_to_py_wrapper(value)
 
     @handle_csharp_exceptions
     def __eq__(self, other) -> bool:

@@ -1,6 +1,6 @@
 """This module contains collections which can effective handle data transition between C# and Python."""
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Dict, List
 
 import arrow
@@ -29,16 +29,30 @@ class TypeCast:
         return raw if isinstance(raw, dict) else {_.Key: _.Value for _ in raw.GetEnumerator()}
 
     @staticmethod
-    def cs_timespan(value: int) -> Any:
-        """Converts a Python time milliseconds value to C# TimeSpan object
+    def cs_timespan(value: Any) -> Any:
+        """Converts a Python duration to a C# TimeSpan object
 
-        :param value: Time in milliseconds
+        :param value: Time in milliseconds (``int``/``float``), a :class:`datetime.timedelta`, or an
+            existing C# ``TimeSpan`` (returned unchanged).
         :return: TimeSpan object from C# System
+        """
+        if value is None or isinstance(value, TimeSpan):
+            return value
+        if isinstance(value, timedelta):
+            value = value.total_seconds() * 1000
+
+        return TimeSpan.FromMilliseconds(value)
+
+    @staticmethod
+    def py_timespan_ms(value: Any) -> Any:
+        """Converts a C# TimeSpan to whole Python milliseconds
+
+        :param value: A C# ``System.TimeSpan`` (``None`` is passed through).
+        :return: The duration in milliseconds as an ``int``.
         """
         if value is None:
             return None
-
-        return TimeSpan.FromMilliseconds(value)
+        return int(value.TotalMilliseconds)
 
     @staticmethod
     def cs_datetime(date: date) -> CSDateTime:

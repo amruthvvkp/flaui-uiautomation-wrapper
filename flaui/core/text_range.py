@@ -7,11 +7,12 @@ The wrapper mirrors ``ITextRange`` one-to-one; the native object stays reachable
 
 from __future__ import annotations
 
-from typing import Any, List, Optional
+from typing import Any, List, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 from flaui.core.definitions import TextPatternRangeEndpoint, TextUnit
+from flaui.core.identifiers import TextAttributeId
 from flaui.lib.exceptions import ElementNotFound, handle_csharp_exceptions
 from flaui.lib.system.drawing import Rectangle
 
@@ -110,13 +111,18 @@ class TextRange(BaseModel):
         return None if result is None else TextRange(raw_text_range=result)
 
     @handle_csharp_exceptions
-    def get_attribute_value(self, attribute: Any) -> Any:
+    def get_attribute_value(self, attribute: Union[TextAttributeId, Any]) -> Any:
         """Return the value of a text attribute over the range.
 
-        :param attribute: The C# ``TextAttributeId`` to read.
-        :return: The attribute value (a mixed value if the attribute varies over the range).
+        :param attribute: The :class:`~flaui.core.identifiers.TextAttributeId` (or raw C# id) to read.
+        :return: The attribute value converted like :attr:`AutomationProperty.value` (Python enums,
+            ``Point``, ``Rectangle``, ...); the native "mixed" sentinel is returned as-is when the
+            attribute varies over the range.
         """
-        return self.raw_text_range.GetAttributeValue(attribute)
+        from flaui.core.automation_elements import AutomationProperty
+
+        raw_value = self.raw_text_range.GetAttributeValue(getattr(attribute, "raw", attribute))
+        return AutomationProperty.cast_to_py_wrapper(raw_value)
 
     @handle_csharp_exceptions
     def get_bounding_rectangles(self) -> List[Rectangle]:

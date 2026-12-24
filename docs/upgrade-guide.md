@@ -60,6 +60,7 @@ through the high-level `Automation` entry point:
 
 ```python
 from flaui.lib.pythonnet_bridge import setup_pythonnet_bridge
+
 setup_pythonnet_bridge()  # must run first
 
 from flaui.modules.automation import Automation
@@ -88,6 +89,46 @@ New in 1.x and worth adopting:
 - [ ] Update assertions to compare against **enums** and wrapped types.
 - [ ] Catch the new [Python exceptions](api/exceptions.md) instead of raw .NET errors.
 - [ ] Re-run against [Basics](basics.md) to confirm the flow.
+
+## Upgrading within the 1.x betas
+
+### Identifiers, enums and TimeSpans now cross the boundary typed
+
+These properties and methods used to hand back raw C# objects and now return Python types
+(GH-85, batch 4). Code that only read the values and compared them with Python enums is unaffected;
+code that called C# members on the old return value needs the changes below.
+
+| API | Before | Now | Migration |
+|-----|--------|-----|-----------|
+| `CacheRequest.tree_scope`, `automation_element_mode` | raw C# enum | `TreeScope` / `AutomationElementMode` | Compare with the Python enums |
+| `CacheRequest.tree_filter` | raw C# condition | Python condition (`TrueCondition`, `AndCondition`, ...) | Use `.cs_condition` for the raw value |
+| `CacheRequest.patterns`, `properties` | raw C# collection of ids | `List[PatternId]` / `List[PropertyId]` | `.Id` becomes `.id`, `.Name` becomes `.name`; `.raw` is the C# id |
+| `CacheRequest.force_no_cache()` | raw `IDisposable` | context manager | `with CacheRequest.force_no_cache(): ...`; `Dispose()` still works |
+| `AutomationElement.cached_children`, `cached_parent` | raw C# array / element | `List[AutomationElement]` / `Optional[AutomationElement]` | Use `.raw_element` for the C# object |
+| `AutomationElement.get_supported_patterns()`, `get_supported_patterns_direct()` | raw C# `PatternId` list | `List[PatternId]` | `.Id` becomes `.id` |
+| `AutomationElement.get_supported_properties_direct()` | raw C# `PropertyId` list | `List[PropertyId]` | `.Id` becomes `.id` |
+| `AutomationProperty.property_id` | `int` (hinted `str`) | `PropertyId` | Use `.id` for the integer |
+| `AutomationProperty.try_get_value()` | raw `(bool, value)` | `(bool, converted value)` | Enums, `Point`, `Rectangle` and elements are wrapped like `.value` |
+| `AutomationProperty.cast_to_py_wrapper` | left `AutomationElement` raw | wraps it as `AutomationElement` | Use `.raw_element` for the C# object |
+| `TextRange.get_attribute_value()` | raw value | converted like `AutomationProperty.value` | The "mixed" sentinel is still returned raw |
+| `ComboBox.animation_duration` | raw `TimeSpan` | `int` milliseconds | Matches the setter; `.TotalMilliseconds` becomes the value itself |
+| `AutomationBase.transaction_timeout`, `connection_timeout` | raw `TimeSpan` | `int` milliseconds | Setters take milliseconds, a `timedelta` or a raw `TimeSpan` |
+| Event callbacks: `register_automation_event`, `register_property_changed_event` | raw `EventId` / `PropertyId` | `EventId` / `PropertyId` wrappers | `.Id` becomes `.id` |
+
+New in the same change, and backward compatible:
+
+- `is_pattern_supported`, `is_pattern_supported_direct`, `is_property_supported_direct`,
+  `get_current_metadata_value`, `ItemContainerPattern.find_item_by_property` and
+  `TextRange.get_attribute_value` accept the wrapper **or** the raw C# id.
+- `AccessibilityTextResolver.get_role_text` / `get_state_text` / `get_state_bit_text` accept
+  `AccessibilityRole` / `AccessibilityState` members or plain integers, as well as raw C# values.
+- `TypeCast.cs_timespan` accepts milliseconds, a `timedelta` or a `TimeSpan`; the new
+  `TypeCast.py_timespan_ms` goes the other way.
+
+The C# notification, structure-changed and text-edit callbacks, `connection_recovery_behavior` and
+`coalesce_events` were already converted to Python enums by the Definitions work (GH-157).
+`ObjectModelPattern.get_underlying_object_model()` stays raw on purpose: its type is defined by the
+application.
 
 ## Migrating from FlaUI C#
 
