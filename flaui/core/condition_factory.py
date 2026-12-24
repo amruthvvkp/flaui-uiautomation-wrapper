@@ -197,6 +197,7 @@ class PropertyCondition(ConditionBase):
     """
 
     @property
+    @handle_csharp_exceptions
     def Property(self) -> Any:
         """The property that should be checked.
 
@@ -205,6 +206,7 @@ class PropertyCondition(ConditionBase):
         return self.cs_condition.Property
 
     @property
+    @handle_csharp_exceptions
     def PropertyConditionFlags(self) -> "PropertyConditionFlags":  # ty: ignore[invalid-type-form]
         """Optional flags that are used when checking the property.
 
@@ -213,6 +215,7 @@ class PropertyCondition(ConditionBase):
         return PropertyConditionFlags(self.cs_condition.PropertyConditionFlags)
 
     @property
+    @handle_csharp_exceptions
     def Value(self) -> Union[str, Any]:
         """The value that is used for checking.
 
@@ -310,6 +313,7 @@ class ConditionFactory(BaseModel):
 
     raw_cf: CSConditionFactory
 
+    @handle_csharp_exceptions
     def by_automation_id(
         self,
         automation_id: str,
@@ -325,6 +329,7 @@ class ConditionFactory(BaseModel):
             cs_condition=self.raw_cf.ByAutomationId(automation_id, condition_flags_property_condition_flags.value)
         )
 
+    @handle_csharp_exceptions
     def by_control_type(self, control_type: ControlType) -> PropertyCondition:
         """Creates a condition to search by a ControlType.
 
@@ -333,6 +338,7 @@ class ConditionFactory(BaseModel):
         """
         return PropertyCondition(cs_condition=self.raw_cf.ByControlType(control_type.value))
 
+    @handle_csharp_exceptions
     def by_class_name(
         self,
         class_name: Union[str, KnownClassNames],
@@ -351,6 +357,7 @@ class ConditionFactory(BaseModel):
             )
         )
 
+    @handle_csharp_exceptions
     def by_name(
         self, name: str, condition_flags_property_condition_flags: PropertyConditionFlags = PropertyConditionFlags.None_
     ) -> PropertyCondition:
@@ -362,6 +369,7 @@ class ConditionFactory(BaseModel):
         """
         return PropertyCondition(cs_condition=self.raw_cf.ByName(name, condition_flags_property_condition_flags.value))
 
+    @handle_csharp_exceptions
     def by_text(
         self, text: str, condition_flags_property_condition_flags: PropertyConditionFlags = PropertyConditionFlags.None_
     ) -> PropertyCondition:
@@ -373,6 +381,7 @@ class ConditionFactory(BaseModel):
         """
         return PropertyCondition(cs_condition=self.raw_cf.ByText(text, condition_flags_property_condition_flags.value))
 
+    @handle_csharp_exceptions
     def by_framework_id(
         self,
         framework_id: str,
@@ -388,6 +397,7 @@ class ConditionFactory(BaseModel):
             cs_condition=self.raw_cf.ByFrameworkId(framework_id, condition_flags_property_condition_flags.value)
         )
 
+    @handle_csharp_exceptions
     def by_framework_type(self, framework_type: FrameworkType) -> PropertyCondition:
         """Creates a condition to search by a Framework Type.
 
@@ -396,6 +406,7 @@ class ConditionFactory(BaseModel):
         """
         return PropertyCondition(cs_condition=self.raw_cf.ByFrameworkType(framework_type.value))
 
+    @handle_csharp_exceptions
     def by_process_id(self, process_id: int) -> PropertyCondition:
         """Creates a condition to search by a process id.
 
@@ -404,6 +415,7 @@ class ConditionFactory(BaseModel):
         """
         return PropertyCondition(cs_condition=self.raw_cf.ByProcessId(process_id))
 
+    @handle_csharp_exceptions
     def by_localized_control_type(
         self,
         localized_control_type: str,
@@ -421,6 +433,7 @@ class ConditionFactory(BaseModel):
             )
         )
 
+    @handle_csharp_exceptions
     def by_help_text(
         self,
         help_text: str,
@@ -436,6 +449,7 @@ class ConditionFactory(BaseModel):
             cs_condition=self.raw_cf.ByHelpText(help_text, condition_flags_property_condition_flags.value)
         )
 
+    @handle_csharp_exceptions
     def by_value(
         self,
         value: str,
@@ -451,6 +465,7 @@ class ConditionFactory(BaseModel):
             cs_condition=self.raw_cf.ByValue(value, condition_flags_property_condition_flags.value)
         )
 
+    @handle_csharp_exceptions
     def menu(self) -> PropertyCondition:
         """Searches for a Menu/MenuBar.
 
@@ -459,6 +474,7 @@ class ConditionFactory(BaseModel):
         return self.by_control_type(ControlType.Menu) | self.by_control_type(ControlType.MenuBar)
 
     @staticmethod
+    @handle_csharp_exceptions
     def true_condition() -> TrueCondition:
         """Return a condition that matches every element (C# ``TrueCondition.Default``).
 
@@ -469,6 +485,7 @@ class ConditionFactory(BaseModel):
         return TrueCondition.default()
 
     @staticmethod
+    @handle_csharp_exceptions
     def false_condition() -> FalseCondition:
         """Return a condition that matches no element (C# ``FalseCondition.Default``).
 
@@ -478,6 +495,7 @@ class ConditionFactory(BaseModel):
         """
         return FalseCondition.default()
 
+    @handle_csharp_exceptions
     def grid(self) -> PropertyCondition:
         """Searches for a DataGrid/List.
 
@@ -485,6 +503,7 @@ class ConditionFactory(BaseModel):
         """
         return PropertyCondition(cs_condition=self.raw_cf.Grid())
 
+    @handle_csharp_exceptions
     def horizontal_scroll_bar(self) -> PropertyCondition:
         """Searches for a horizontal scrollbar.
 
@@ -492,6 +511,7 @@ class ConditionFactory(BaseModel):
         """
         return PropertyCondition(cs_condition=self.raw_cf.HorizontalScrollBar())
 
+    @handle_csharp_exceptions
     def vertical_scroll_bar(self) -> PropertyCondition:
         """Searches for a vertical scrollbar.
 

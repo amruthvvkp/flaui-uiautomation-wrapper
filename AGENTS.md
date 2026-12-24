@@ -30,7 +30,7 @@ When working on this project:
 1. **Always read [CLAUDE.md](CLAUDE.md) first** to understand the project structure and conventions
 2. **Follow the PythonNet bridge pattern** - `setup_pythonnet_bridge()` must be called before any C# imports
 3. **Use fixture-based parametrization** for pytest matrix testing (not `@pytest.parametrize`)
-4. **Apply `@handle_csharp_exceptions`** decorator to all C# interop methods
+4. **Apply `@handle_csharp_exceptions`** decorator to all C# interop methods (exempt: the `flaui/lib/system/drawing.py` value-type wrappers, and the bootstrap helpers `enable_csharp_logging`, `disable_csharp_logging`, `setup_pythonnet_bridge`)
 5. **Maintain 1:1 mapping** with FlaUI C# API structure
 6. **Use Pydantic models** for all element classes
 7. **Write comprehensive docstrings** (95% coverage required)

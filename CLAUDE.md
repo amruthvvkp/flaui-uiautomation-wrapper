@@ -445,6 +445,11 @@ use the C# type (`System.DateTime`) even though Python's `datetime` exists for e
 2. **Pydantic for all models.** Use `BaseModel` with field validators for validation and type
    safety.
 3. **Decorate interop.** Every method/property that touches C# uses `@handle_csharp_exceptions`.
+   Exemptions: the value-type wrappers in `flaui/lib/system/drawing.py` (`Color`, `Point`, `Size`,
+   `Rectangle`: `System.Drawing` operations that cannot raise UIA errors, and the decorator would cost a
+   call on every coordinate read) and the bootstrap helpers `enable_csharp_logging`,
+   `disable_csharp_logging` and `setup_pythonnet_bridge` (they log on purpose rather than raise, and the
+   bridge runs before the exception types can be imported).
 4. **Convert types at the boundary.** Wrap C# return types (`Rectangle`, enums, collections) in
    their Python equivalents.
 5. **Docstrings.** Sphinx/reST style — a one-line imperative summary, then `:param:`, `:return:`,

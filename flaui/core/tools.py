@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING, Any, Callable, Optional, TypeVar
 
 import psutil
 
+from flaui.lib.exceptions import handle_csharp_exceptions
+
 if TYPE_CHECKING:
     from flaui.core.automation_elements import AutomationElement
 
@@ -473,6 +475,7 @@ class ItemRealizer:
     """
 
     @staticmethod
+    @handle_csharp_exceptions
     def realize_items(item_container_element: "AutomationElement") -> None:
         """Realize all virtualized items in the given container element.
 
@@ -492,6 +495,7 @@ class AccessibilityTextResolver:
     """
 
     @staticmethod
+    @handle_csharp_exceptions
     def get_role_text(role: Any) -> str:
         """Return the localized text for an accessibility role.
 
@@ -503,6 +507,7 @@ class AccessibilityTextResolver:
         return CSResolver.GetRoleText(role)
 
     @staticmethod
+    @handle_csharp_exceptions
     def get_state_bit_text(state: Any) -> str:
         """Return the localized text for a single accessibility state bit.
 
@@ -514,6 +519,7 @@ class AccessibilityTextResolver:
         return CSResolver.GetStateBitText(state)
 
     @staticmethod
+    @handle_csharp_exceptions
     def get_state_text(state: Any) -> str:
         """Return the comma-separated localized text for all set accessibility state flags.
 
@@ -533,6 +539,7 @@ class WindowsStoreAppLauncher:
     """
 
     @staticmethod
+    @handle_csharp_exceptions
     def launch(app_user_model_id: str, arguments: str = "") -> int:
         """Launch a Windows Store app and return its process id.
 

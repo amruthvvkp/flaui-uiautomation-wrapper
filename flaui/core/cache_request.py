@@ -14,7 +14,7 @@ from FlaUI.Core import CacheRequest as CSCacheRequest  # pyright: ignore
 
 from flaui.core.definitions import TreeScope
 from flaui.core.identifiers import IdentifierBase, PatternId, PropertyId
-from flaui.lib.exceptions import handle_csharp_exceptions
+from flaui.lib.exceptions import handle_csharp_exceptions, translate_exceptions
 from flaui.modules.automation import Automation
 
 logger = logging.getLogger(__name__)
@@ -44,11 +44,13 @@ class CacheRequest:
             self._cs_instance = _cs_instance
 
     @property
+    @handle_csharp_exceptions
     def automation_element_mode(self) -> Any:
         """Get or set the automation element mode."""
         return self._cs_instance.AutomationElementMode
 
     @automation_element_mode.setter
+    @handle_csharp_exceptions
     def automation_element_mode(self, value: Any) -> None:
         """Get or set the automation element mode."""
         # Python.NET 3.0 requires extracting the underlying C# enum value
@@ -60,31 +62,37 @@ class CacheRequest:
             self._cs_instance.AutomationElementMode = value
 
     @property
+    @handle_csharp_exceptions
     def tree_filter(self) -> Any:
         """Get or set the tree filter."""
         return self._cs_instance.TreeFilter
 
     @tree_filter.setter
+    @handle_csharp_exceptions
     def tree_filter(self, value: Any) -> None:
         """Get or set the tree filter."""
         self._cs_instance.TreeFilter = value
 
     @property
+    @handle_csharp_exceptions
     def tree_scope(self) -> TreeScope:
         """Get or set the tree scope."""
         return self._cs_instance.TreeScope
 
     @tree_scope.setter
+    @handle_csharp_exceptions
     def tree_scope(self, value: TreeScope) -> None:
         """Get or set the tree scope."""
         self._cs_instance.TreeScope = value.value
 
     @property
+    @handle_csharp_exceptions
     def patterns(self) -> Any:
         """Get or set the patterns."""
         return self._cs_instance.Patterns
 
     @property
+    @handle_csharp_exceptions
     def properties(self) -> Any:
         """Get or set the properties."""
         return self._cs_instance.Properties
@@ -101,6 +109,7 @@ class CacheRequest:
         """
         self._cs_instance.Add(identifier.raw if isinstance(identifier, IdentifierBase) else identifier)
 
+    @handle_csharp_exceptions
     def add_pattern(self, pattern: Union[PatternId, Any]) -> None:
         """Add a pattern to the cache request.
 
@@ -108,6 +117,7 @@ class CacheRequest:
         """
         self.add(pattern)
 
+    @handle_csharp_exceptions
     def add_property(self, property_: Union[PropertyId, Any]) -> None:
         """Add a property to the cache request.
 
@@ -118,7 +128,8 @@ class CacheRequest:
     @contextmanager
     def activate(self) -> Any:
         """Activate the cache request. Returns a context manager/disposable."""
-        disposable = self._cs_instance.Activate()
+        with translate_exceptions("activate"):
+            disposable = self._cs_instance.Activate()
         try:
             yield
         finally:
@@ -133,11 +144,13 @@ class CacheRequest:
                     logger.debug("Failed to dispose the cache-request activation", exc_info=True)
 
     @classmethod
+    @handle_csharp_exceptions
     def is_caching_active(cls) -> bool:
         """Check if caching is currently active."""
         return CSCacheRequest.IsCachingActive
 
     @classmethod
+    @handle_csharp_exceptions
     def current(cls) -> Optional[CacheRequest]:
         """Get the current active CacheRequest, if any."""
         cs_current = CSCacheRequest.Current
@@ -146,16 +159,19 @@ class CacheRequest:
         return None
 
     @classmethod
+    @handle_csharp_exceptions
     def push(cls, cache_request: "CacheRequest") -> None:
         """Push a CacheRequest onto the stack."""
         CSCacheRequest.Push(cache_request._cs_instance)
 
     @classmethod
+    @handle_csharp_exceptions
     def pop(cls) -> None:
         """Pop the top CacheRequest from the stack."""
         CSCacheRequest.Pop()
 
     @classmethod
+    @handle_csharp_exceptions
     def force_no_cache(cls) -> Any:
         """Force no cache."""
         return CSCacheRequest.ForceNoCache()
