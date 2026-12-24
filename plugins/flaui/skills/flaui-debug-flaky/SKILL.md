@@ -30,18 +30,18 @@ The quick environment check is in the troubleshooting guide (link at the end).
 2. Check the search root. A child search (`find_first_child`) does not see grandchildren, and a
    search from the wrong window or tab page finds nothing.
 3. If the element appears later (a dialog, a lazily loaded page), wait for it with
-   `Retry.WhileException(lambda: ..., timeout=5000, throw_on_timeout=True)` instead of searching
+   `Retry.while_exception(lambda: ..., timeout=5000, throw_on_timeout=True)` instead of searching
    once.
 4. Check the backend. Some properties and controls differ between UIA2 and UIA3. For example,
    `IsPassword` is not exposed through XPath on UIA2 + WinForms.
 
 ## 3. Flaky: passes sometimes
 
-- **Race with the UI.** Assert with `Retry.WhileFalse(lambda: ..., timeout=...)` or
+- **Race with the UI.** Assert with `Retry.while_false(lambda: ..., timeout=...)` or
   `expect(element).to_have_text(...)`, not a single read straight after an action.
 - **Lazily realised items.** WPF creates tree, list and menu items only after their parent expands
   or scrolls into view. After `expand()`, wait for the children, for example
-  `Retry.WhileFalse(lambda: len(item.items) >= count, timeout=5000, interval=100)`.
+  `Retry.while_false(lambda: len(item.items) >= count, timeout=5000, interval=100)`.
 - **Focus and foreground.** Drop-downs, context menus and keyboard input go to the foreground
   window. Call `window.set_foreground()` before them, and do not run two UI suites on one desktop.
 - **Leftover state.** A shared, session-scoped app keeps the last test's selection, text and toggles.

@@ -75,7 +75,7 @@ The full map is `examples/pytest/app_map.py`.
 ```python
 button.invoke()  # raises if the Invoke pattern is unavailable
 # The test app renames the button once the invoke is processed.
-assert Retry.WhileFalse(lambda: button.name == "Invoked!", timeout=2000)
+assert Retry.while_false(lambda: button.name == "Invoked!", timeout=2000)
 ```
 
 `flaui.core.expectations.expect` gives Playwright-style assertions that retry until a timeout:

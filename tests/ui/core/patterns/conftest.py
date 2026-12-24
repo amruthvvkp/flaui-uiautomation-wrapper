@@ -24,7 +24,7 @@ def is_pattern_supported() -> Callable[[Any, str], bool]:
         :param name: The snake_case pattern accessor name (e.g. ``"styles"``).
         :return: ``True`` if the pattern is supported, else ``False``.
         """
-        from FlaUI.Core.Exceptions import NotSupportedByFrameworkException
+        from flaui.lib.exceptions import NotSupportedByFrameworkException
 
         try:
             return bool(getattr(patterns, name).is_supported)

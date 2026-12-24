@@ -244,8 +244,8 @@ What the numbers say:
 
 What would make snapshots faster (not changed in this benchmark):
 
-- A helper that runs the cached-subtree walk and returns plain Python data. Today, `cached_children`
-  returns raw C# objects that you wrap yourself.
+- A helper that runs the cached-subtree walk and returns plain Python data. Today you walk
+  `cached_children` yourself.
 - A `TreeScope.Subtree` cache with a narrow `tree_filter`, such as only enabled controls or only
   on-screen ones, so fewer elements cross the process boundary.
 

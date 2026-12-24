@@ -112,7 +112,7 @@ text_box.as_text_box().enter("typed", post_wait=0.25)  # 250 ms
 from flaui.core.tools import Retry
 
 # Keep trying while the lookup raises ElementNotFound; give up after 5 s.
-button = Retry.WhileException(
+button = Retry.while_exception(
     lambda: window.find_first_descendant(cf.by_automation_id("InvokableButton")),
     timeout=5000,
     interval=100,
@@ -120,7 +120,7 @@ button = Retry.WhileException(
 ).as_button()
 
 # Or wait for a predicate to become true.
-ready = Retry.WhileFalse(lambda: button.is_enabled, timeout=2000)
+ready = Retry.while_false(lambda: button.is_enabled, timeout=2000)
 ```
 
 Also available: `While`, `WhileNot`, `WhileTrue`, `WhileNull`, `WhileNotNull`, `WhileEmpty`.

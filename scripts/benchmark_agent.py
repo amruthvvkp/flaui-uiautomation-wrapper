@@ -393,9 +393,7 @@ def run_snapshot(  # pylint: disable=too-many-locals
         """One cached fetch of the whole tree, wrapper reads over cached_children."""
         with subtree.activate():
             root = AutomationElement(raw_element=_cached_root(cs_window))
-            return _walk_cached(
-                root, lambda e: [AutomationElement(raw_element=c) for c in e.cached_children], _wrapper_record
-            )
+            return _walk_cached(root, lambda e: e.cached_children, _wrapper_record)
 
     def raw_cached() -> list[Record]:
         """FindAll with a per-element CacheRequest active, raw C# reads."""
