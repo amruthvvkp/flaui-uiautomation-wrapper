@@ -166,7 +166,7 @@ class PropertyCondition(ConditionBase):
     """
 
     @property
-    def property_condition_flags(self) -> "PropertyConditionFlags":  # ty: ignore[invalid-type-form]
+    def property_condition_flags(self) -> "PropertyConditionFlags":
         """Optional flags that are used when checking the property.
 
         :return: Property Condition Flags
