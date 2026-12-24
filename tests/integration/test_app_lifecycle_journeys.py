@@ -36,7 +36,7 @@ class TestAppLifecycleJourneys:
 
             # A graceful close (WM_CLOSE) works and the original launch handle sees the exit too.
             assert attached.close(kill_if_close_fails=False) is True
-            assert Retry.WhileFalse(lambda: launched.has_exited, timeout=5000, interval=100)
+            assert Retry.while_false(lambda: launched.has_exited, timeout=5000, interval=100)
         finally:
             attached.dispose()
 
@@ -51,6 +51,6 @@ class TestAppLifecycleJourneys:
         title_bar.close_button.click()
         Wait.until_input_is_processed()
 
-        assert Retry.WhileFalse(lambda: journey_app.application.has_exited, timeout=5000, interval=100), (
+        assert Retry.while_false(lambda: journey_app.application.has_exited, timeout=5000, interval=100), (
             "The application did not exit after clicking the title bar Close button"
         )

@@ -598,7 +598,7 @@ class InfoOverlay(OverlayBase):
     @handle_csharp_exceptions
     def overlay_background_color(self) -> ColorData:
         """Get the background color of the text bar."""
-        return ColorData(cs_object=self.raw_overlay.OverlayBackgroundColor)
+        return ColorData(raw_value=self.raw_overlay.OverlayBackgroundColor)
 
     @overlay_background_color.setter
     @handle_csharp_exceptions
@@ -613,7 +613,7 @@ class InfoOverlay(OverlayBase):
     @handle_csharp_exceptions
     def overlay_text_color(self) -> ColorData:
         """Get the text color."""
-        return ColorData(cs_object=self.raw_overlay.OverlayTextColor)
+        return ColorData(raw_value=self.raw_overlay.OverlayTextColor)
 
     @overlay_text_color.setter
     @handle_csharp_exceptions
@@ -661,7 +661,7 @@ def _cs_color(value: Union[ColorData, Any]) -> Any:
     :param value: A Python color wrapper or a C# ``System.Drawing.Color``.
     :return: The C# ``Color``.
     """
-    return value.cs_object if isinstance(value, ColorData) else value
+    return value.raw_value if isinstance(value, ColorData) else value
 
 
 class CaptureUtilities:

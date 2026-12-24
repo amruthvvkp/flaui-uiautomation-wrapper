@@ -30,11 +30,11 @@ class Retry:
 
     Pick the method by what you are waiting for:
 
-    - a value to become truthy: :meth:`While` (returns it) or :meth:`WhileFalse` (returns ``bool``)
-    - a value to become falsy: :meth:`WhileNot` or :meth:`WhileTrue`
-    - a non-None value: :meth:`WhileNull`; a value to go away (become None): :meth:`WhileNotNull`
-    - a non-empty collection: :meth:`WhileEmpty`
-    - a call to stop raising (e.g. lookups raising ``ElementNotFound``): :meth:`WhileException`
+    - a value to become truthy: :meth:`while_` (returns it) or :meth:`while_false` (returns ``bool``)
+    - a value to become falsy: :meth:`while_not` or :meth:`while_true`
+    - a non-None value: :meth:`while_null`; a value to go away (become None): :meth:`while_not_null`
+    - a non-empty collection: :meth:`while_empty`
+    - a call to stop raising (e.g. lookups raising ``ElementNotFound``): :meth:`while_exception`
     """
 
     @staticmethod
@@ -48,7 +48,7 @@ class Retry:
         time.sleep(ms / 1000.0)
 
     @staticmethod
-    def While(
+    def while_(
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -65,11 +65,11 @@ class Retry:
 
         Only ``ValueError`` and ``AssertionError`` are handled (see ``ignore_exception``). Any other
         exception, including :class:`~flaui.lib.exceptions.ElementNotFound`, propagates straight away;
-        use :meth:`WhileException` to retry a lookup that raises until it succeeds.
+        use :meth:`while_exception` to retry a lookup that raises until it succeeds.
 
         Example::
 
-            value = Retry.While(lambda: label.text, timeout=5000, interval=100)  # 5 s
+            value = Retry.while_(lambda: label.text, timeout=5000, interval=100)  # 5 s
 
         :param retry_method: Callable taking no arguments; it is called repeatedly.
         :param timeout: How long to keep retrying, in **milliseconds**, defaults to 1000.
@@ -108,7 +108,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def WhileNot(
+    def while_not(
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -122,7 +122,7 @@ class Retry:
 
         Only ``ValueError`` and ``AssertionError`` are handled (see ``ignore_exception``). Any other
         exception, including :class:`~flaui.lib.exceptions.ElementNotFound`, propagates straight away;
-        use :meth:`WhileException` to retry a lookup that raises until it succeeds.
+        use :meth:`while_exception` to retry a lookup that raises until it succeeds.
 
         :param retry_method: Callable taking no arguments; it is called repeatedly.
         :param timeout: How long to keep retrying, in **milliseconds**, defaults to 1000.
@@ -161,7 +161,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def WhileTrue(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
+    def while_true(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -178,7 +178,7 @@ class Retry:
 
         Only ``ValueError`` and ``AssertionError`` are handled (see ``ignore_exception``). Any other
         exception, including :class:`~flaui.lib.exceptions.ElementNotFound`, propagates straight away;
-        use :meth:`WhileException` to retry a lookup that raises until it succeeds.
+        use :meth:`while_exception` to retry a lookup that raises until it succeeds.
 
         :param retry_method: Callable taking no arguments; it is called repeatedly.
         :param timeout: How long to keep retrying, in **milliseconds**, defaults to 1000.
@@ -207,7 +207,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def WhileFalse(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
+    def while_false(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -221,14 +221,14 @@ class Retry:
 
         This is the usual "wait until" helper::
 
-            Retry.WhileFalse(lambda: button.is_enabled, timeout=2000)
+            Retry.while_false(lambda: button.is_enabled, timeout=2000)
 
         Python equivalent of C# ``Retry.WhileFalse``, which returns a ``RetryResult<bool>``; this
         returns the boolean directly.
 
         Only ``ValueError`` and ``AssertionError`` are handled (see ``ignore_exception``). Any other
         exception, including :class:`~flaui.lib.exceptions.ElementNotFound`, propagates straight away;
-        use :meth:`WhileException` to retry a lookup that raises until it succeeds.
+        use :meth:`while_exception` to retry a lookup that raises until it succeeds.
 
         :param retry_method: Callable taking no arguments; it is called repeatedly.
         :param timeout: How long to keep retrying, in **milliseconds**, defaults to 1000.
@@ -257,7 +257,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def WhileNull(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
+    def while_null(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -271,7 +271,7 @@ class Retry:
 
         Only ``ValueError`` and ``AssertionError`` are handled (see ``ignore_exception``). Any other
         exception, including :class:`~flaui.lib.exceptions.ElementNotFound`, propagates straight away;
-        use :meth:`WhileException` to retry a lookup that raises until it succeeds.
+        use :meth:`while_exception` to retry a lookup that raises until it succeeds.
 
         :param retry_method: Callable taking no arguments; it is called repeatedly.
         :param timeout: How long to keep retrying, in **milliseconds**, defaults to 1000.
@@ -301,7 +301,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def WhileNotNull(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
+    def while_not_null(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -317,7 +317,7 @@ class Retry:
 
         Only ``ValueError`` and ``AssertionError`` are handled (see ``ignore_exception``). Any other
         exception, including :class:`~flaui.lib.exceptions.ElementNotFound`, propagates straight away;
-        use :meth:`WhileException` to retry a lookup that raises until it succeeds.
+        use :meth:`while_exception` to retry a lookup that raises until it succeeds.
 
         :param retry_method: Callable taking no arguments; it is called repeatedly.
         :param timeout: How long to keep retrying, in **milliseconds**, defaults to 1000.
@@ -351,7 +351,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def WhileEmpty(
+    def while_empty(
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -367,7 +367,7 @@ class Retry:
 
         Only ``ValueError`` and ``AssertionError`` are handled (see ``ignore_exception``). Any other
         exception, including :class:`~flaui.lib.exceptions.ElementNotFound`, propagates straight away;
-        use :meth:`WhileException` to retry a lookup that raises until it succeeds.
+        use :meth:`while_exception` to retry a lookup that raises until it succeeds.
 
         :param retry_method: Callable taking no arguments; it is called repeatedly.
         :param timeout: How long to keep retrying, in **milliseconds**, defaults to 1000.
@@ -406,7 +406,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def WhileException(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
+    def while_exception(  # pylint: disable=unused-argument  # last_value/default_on_timeout: C# signature parity
         retry_method: Callable[[], T],
         timeout: int = 1000,
         interval: int = 100,
@@ -421,7 +421,7 @@ class Retry:
         This is the helper for element lookups, which raise
         :class:`~flaui.lib.exceptions.ElementNotFound` until the element exists::
 
-            button = Retry.WhileException(
+            button = Retry.while_exception(
                 lambda: window.find_first_descendant(cf.by_automation_id("OK")),
                 timeout=5000,
                 throw_on_timeout=True,
@@ -458,7 +458,7 @@ class Retry:
             Retry._sleep_ms(interval)
 
     @staticmethod
-    def IsTimeOutReached(start_time: float, timeout: int) -> bool:
+    def is_timeout_reached(start_time: float, timeout: int) -> bool:
         """Return whether ``timeout`` milliseconds have passed since ``start_time``.
 
         :param start_time: Start time from ``time.monotonic()`` (seconds).

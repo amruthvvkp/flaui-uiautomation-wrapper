@@ -54,12 +54,12 @@ class TestMenuJourneys:
             return False
 
         click_show_label()
-        assert Retry.WhileFalse(label_is_gone, timeout=3000), "Label still shown after unticking Show Label"
+        assert Retry.while_false(label_is_gone, timeout=3000), "Label still shown after unticking Show Label"
         assert journey_app.menu.get_item_by_name("Edit").get_item_by_name("Show Label").is_checked is False
         journey_app.dismiss_popups()
 
         click_show_label()
-        label = Retry.WhileException(lambda: page.menu_item_checked_text_box, timeout=3000)
+        label = Retry.while_exception(lambda: page.menu_item_checked_text_box, timeout=3000)
         assert label.name == "Menu Item Checked"
         assert journey_app.menu.get_item_by_name("Edit").get_item_by_name("Show Label").is_checked is True
         journey_app.dismiss_popups()
@@ -73,7 +73,7 @@ class TestMenuJourneys:
         journey_app.bring_to_front()
         Mouse.click(button.get_clickable_point(), mouse_button=MouseButton.Right, post_wait=True)
         try:
-            context_menu = Retry.WhileException(lambda: journey_app.main_window.context_menu, timeout=3000)
+            context_menu = Retry.while_exception(lambda: journey_app.main_window.context_menu, timeout=3000)
             assert [item.name for item in context_menu.items] == ["Context 1", "Context 2"]
 
             submenu = context_menu.items[1]

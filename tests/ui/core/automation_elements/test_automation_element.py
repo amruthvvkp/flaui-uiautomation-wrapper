@@ -95,7 +95,7 @@ class TestAutomationElement:
         assert window == HasAttributes(is_available=IsTrueLike), "Window should be available"
 
         # window.close()
-        # Retry.WhileTrue(lambda: window.is_available, timeout=5)
+        # Retry.while_true(lambda: window.is_available, timeout=5)
         # time.sleep(2)  # Adding a 2 second delay for Window to close properly
         # assert window == HasAttributes(is_available=IsFalseLike), "Window should not be available"
 

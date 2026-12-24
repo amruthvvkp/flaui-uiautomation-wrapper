@@ -65,7 +65,7 @@ class TestWaitsAndDiagnosticsJourneys:
 
         # Click the Complex Controls tab and wait for the tree to appear on the new page.
         journey_app.elements.tab.tab_items[1].click(post_wait=True)
-        tree = Retry.WhileException(
+        tree = Retry.while_exception(
             lambda: journey_app.elements.complex_controls_tab.tree_elements, timeout=5000, interval=200
         )
         expect(tree).to_be_visible()

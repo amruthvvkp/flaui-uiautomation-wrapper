@@ -191,7 +191,7 @@ class ElementBase(ElementModel, abc.ABC):  # pragma: no cover
 
         :return: Condition Factory
         """
-        return ConditionFactory(raw_cf=self.raw_element.ConditionFactory)
+        return ConditionFactory(raw_condition_factory=self.raw_element.ConditionFactory)
 
     @property
     @handle_csharp_exceptions
@@ -516,12 +516,18 @@ class AutomationElement(ElementBase):
         apply_post_wait(post_wait)
 
     @handle_csharp_exceptions
-    def double_click(self, move_mouse: bool = False) -> None:
+    def double_click(
+        self, move_mouse: bool = False, post_wait: Optional[Union[bool, float, Callable[[], None]]] = None
+    ) -> None:
         """Performs a double left click on the element.
 
         :param move_mouse: Flag to indicate, if the mouse should move slowly(True) or instantly(False), defaults to False
+        :param post_wait: Optional wait after operation. True=100ms, float=custom seconds, callable=custom function
         """
+        from flaui.core.input import Mouse
+
         self.raw_element.DoubleClick(move_mouse)
+        Mouse._apply_post_wait(post_wait)
 
     @handle_csharp_exceptions
     def draw_highlight(self, color: ColorData = Color.Red, duration: int = 2000) -> None:
@@ -534,7 +540,7 @@ class AutomationElement(ElementBase):
         """
         # IOverlayManager.Show takes the duration as an int of milliseconds, not a TimeSpan.
         self.raw_element.Automation.OverlayManager.Show(
-            self.raw_element.Properties.BoundingRectangle.Value, color.cs_object, int(duration)
+            self.raw_element.Properties.BoundingRectangle.Value, color.raw_value, int(duration)
         )
 
     @handle_csharp_exceptions
@@ -853,13 +859,13 @@ class AutomationElement(ElementBase):
         return self.raw_element.IsPatternSupportedDirect(coerce_property_id(pattern_id))
 
     @handle_csharp_exceptions
-    def is_property_supported_direct(self, property: Union[PropertyId, Any]) -> bool:
+    def is_property_supported_direct(self, property_id: Union[PropertyId, Any]) -> bool:
         """Method to check if the element supports the given property via UIA method. Does not work with cached elements and might be unreliable.
 
-        :param property: Property to check
+        :param property_id: Property to check
         :return: True if supported else False
         """
-        return self.raw_element.IsPropertySupportedDirect(coerce_property_id(property))
+        return self.raw_element.IsPropertySupportedDirect(coerce_property_id(property_id))
 
     @handle_csharp_exceptions
     def register_active_text_position_changed_event(
@@ -1090,20 +1096,32 @@ class AutomationElement(ElementBase):
         )
 
     @handle_csharp_exceptions
-    def right_click(self, move_mouse: bool = False) -> None:
+    def right_click(
+        self, move_mouse: bool = False, post_wait: Optional[Union[bool, float, Callable[[], None]]] = None
+    ) -> None:
         """Performs a right click on the element.
 
         :param move_mouse: Flag to indicate, if the mouse should move slowly (true) or instantly (false)., defaults to False
+        :param post_wait: Optional wait after operation. True=100ms, float=custom seconds, callable=custom function
         """
+        from flaui.core.input import Mouse
+
         self.raw_element.RightClick(move_mouse)
+        Mouse._apply_post_wait(post_wait)
 
     @handle_csharp_exceptions
-    def right_double_click(self, move_mouse: bool = False) -> None:
+    def right_double_click(
+        self, move_mouse: bool = False, post_wait: Optional[Union[bool, float, Callable[[], None]]] = None
+    ) -> None:
         """Performs a double right click on the element.
 
         :param move_mouse: Flag to indicate, if the mouse should move slowly (true) or instantly (false)., defaults to False
+        :param post_wait: Optional wait after operation. True=100ms, float=custom seconds, callable=custom function
         """
+        from flaui.core.input import Mouse
+
         self.raw_element.RightDoubleClick(move_mouse)
+        Mouse._apply_post_wait(post_wait)
 
     @handle_csharp_exceptions
     def set_focus(self) -> None:
@@ -1451,12 +1469,12 @@ class Calendar(AutomationElement):
         return [arrow.get(_.ToString("o")).date() for _ in self.raw_element.SelectedDates]
 
     @handle_csharp_exceptions
-    def select_date(self, date: date) -> None:
+    def select_date(self, value: date) -> None:
         """Deselects other selected dates and selects the specified date.
 
-        :param date: Date object
+        :param value: Date object
         """
-        self.raw_element.SelectDate(TypeCast.cs_datetime(date))
+        self.raw_element.SelectDate(TypeCast.cs_datetime(value))
 
     @handle_csharp_exceptions
     def select_range(self, dates: List[date]) -> None:
@@ -1471,14 +1489,14 @@ class Calendar(AutomationElement):
         self.raw_element.SelectRange([TypeCast.cs_datetime(_) for _ in dates])
 
     @handle_csharp_exceptions
-    def add_to_selection(self, date: date) -> None:
+    def add_to_selection(self, value: date) -> None:
         """For WPF calendar with SelectionMode="MultipleRange" this method adds the specified date to current selection.
         For any other type of SelectionMode it deselects other selected dates and selects the specified date.
         This method is supported only for WPF calendar.
 
-        :param date: Date object
+        :param value: Date object
         """
-        self.raw_element.AddToSelection(TypeCast.cs_datetime(date))
+        self.raw_element.AddToSelection(TypeCast.cs_datetime(value))
 
     @handle_csharp_exceptions
     def add_range_to_selection(self, dates: List[date]) -> None:
@@ -1629,12 +1647,28 @@ class ComboBox(AutomationElement):
 
     @handle_csharp_exceptions
     def select(self, value: Union[int, str]) -> ComboBoxItem:
-        """Select an item by index/the first item which matches the given text..
+        """Select an item by index, or the first item which matches the given text.
 
-        :param value: Index value/The text to search for
-        :return: The first found item or null if no item matches.
+        :param value: Index of the item, or the text to search for.
+        :return: The selected item.
+        :raises ElementNotFound: When no item has that index or text. WinForms combo boxes expose no
+            items to UI Automation, so selecting by index always ends here.
         """
-        return ComboBoxItem(raw_element=self.raw_element.Select(value))
+        from System import ArgumentOutOfRangeException, IndexOutOfRangeException  # pyright: ignore
+
+        try:
+            item = self.raw_element.Select(value)
+        except (ArgumentOutOfRangeException, IndexOutOfRangeException) as e:
+            count = len(self.items)
+            hint = (
+                f"it has {count} item(s)"
+                if count
+                else "UI Automation reports no items, which is a known Windows limitation for WinForms (GH-75)"
+            )
+            raise ElementNotFound(f"No combo box item at index {value}: {hint}") from e
+        if item is None:
+            raise ElementNotFound(f"No combo box item with the text {value!r}")
+        return ComboBoxItem(raw_element=item)
 
 
 class ComboBoxItem(AutomationElement, SelectionItemAutomationElement):  # pragma: no cover
@@ -1769,14 +1803,14 @@ class DateTimePicker(AutomationElement):
 
     @selected_date.setter
     @handle_csharp_exceptions
-    def selected_date(self, date: date) -> None:
+    def selected_date(self, value: date) -> None:
         """Sets the selected date in the DateTimePicker.
         For Win32, setting SelectedDate to null will uncheck the DateTimePicker control and disable it.
         Also for Win32, if the control is unchecked then SelectedDate will return null.
 
         :return: date object if exists, else None
         """
-        self.raw_element.SelectedDate = TypeCast.cs_datetime(date)
+        self.raw_element.SelectedDate = TypeCast.cs_datetime(value)
 
 
 class Grid(AutomationElement):
@@ -2646,7 +2680,8 @@ class Slider(AutomationElement):
     def value(self, value: float) -> None:
         """Sets the value of the slider
 
-        :param value: Value to set
+        :param value: Value to set. It is a percentage (0-100) when :attr:`is_only_value` is ``True``,
+            as on WinForms with UIA3; otherwise it is between :attr:`minimum` and :attr:`maximum`.
         """
         self.raw_element.Value = value
 
@@ -3343,7 +3378,6 @@ class AutomationProperty(IAutomationProperty):
         """
         return PropertyId(raw=self.raw_property.PropertyId)
 
-    @property
     @handle_csharp_exceptions
     def to_string(self) -> str:
         """Returns the string representation of the property.
@@ -3361,7 +3395,7 @@ class AutomationProperty(IAutomationProperty):
         :return: Parsed value or raw Value
         """
         if isinstance(value, CSColor):
-            return ColorData(cs_object=value)
+            return ColorData(raw_value=value)
         if isinstance(value, CSPoint):
             return Point(raw_value=value)
         if isinstance(value, CSSize):

@@ -50,7 +50,7 @@ def _raises_on_attr(attr: str) -> Any:
 def _app_raising() -> Application:
     """Return an ``Application`` whose C# backing object raises on every member."""
     app = Application()
-    app._application = _raises_on_attr("x")
+    app.raw_application = _raises_on_attr("x")
     return app
 
 
@@ -89,7 +89,7 @@ def test_application_get_main_window_translates_final_error(monkeypatch: pytest.
     fake.MainWindowHandle = 1
     fake.GetMainWindow.side_effect = _boom()
     fake.WaitWhileMainHandleIsMissing.return_value = True
-    app._application = fake
+    app.raw_application = fake
     monkeypatch.setattr("flaui.core.application._main_window_timeout_ms", lambda _a: 300)
     monkeypatch.setattr("flaui.core.application._coerce_cs_automation", lambda a: a)
     with pytest.raises(ElementNotAvailableException):
@@ -101,7 +101,7 @@ def test_application_get_all_top_level_windows_translates() -> None:
     app = Application()
     fake = MagicMock()
     fake.GetAllTopLevelWindows.side_effect = _boom()
-    app._application = fake
+    app.raw_application = fake
     with pytest.raises(ElementNotAvailableException):
         app.get_all_top_level_windows(_FakeAutomation())
 
@@ -118,7 +118,7 @@ def test_application_launch_and_attach_or_launch_translate() -> None:
     fake = MagicMock()
     fake.Launch.side_effect = _boom()
     fake.AttachOrLaunch.side_effect = _boom()
-    app._application = fake
+    app.raw_application = fake
     with pytest.raises(ElementNotAvailableException):
         app.launch("x.exe")
     with pytest.raises(ElementNotAvailableException):
@@ -220,7 +220,7 @@ def test_property_condition_members_translate() -> None:
 
 def test_condition_factory_builders_translate() -> None:
     """E-5: ``ConditionFactory`` builders translate C# errors."""
-    cf = ConditionFactory.model_construct(raw_cf=_raises_on_attr("x"))
+    cf = ConditionFactory.model_construct(raw_condition_factory=_raises_on_attr("x"))
     for call in (cf.menu, cf.grid, cf.horizontal_scroll_bar, cf.vertical_scroll_bar, lambda: cf.by_name("x")):
         with pytest.raises(ElementNotAvailableException):
             call()
@@ -228,7 +228,7 @@ def test_condition_factory_builders_translate() -> None:
 
 def test_cache_request_members_translate(monkeypatch: pytest.MonkeyPatch) -> None:
     """E-6: ``CacheRequest`` members and classmethods translate C# errors."""
-    request = CacheRequest(_cs_instance=_raises_on_attr("x"))
+    request = CacheRequest(raw_cache_request=_raises_on_attr("x"))
     for attr in ("automation_element_mode", "tree_filter", "tree_scope", "patterns", "properties"):
         with pytest.raises(ElementNotAvailableException):
             getattr(request, attr)
@@ -236,9 +236,12 @@ def test_cache_request_members_translate(monkeypatch: pytest.MonkeyPatch) -> Non
         with request.activate():
             pass
     monkeypatch.setattr(cache_module, "CSCacheRequest", _AllRaise())
-    for call in (CacheRequest.pop, CacheRequest.force_no_cache, lambda: CacheRequest.push(request)):
+    for call in (CacheRequest.pop, lambda: CacheRequest.push(request)):
         with pytest.raises(ElementNotAvailableException):
             call()
+    with pytest.raises(ElementNotAvailableException):
+        with CacheRequest.force_no_cache():
+            pass
 
 
 def test_identifier_members_translate() -> None:

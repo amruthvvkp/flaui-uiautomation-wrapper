@@ -59,10 +59,10 @@ class TypeCast:
 
     @staticmethod
     @handle_csharp_exceptions
-    def cs_datetime(date: date) -> CSDateTime:
+    def cs_datetime(value: date) -> CSDateTime:
         """Parses Python date as C# Datetime object
 
-        :param date: Python date
+        :param value: Python date
         :return: Equivalent C# ``System.DateTime``
         """
-        return CSDateTime.Parse(arrow.get(date).strftime("%Y-%m-%d"))
+        return CSDateTime.Parse(arrow.get(value).strftime("%Y-%m-%d"))

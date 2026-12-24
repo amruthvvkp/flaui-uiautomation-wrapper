@@ -55,13 +55,13 @@ class TextRange(BaseModel):
         return TextRange(raw_text_range=self.raw_text_range.Clone())
 
     @handle_csharp_exceptions
-    def compare(self, range: "TextRange") -> bool:
+    def compare(self, other: "TextRange") -> bool:
         """Return whether this range spans the same text as another.
 
-        :param range: The range to compare against.
+        :param other: The range to compare against.
         :return: ``True`` if both ranges have identical endpoints.
         """
-        return self.raw_text_range.Compare(range.raw_text_range)
+        return self.raw_text_range.Compare(other.raw_text_range)
 
     @handle_csharp_exceptions
     def compare_endpoints(

@@ -199,7 +199,7 @@ Different APIs use different units, and C# uses `TimeSpan` everywhere:
 | API | Unit |
 |-----|------|
 | `Retry.*(timeout=, interval=)` | milliseconds (int) |
-| `Automation(timeout=)`, `FLAUI_MAIN_WINDOW_TIMEOUT`, `wait_while_main_handle_is_missing(time_out=)` | milliseconds (int) |
+| `Automation(timeout=)`, `FLAUI_MAIN_WINDOW_TIMEOUT`, `wait_while_main_handle_is_missing(timeout=)` | milliseconds (int) |
 | `expect(el).to_*(timeout=)` | milliseconds (int) |
 | `Wait.until_input_is_processed(...)`, `Wait.until_responsive(...)`, `Wait.while_cursor_is_busy(...)` | seconds (float) |
 | `post_wait=` on input methods | `True` (~100 ms) or seconds (float) |

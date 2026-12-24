@@ -16,7 +16,6 @@ from flaui.core.condition_factory import PropertyCondition, wrap_condition
 from flaui.core.definitions import AutomationElementMode, TreeScope, to_cs_enum, to_python_enum
 from flaui.core.identifiers import IdentifierBase, PatternId, PropertyId
 from flaui.lib.exceptions import handle_csharp_exceptions, translate_exceptions
-from flaui.modules.automation import Automation
 
 logger = logging.getLogger(__name__)
 
@@ -24,25 +23,18 @@ logger = logging.getLogger(__name__)
 class CacheRequest:
     """
     Python wrapper for FlaUI.Core.CacheRequest.
+
+    As in C#, a new request has :attr:`automation_element_mode` set to ``AutomationElementMode.None_``.
+    Elements found with it hold only the cached data: reading anything else, or using the element
+    after the request ends, raises. Set the mode to ``AutomationElementMode.Full`` to keep them usable.
     """
 
-    def __init__(self, _cs_instance: Optional[Any] = None) -> None:
+    def __init__(self, raw_cache_request: Optional[Any] = None) -> None:
         """Initialize CacheRequest.
 
-        Accepts either:
-        - None: constructs a new C# CacheRequest()
-        - A C# CacheRequest instance
-        - An Automation wrapper: constructs C# CacheRequest(automation.cs_automation)
+        :param raw_cache_request: A C# ``CacheRequest`` to wrap; ``None`` constructs a new one.
         """
-        if _cs_instance is None:
-            self._cs_instance = CSCacheRequest()
-        elif isinstance(_cs_instance, Automation):
-            # Some FlaUI versions expose only the parameterless constructor.
-            # When an Automation wrapper is provided, fall back to a default CacheRequest.
-            self._cs_instance = CSCacheRequest()
-        else:
-            # Assume it's already a C# CacheRequest instance
-            self._cs_instance = _cs_instance
+        self.raw_cache_request = CSCacheRequest() if raw_cache_request is None else raw_cache_request
 
     @property
     @handle_csharp_exceptions
@@ -51,7 +43,7 @@ class CacheRequest:
 
         :return: The current :class:`~flaui.core.definitions.AutomationElementMode`.
         """
-        return to_python_enum(self._cs_instance.AutomationElementMode, AutomationElementMode)
+        return to_python_enum(self.raw_cache_request.AutomationElementMode, AutomationElementMode)
 
     @automation_element_mode.setter
     @handle_csharp_exceptions
@@ -60,7 +52,7 @@ class CacheRequest:
 
         :param value: An :class:`~flaui.core.definitions.AutomationElementMode` (or a raw C# value).
         """
-        self._cs_instance.AutomationElementMode = to_cs_enum(value)
+        self.raw_cache_request.AutomationElementMode = to_cs_enum(value)
 
     @property
     @handle_csharp_exceptions
@@ -70,7 +62,7 @@ class CacheRequest:
         :return: The filter as a Python condition (:class:`~flaui.core.condition_factory.TrueCondition`,
             :class:`~flaui.core.condition_factory.AndCondition`, ... as appropriate).
         """
-        return wrap_condition(self._cs_instance.TreeFilter)
+        return wrap_condition(self.raw_cache_request.TreeFilter)
 
     @tree_filter.setter
     @handle_csharp_exceptions
@@ -79,7 +71,7 @@ class CacheRequest:
 
         :param value: A Python condition, or a raw C# ``ConditionBase``.
         """
-        self._cs_instance.TreeFilter = getattr(value, "cs_condition", value)
+        self.raw_cache_request.TreeFilter = getattr(value, "cs_condition", value)
 
     @property
     @handle_csharp_exceptions
@@ -88,7 +80,7 @@ class CacheRequest:
 
         :return: The current :class:`~flaui.core.definitions.TreeScope`.
         """
-        return to_python_enum(self._cs_instance.TreeScope, TreeScope)
+        return to_python_enum(self.raw_cache_request.TreeScope, TreeScope)
 
     @tree_scope.setter
     @handle_csharp_exceptions
@@ -97,7 +89,7 @@ class CacheRequest:
 
         :param value: A :class:`~flaui.core.definitions.TreeScope` (or a raw C# value).
         """
-        self._cs_instance.TreeScope = to_cs_enum(value)
+        self.raw_cache_request.TreeScope = to_cs_enum(value)
 
     @property
     @handle_csharp_exceptions
@@ -106,7 +98,7 @@ class CacheRequest:
 
         :return: The registered patterns as :class:`~flaui.core.identifiers.PatternId` wrappers.
         """
-        return [PatternId(raw=_) for _ in self._cs_instance.Patterns]
+        return [PatternId(raw=_) for _ in self.raw_cache_request.Patterns]
 
     @property
     @handle_csharp_exceptions
@@ -115,7 +107,7 @@ class CacheRequest:
 
         :return: The registered properties as :class:`~flaui.core.identifiers.PropertyId` wrappers.
         """
-        return [PropertyId(raw=_) for _ in self._cs_instance.Properties]
+        return [PropertyId(raw=_) for _ in self.raw_cache_request.Properties]
 
     @handle_csharp_exceptions
     def add(self, identifier: Union[PatternId, PropertyId, Any]) -> None:
@@ -127,7 +119,7 @@ class CacheRequest:
 
         :param identifier: The pattern or property identifier to cache.
         """
-        self._cs_instance.Add(identifier.raw if isinstance(identifier, IdentifierBase) else identifier)
+        self.raw_cache_request.Add(identifier.raw if isinstance(identifier, IdentifierBase) else identifier)
 
     @handle_csharp_exceptions
     def add_pattern(self, pattern: Union[PatternId, Any]) -> None:
@@ -149,7 +141,7 @@ class CacheRequest:
     def activate(self) -> Any:
         """Activate the cache request. Returns a context manager/disposable."""
         with translate_exceptions("activate"):
-            disposable = self._cs_instance.Activate()
+            disposable = self.raw_cache_request.Activate()
         try:
             yield
         finally:
@@ -175,14 +167,14 @@ class CacheRequest:
         """Get the current active CacheRequest, if any."""
         cs_current = CSCacheRequest.Current
         if cs_current is not None:
-            return CacheRequest(_cs_instance=cs_current)
+            return CacheRequest(raw_cache_request=cs_current)
         return None
 
     @classmethod
     @handle_csharp_exceptions
     def push(cls, cache_request: "CacheRequest") -> None:
         """Push a CacheRequest onto the stack."""
-        CSCacheRequest.Push(cache_request._cs_instance)
+        CSCacheRequest.Push(cache_request.raw_cache_request)
 
     @classmethod
     @handle_csharp_exceptions

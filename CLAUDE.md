@@ -293,6 +293,17 @@ def find_all_children(self, condition: Optional[PropertyCondition] = None) -> Li
             for _ in self.raw_element.FindAllChildren(condition.cs_condition)]
 ```
 
+### Timeouts, holder fields and renames
+
+- **Units.** Timeouts are **milliseconds** (`Retry.*`, `Application.wait_*(timeout=)`, `Automation(timeout=)`,
+  `TypeCast.cs_timespan`). The `Wait` helpers are the exception and take **seconds**; their parameters end in
+  `_secs` (`timeout_in_secs`). `Keyboard` and `Touch` have no `post_wait`; it is for mouse and element input only.
+- **Holder fields.** `raw_<thing>` is the stored C# reference (`raw_element`, `raw_application`,
+  `raw_cache_request`, `raw_condition_factory`, `raw_value`); `cs_object` is a computed "give me the C# value"
+  property on `Point`/`Rectangle`/`CaptureSettings`.
+- **Renames.** Rename outright, update every caller, test, doc and example, and record the change in the "Changes since
+  the 1.0 betas" table in `docs/upgrade-guide.md`. Add no deprecated aliases for names that only shipped in pre-releases.
+
 ### Type conversion utilities
 
 `flaui/lib/collections.py` provides helpers for crossing the boundary:
@@ -371,20 +382,20 @@ class ElementModel(BaseModel):
 ```
 
 **System.Drawing wrappers** — accept either a raw C# value or Python coordinates, expose
-`cs_object` to hand back to C# (`flaui/lib/system/drawing.py`):
+`raw_value` to hand back to C# (`flaui/lib/system/drawing.py`):
 
 ```python
 class Point(BaseModel):
     """Python wrapper for System.Drawing.Point."""
     model_config = ConfigDict(arbitrary_types_allowed=True)
-    raw_value: Optional[CSPoint] = None
-    x: Optional[int] = None
-    y: Optional[int] = None
+    raw_value: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]
 
-    @property
-    def cs_object(self) -> CSPoint:
-        """Return the underlying C# Point."""
-        return self.raw_value if self.raw_value is not None else CSPoint(self.x, self.y)
+    def __init__(self, raw_value=None, *, x=None, y=None) -> None:
+        """Create a point from x and y, or from a value to convert."""
+
+
+Point(x=10, y=20)
+Point(raw_value=(10, 20))
 ```
 
 Benefits: IDE autocomplete, runtime validation before interop, clear Python error messages, and

@@ -33,7 +33,7 @@ def test_invoke_button(main_window: Window, condition_factory: ConditionFactory)
     ).as_button()
     button.invoke()  # raises if the Invoke pattern is unavailable
     # The test app renames the button once the invoke is processed.
-    assert Retry.WhileFalse(lambda: button.name == "Invoked!", timeout=2000)
+    assert Retry.while_false(lambda: button.name == "Invoked!", timeout=2000)
 
 
 def test_toggle_checkbox(main_window: Window, condition_factory: ConditionFactory) -> None:

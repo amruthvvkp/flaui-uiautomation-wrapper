@@ -131,7 +131,7 @@ def test_retry(main_window: Window, condition_factory: ConditionFactory) -> None
     from flaui.core.tools import Retry
 
     # Keep trying while the lookup raises ElementNotFound; give up after 5 s.
-    button = Retry.WhileException(
+    button = Retry.while_exception(
         lambda: window.find_first_descendant(cf.by_automation_id("InvokableButton")),
         timeout=5000,
         interval=100,
@@ -139,7 +139,7 @@ def test_retry(main_window: Window, condition_factory: ConditionFactory) -> None
     ).as_button()
 
     # Or wait for a predicate to become true.
-    ready = Retry.WhileFalse(lambda: button.is_enabled, timeout=2000)
+    ready = Retry.while_false(lambda: button.is_enabled, timeout=2000)
     # --8<-- [end:retry]
     assert ready
 

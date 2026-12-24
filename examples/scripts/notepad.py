@@ -28,7 +28,7 @@ def main() -> None:
 
         # Classic and Store Notepad both use the top-level window class "Notepad".
         # `find_first_child` raises ElementNotFound until the window exists, so retry while it raises.
-        window = Retry.WhileException(
+        window = Retry.while_exception(
             lambda: desktop.find_first_child(cf.by_class_name("Notepad")),
             timeout=10000,
             throw_on_timeout=True,

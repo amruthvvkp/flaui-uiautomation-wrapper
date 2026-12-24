@@ -58,7 +58,7 @@ class TestCache:
 
         # Create cache request and configure it
         automation = Automation(ui_automation_type)
-        cache_request = CacheRequest(automation)
+        cache_request = CacheRequest()
         cache_request.tree_scope = TreeScope.Descendants
         cache_request.add_property(automation.cs_automation.PropertyLibrary.Element.Name)
 
