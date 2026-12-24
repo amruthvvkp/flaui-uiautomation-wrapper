@@ -4,6 +4,7 @@ from typing import Any, Generator, List, Optional
 
 from flaui.core.automation_elements import AutomationElement, HorizontalScrollBar, VerticalScrollBar
 from flaui.core.definitions import ControlType
+from flaui.core.framework_types import FrameworkType
 import pytest
 
 from tests.test_utilities.elements.winforms_application import WinFormsApplicationElements
@@ -61,6 +62,18 @@ class TestScrollBar:
                 return bar
         return None
 
+    @staticmethod
+    def _skip_without_button_names(bar: AutomationElement) -> None:
+        """Skip when FlaUI cannot name the bar's buttons.
+
+        FlaUI C# finds the buttons by framework-specific names. In a process that has only used UIA3, WinForms
+        scroll bars report no framework, and FlaUI raises ``NotImplementedException`` (GH-174).
+
+        :param bar: The scroll bar about to be driven.
+        """
+        if bar.framework_type is FrameworkType.Unknown:
+            pytest.skip("Scroll bar reports no framework, so FlaUI C# cannot find its buttons (GH-174)")
+
     def test_scroll_bar_range_properties(self, scroll_bar: AutomationElement) -> None:
         """Read the shared RangeValue properties through the scroll-bar wrapper."""
         bar = scroll_bar.as_vertical_scroll_bar()
@@ -80,6 +93,7 @@ class TestScrollBar:
         element = self._by_orientation(scroll_bars, horizontal=False)
         if element is None:
             pytest.skip("No vertical ScrollBar present in the LargeListView for this runtime")
+        self._skip_without_button_names(element)
         bar = element.as_vertical_scroll_bar()
         if bar.maximum_value <= bar.minimum_value:
             pytest.skip("Vertical ScrollBar is not scrollable on this runtime")
@@ -94,6 +108,7 @@ class TestScrollBar:
         element = self._by_orientation(scroll_bars, horizontal=True)
         if element is None:
             pytest.skip("No horizontal ScrollBar present in the LargeListView for this runtime")
+        self._skip_without_button_names(element)
         bar = element.as_horizontal_scroll_bar()
         if bar.maximum_value <= bar.minimum_value:
             pytest.skip("Horizontal ScrollBar is not scrollable on this runtime")

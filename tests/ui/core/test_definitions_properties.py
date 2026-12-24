@@ -20,7 +20,10 @@ class TestDefinitionEnumProperties:
         self, test_application: WinFormsApplicationElements | WPFApplicationElements, test_application_type: str
     ) -> None:
         """The slider reports an :class:`OrientationType` (WPF's slider peer does not expose one)."""
-        orientation = test_application.simple_controls_tab.slider.properties.orientation.value
+        slider_orientation = test_application.simple_controls_tab.slider.properties.orientation
+        if test_application_type == "WinForms" and not slider_orientation.is_supported:
+            pytest.skip("WinForms sliders expose no Orientation until UIA2 has been used in the process (GH-174)")
+        orientation = slider_orientation.value
         expected = OrientationType.None_ if test_application_type == "WPF" else OrientationType.Horizontal
         assert orientation is expected
 

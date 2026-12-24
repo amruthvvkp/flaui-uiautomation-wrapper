@@ -193,9 +193,7 @@ def get_ui_test_application(
     last_error: Exception | None = None
     for _ in range(5):
         try:
-            elements.main_window.find_first_descendant(
-                condition=elements._cf.by_name("Simple Controls")
-            ).as_tab_item().click()
+            elements.tab.tab_items[0].click()
             last_error = None
             break
         except (ElementNotFound, NoClickablePointException) as e:

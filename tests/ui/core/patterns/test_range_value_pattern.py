@@ -7,6 +7,7 @@ from typing import Any, Generator
 from dirty_equals import IsApprox
 from flaui.core.automation_elements import AutomationElement
 from flaui.core.condition_factory import ConditionFactory
+from flaui.core.framework_types import FrameworkType
 from hamcrest import assert_that, not_none
 import pytest
 
@@ -38,6 +39,8 @@ class TestRangeValuePattern:
     def test_range_value_pattern(self, slider: AutomationElement) -> None:
         """Test RangeValue pattern on Slider control."""
         assert_that(slider, not_none())
+        if slider.framework_type is FrameworkType.WinForms and not slider.patterns.range_value.is_supported:
+            pytest.skip("WinForms sliders expose no RangeValue pattern until UIA2 has been used in the process (GH-174)")
         # UIA3 + WinForms normalizes the slider range to 0-100 (``is_only_value``); every
         # other combination uses the configured 0-10 range. Scale expected values to match,
         # mirroring ``TestSlider.adjust_number_if_only_value``.

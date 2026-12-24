@@ -8,6 +8,10 @@ reach (error branches, store-app launch, attach variants) are the focus here.
 
 from __future__ import annotations
 
+from pathlib import Path
+import subprocess
+import sys
+import time
 from unittest.mock import MagicMock
 
 import pytest
@@ -121,6 +125,38 @@ def test_launch_falls_back_to_attach_or_launch_when_unbound() -> None:
 
     launched.AttachOrLaunch.assert_called_once()
     assert app.raw_application is attached
+
+
+def test_launch_without_waiting_starts_the_process_once() -> None:
+    """``wait_for_main_window=False`` skips the window wait and the attach-or-launch fallback (GH-181)."""
+    app, fake = _app_with_mock()
+    launched = MagicMock()
+    launched.ProcessId = 0  # would trigger the fallback by default
+    fake.Launch.return_value = launched
+
+    assert app.launch("tool.exe", "arg", wait_for_main_window=False) is app
+
+    fake.Launch.assert_called_once_with("tool.exe", "arg")
+    launched.WaitWhileMainHandleIsMissing.assert_not_called()
+    launched.AttachOrLaunch.assert_not_called()
+    assert app.raw_application is launched
+
+
+def test_launch_new_without_waiting_runs_a_short_lived_process(tmp_path: Path) -> None:
+    """A real windowless process gets its argument once, and its id stays readable after it exits (GH-181)."""
+    log = tmp_path / "runs.log"
+    code = "import os, sys; open(sys.argv[1], 'a').write(f'{os.getpid()} {sys.argv[2]}\\n')"
+    executable = getattr(sys, "_base_executable", sys.executable)  # the venv launcher would start a second process
+    app = Application.launch_new(
+        executable, subprocess.list2cmdline(["-c", code, str(log), "original-argument"]), wait_for_main_window=False
+    )
+
+    deadline = time.monotonic() + 30
+    while not app.has_exited and time.monotonic() < deadline:
+        time.sleep(0.05)
+
+    assert app.has_exited
+    assert log.read_text().splitlines() == [f"{app.process_id} original-argument"]
 
 
 def test_launch_store_app_rebinds() -> None:
