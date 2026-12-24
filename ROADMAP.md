@@ -107,7 +107,7 @@ Phases 0–7 are complete. The remaining v1.0 gate is **Phase 8**.
 ### 🟡 Phase 8: Polish & release *(active)*
 - **[#85](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85)** polish & production readiness. Done: benchmarks, the integration suite, the
   Python 3.11–3.15 × Windows 2022/2025 matrix, static analysis (pylint 9.91, bandit, vulture, `ty`),
-  clean wheel install, and LGPL license files. Left: the code-review fixes from the audit, the
+  clean wheel install, and the MIT license with third-party notices. Left: the code-review fixes from the audit, the
   pywinauto and agent-workload benchmarks (in review), and caching / cold-start work.
 - **C# parity gaps** found by a FlaUI scan: **[#157](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157)** Definitions enums ·
   **[#158](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158)** Pythonic condition combinators · **[#159](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159)** `FlaUI.Core.Debug` ·

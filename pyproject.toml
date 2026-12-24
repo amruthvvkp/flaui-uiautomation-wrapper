@@ -17,8 +17,8 @@ authors = [
   { name = "Varshith VVS", email = "svvarsham@gmail.com" },
   { name = "Tejaswani Sathish Kumar", email = "tejaswani12.92@gmail.com" },
 ]
-license = "LGPL-3.0-or-later"
-license-files = ["LICENSE", "COPYING"]
+license = "MIT"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.txt"]
 keywords = [
   "automation",
   "desktop automation",
