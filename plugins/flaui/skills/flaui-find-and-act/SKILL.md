@@ -25,17 +25,17 @@ checkbox = window.find_first_descendant(cf.by_name("Test Checkbox"))  # by Name 
 buttons = window.find_all_descendants(cf.by_control_type(ControlType.Button))  # by ControlType
 ```
 
-Combine conditions with `And`, `Or` and `Not` (capitalised, as in C#):
+Combine conditions with `&`, `|` and `~` (or the methods `and_()`, `or_()`, `not_()`):
 
 ```python
 # AND: a Button whose AutomationId is "InvokableButton"
-invoke = cf.by_control_type(ControlType.Button).And(cf.by_automation_id("InvokableButton"))
+invoke = cf.by_control_type(ControlType.Button) & cf.by_automation_id("InvokableButton")
 
 # OR: either radio button
-radios = cf.by_automation_id("RadioButton1").Or(cf.by_automation_id("RadioButton2"))
+radios = cf.by_automation_id("RadioButton1") | cf.by_automation_id("RadioButton2")
 
-# NOT: "x.Not(y)" means x AND NOT y -- every check box except the three-state one
-two_state = cf.by_control_type(ControlType.CheckBox).Not(cf.by_automation_id("ThreeStateCheckBox"))
+# NOT: every check box except the three-state one
+two_state = cf.by_control_type(ControlType.CheckBox) & ~cf.by_automation_id("ThreeStateCheckBox")
 ```
 
 ### Scope
