@@ -9,7 +9,7 @@
 
 [![Build Status](https://dev.azure.com/amruthvvkp/amruthvvkp/_apis/build/status%2Fflaui-uiautomation-wrapper-ci?branchName=master)](https://dev.azure.com/amruthvvkp/amruthvvkp/_build/latest?definitionId=1&branchName=master)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-![Interrogate](badges/interrogate_badge.svg)
+![Interrogate](https://raw.githubusercontent.com/amruthvvkp/flaui-uiautomation-wrapper/master/badges/interrogate_badge.svg)
 [![Docs](https://img.shields.io/badge/docs-zensical-blue)](https://pyflaui.dev)
 
 [FlaUI](https://github.com/FlaUI/FlaUI) is a .NET library for UI automated testing of Windows
@@ -129,18 +129,18 @@ Have an idea or feature request? Join the
 
 ## Contributing
 
-Contributions are welcome! See [docs/contributing.md](docs/contributing.md) for the development
+Contributions are welcome! See [docs/contributing.md](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/blob/master/docs/contributing.md) for the development
 workflow, coding standards, and testing guidelines.
 
 ## Security
 
 Please report vulnerabilities **privately** through
 [GitHub Security Advisories](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/security/advisories/new),
-not as public issues. See [SECURITY.md](SECURITY.md) for supported versions, scope, and response
+not as public issues. See [SECURITY.md](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/blob/master/SECURITY.md) for supported versions, scope, and response
 targets.
 
 ## License
 
-Licensed under the [MIT License](LICENSE). The package bundles FlaUI and other MIT-licensed DLLs;
-their notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Earlier releases (0.1.x and the first 1.0.0 betas) were
+Licensed under the [MIT License](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/blob/master/LICENSE). The package bundles FlaUI and other MIT-licensed DLLs;
+their notices are in [THIRD-PARTY-NOTICES.txt](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/blob/master/THIRD-PARTY-NOTICES.txt). Earlier releases (0.1.x and the first 1.0.0 betas) were
 published under LGPL-3.0-or-later.
