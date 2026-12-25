@@ -63,8 +63,8 @@ See [UIA2 vs UIA3](uia2-uia3.md) for the details.
 ### Launching a new app
 
 Launch a fresh instance when you want a clean state. In Python, the application lives on
-`automation.application`. `launch()` returns nothing, so ask `automation.application` for the main
-window afterwards.
+`automation.application`. `launch()` returns that `Application`, so you can chain
+`get_main_window(automation)` or call it afterwards.
 
 === "Python"
 
@@ -81,6 +81,10 @@ window afterwards.
     var cf = automation.ConditionFactory;
     Console.WriteLine($"Launched: {window.Title}");
     ```
+
+`launch()` waits up to 2 seconds for a main window. For a program that has no window, or that exits
+quickly, pass `wait_for_main_window=False`. It then starts the process once and returns straight away,
+and `process_id` is available immediately.
 
 ### Attaching to an existing app
 

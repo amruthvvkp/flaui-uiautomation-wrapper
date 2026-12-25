@@ -260,14 +260,17 @@ class Application:
         raise RuntimeError("Failed to get main window: unknown error")
 
     @classmethod
-    def launch_new(cls, executable: str, arguments: Optional[str] = None) -> "Application":
+    def launch_new(
+        cls, executable: str, arguments: Optional[str] = None, *, wait_for_main_window: bool = True
+    ) -> "Application":
         """Launch the given executable in a new :class:`Application` (C# ``Application.Launch``).
 
         :param executable: The executable to launch.
         :param arguments: Arguments to executable, defaults to None
+        :param wait_for_main_window: Whether to wait for a main window, see :meth:`launch`, defaults to True
         :return: The new application.
         """
-        return cls().launch(executable, arguments)
+        return cls().launch(executable, arguments, wait_for_main_window=wait_for_main_window)
 
     @classmethod
     def attach_to(cls, process: Union[str, int]) -> "Application":
@@ -279,14 +282,24 @@ class Application:
         return cls().attach(process)
 
     @handle_csharp_exceptions
-    def launch(self, executable: str, arguments: Optional[str] = None) -> "Application":
+    def launch(
+        self, executable: str, arguments: Optional[str] = None, *, wait_for_main_window: bool = True
+    ) -> "Application":
         """Launches the given executable.
+
+        By default this waits up to 2 seconds for a main window, and falls back to attach-or-launch when no
+        process id is available, which suits desktop apps. Pass ``wait_for_main_window=False`` for programs
+        without a window or that exit quickly: the process is started exactly once and the call returns
+        straight away, like C# ``Application.Launch``.
 
         :param executable: The executable to launch.
         :param arguments: Arguments to executable, defaults to None
+        :param wait_for_main_window: Whether to wait for a main window before returning, defaults to True
         :return: This application, so calls can be chained.
         """
         self.raw_application = self.raw_application.Launch(executable, arguments)
+        if not wait_for_main_window:
+            return self
         # Allow process association and main handle to stabilize for simple apps like Notepad
         try:
             self.wait_while_main_handle_is_missing(2000)

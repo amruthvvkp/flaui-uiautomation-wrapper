@@ -1,7 +1,8 @@
 """This contains element map for the tab Complex Controls for the WPF test application."""
 
-from flaui.core.automation_elements import Button, DataGridView, Grid, Tab, TabItem, Tree
+from flaui.core.automation_elements import AutomationElement, Button, DataGridView, Grid, Tab, Tree
 
+from tests.test_utilities.elements.winforms_application.common import tab_page
 from tests.test_utilities.elements.wpf_application.common import AbtstractControlCollection
 from tests.test_utilities.elements.wpf_application.constants import ApplicationTabIndex
 
@@ -12,14 +13,12 @@ class ComplexControlsElements(AbtstractControlCollection):
     tab: Tab
 
     @property
-    def parent_element(self) -> TabItem:
-        """Returns the Simple Controls element.
+    def parent_element(self) -> AutomationElement:
+        """Select the page and return the element that holds its controls.
 
-        :return: The Simple Controls element.
+        :return: The page element.
         """
-        if self.tab.selected_tab_item_index != ApplicationTabIndex.COMPLEX_CONTROLS.value:
-            self.tab.select_tab_item(ApplicationTabIndex.COMPLEX_CONTROLS.value, post_wait=True)
-        return self.tab.tab_items[ApplicationTabIndex.COMPLEX_CONTROLS.value]
+        return tab_page(self.tab, ApplicationTabIndex.COMPLEX_CONTROLS.value)
 
     @property
     def data_grid_view(self) -> DataGridView:
