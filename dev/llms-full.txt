@@ -15710,18 +15710,33 @@ domain, `pyflaui.dev`, which is set in **Settings → Pages**. Links to the old
 
 Release notes are sourced live from [GitHub Releases](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases) at documentation build time.
 
+## [v1.0.0b33](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b33) — 2026-12-25 · pre-release
+
+## Changelog
+- docs: replace the pre-1.0 banner and fix README links on PyPI (GH-84) @amruthvvkp (#200)
+
+See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b32...v1.0.0b33) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0b33/
+- 📚 **Docs:** https://pyflaui.dev/
+- ⬇️ **Install:** `pip install flaui-uiautomation-wrapper==1.0.0b33`
+
+---
+
 ## [v1.0.0b32](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b32) — 2026-12-25 · pre-release
 
 ## Changelog
 - ci: run only what a pull request's changes need @amruthvvkp (#199)
 
-See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b31...v1.0.0) since previous release
+See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b31...v1.0.0b32) since previous release
 
 ---
 
-- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0/
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0b32/
 - 📚 **Docs:** https://pyflaui.dev/
-- ⬇️ **Install:** `pip install flaui-uiautomation-wrapper==1.0.0`
+- ⬇️ **Install:** `pip install flaui-uiautomation-wrapper==1.0.0b32`
 
 ---
 
