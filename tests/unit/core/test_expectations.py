@@ -109,3 +109,26 @@ def test_to_have_value_passes_on_stub_element() -> None:
     """to_have_value succeeds when the element's value equals the expectation."""
     element = SimpleNamespace(value=42)
     expect(element, timeout=200).to_have_value(42)  # type: ignore[arg-type]
+
+
+def _element_with_window(handle: Any) -> Any:
+    """Return a stand-in for an element that UIA reports as available and on-screen."""
+    native_handle = SimpleNamespace(value=SimpleNamespace(ToInt64=lambda: handle))
+    return SimpleNamespace(
+        is_available=True, is_offscreen=False, properties=SimpleNamespace(native_window_handle=native_handle)
+    )
+
+
+@pytest.mark.parametrize("window_shown", [True, False])
+def test_to_be_visible_follows_the_window(monkeypatch: pytest.MonkeyPatch, window_shown: bool) -> None:
+    """A control whose window is hidden is not visible, whatever UIA reports (GH-174)."""
+    user32 = SimpleNamespace(IsWindowVisible=lambda _handle: int(window_shown))
+    monkeypatch.setattr("flaui.core.expectations.ctypes.windll", SimpleNamespace(user32=user32))
+    assertions = expect(_element_with_window(1234), timeout=200)
+    (assertions if window_shown else assertions.not_).to_be_visible()
+
+
+def test_to_be_visible_trusts_uia_without_a_window() -> None:
+    """Elements with no window handle keep using what UIA reports."""
+    expect(_element_with_window(0), timeout=200).to_be_visible()
+    expect(SimpleNamespace(is_available=True, is_offscreen=False), timeout=200).to_be_visible()
