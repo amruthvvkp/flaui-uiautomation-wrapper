@@ -74,6 +74,11 @@ disk:
   `plugins/flaui/skills/flaui-setup` (and the others) from the repository
   `amruthvvkp/flaui-uiautomation-wrapper`, ref `master`.
 
+## Upgrade an existing suite
+
+The upgrade guide has a [prompt for Claude Code, Codex and other agents](upgrade-guide.md#upgrade-a-test-suite-with-an-ai-agent)
+that moves a whole test suite from 0.x or a 1.0 beta to 1.x.
+
 ## llms.txt
 
 The docs site publishes the [llms.txt](https://llmstxt.org/) files at its root:

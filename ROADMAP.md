@@ -30,8 +30,8 @@ order we'll tackle the rest.
 | 5 | [Capturing / Overlay / Video](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/12) | ✅ Done | 0 / 2 |
 | 6 | [Logging / Tools / Enhancers](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/13) | ✅ Done | 0 / 6 |
 | 7 | [Docs & Zensical](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/14) | ✅ Done | 0 / 8 |
-| 8 | [Polish & v1.0](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15) | 🟡 In progress | 8 / 3 |
-| Post-v1 | [Ecosystem & Playwright-grade polish](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/16) | ⏳ Not started | 11 / 3 |
+| 8 | [Polish & v1.0](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15) | 🟡 Release tasks | 1 / 10 |
+| Post-v1 | [Ecosystem & Playwright-grade polish](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/16) | ⏳ Not started | 15 / 3 |
 
 **Legend:** ✅ done · 🟡 in progress · ⏳ not started
 
@@ -82,11 +82,11 @@ order we'll tackle the rest.
 
 ## ⏳ Pending — prioritized backlog
 
-Phases 0–7 are complete. The remaining v1.0 gate is **Phase 8**.
+Phases 0–7 are complete. In **Phase 8** only the release itself (#84) is left.
 
 ### ✅ Phase 0: Stabilize *(complete)*
 - **[#88](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/88)** — `flaui.core` coverage: the **95%** gate is enforced on the AppVeyor full UI
-  matrix. See [C# Parity Map](parity.md).
+  matrix. See [C# Parity Map](docs/parity.md).
 - Known bugs **#74 #76 #78 #79 #80 #82 #83** are closed (see table below). **#75** (WinForms
   ComboBox) and **#89** (Windows 11 Notepad) are upstream or environment limitations, documented and
   moved to Post-v1.
@@ -101,26 +101,22 @@ Phases 0–7 are complete. The remaining v1.0 gate is **Phase 8**.
   Gallery and the framework pages. Every Python snippet is included from runnable code under
   `examples/` (pytest / unittest / behave / Testplan suites + gallery scripts for the bundled apps,
   Calculator and Notepad); the strict docs build fails if a referenced section disappears. The
-  [Upgrade guide](upgrade-guide.md) gained a *Migrating from FlaUI C#* translation table.
+  [Upgrade guide](docs/upgrade-guide.md) gained a *Migrating from FlaUI C#* translation table.
   *(Robot Framework deferred to post-v1.)*
 
-### 🟡 Phase 8: Polish & release *(active)*
-- **[#85](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85)** polish & production readiness. Done: benchmarks, the integration suite, the
-  Python 3.11–3.15 × Windows 2022/2025 matrix, static analysis (pylint 9.91, bandit, vulture, `ty`),
-  clean wheel install, and the MIT license with third-party notices. Left: the code-review fixes from the audit, the
-  pywinauto and agent-workload benchmarks (in review), and caching / cold-start work.
-- **C# parity gaps** found by a FlaUI scan: **[#157](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157)** Definitions enums ·
-  **[#158](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158)** Pythonic condition combinators · **[#159](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159)** `FlaUI.Core.Debug` ·
-  **[#160](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160)** typed capture settings and overlays · **[#161](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161)** small Core gaps. All
-  are in review. **[#162](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/162)**, the FlaUI 5.1 DLL bump, waits for the NuGet release.
-- Release automation **#57 / #65 / #66** is done. Betas publish to PyPI on every merge to `master`,
-  moving to Trusted Publishing with provenance.
-- Then **[#84](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/84) v1.0.0 release**. Its gate still includes clearing the Dependabot alerts in
-  `uv.lock`.
+### 🟡 Phase 8: Polish & release *(release tasks left)*
+- **[#85](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85)** polish & production readiness is complete: code-review fixes, benchmarks (including
+  pywinauto and agent workloads), the integration suite, the Python 3.11–3.15 × Windows 2022/2025 matrix,
+  static analysis, clean wheel install, and the MIT license with third-party notices.
+- **C# parity gaps** from the FlaUI scan ([#157](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157), [#158](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158), [#159](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159), [#160](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160), [#161](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161)) are closed.
+- Release automation **#57 / #65 / #66** is done. Betas publish to PyPI on every merge to `master` with
+  Trusted Publishing and provenance.
+- Left: **[#84](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/84) v1.0.0 release** (publish and announce).
 
 ### Post-v1 — parity gaps & deferred tests (out of scope for v1.0)
 - **[#121](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/121)** — CustomNavigation
   pattern (absent from FlaUI.Core; lives only in raw COM interop).
+- **[#162](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/162)** — FlaUI 5.1 DLL bump, once it is on NuGet; can ship in a 1.0.x release.
 - **Touch input tests** — `TouchTests.cs` is `[Ignore]`d upstream (unreliable on most CI/hardware).
 - **Full app integration suites** (Calculator / Notepad / Paint end-to-end) — deferred under #89;
   UI varies by Windows version/language. `tests/integration/` already holds the journey suite for the
@@ -152,7 +148,6 @@ The remaining gaps against Playwright's developer experience:
 
 | Issue | Package / effort | What it is | Inspiration |
 |-------|------------------|------------|-------------|
-| — | **FlaUI agent skills** | Claude Code skills bundle for FlaUI development | — |
 | [#142](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/142) | **`flaui-recorder`** | Record-and-generate UI script tool | [twenzel/FlaUIRecorder](https://github.com/twenzel/FlaUIRecorder), Playwright codegen |
 | [#143](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/143) | **`flaui-mcp`** | MCP server (control + authoring profiles) — see below | [shanselman/FlaUI-MCP](https://github.com/shanselman/FlaUI-MCP), Playwright MCP |
 | [#141](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/141) | **`pytest-flaui`** | pytest plugin: fixtures + backend matrix + capture-on-failure | [`pytest-playwright`](https://github.com/microsoft/playwright-pytest) |
@@ -176,11 +171,6 @@ selector strategy and codegen templates).
 (distinct deps and release cadence). Thin framework adapters (behave, unittest, TestPlan) start in
 a shared integrations workspace and split out only when they get real users. Robot Framework support
 is pursued by enhancing the existing Robot library with this SDK, coordinated with its maintainers.
-
-### FlaUI agent skills
-A bundle of Claude Code skills (`.claude/skills/…`) packaging FlaUI development knowledge so users
-building automation get assisted workflows: element/pattern lookup, test scaffolding, and C#→Python
-test-porting helpers. Distributable as an installable skills bundle.
 
 ### `flaui-recorder` ([#142](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/142))
 A Playwright-codegen-style **record-and-generate** tool: watch a user's interactions against a live
@@ -228,12 +218,12 @@ Releases are **tag-driven** so no workflow needs to push to protected `master` (
 
 | Event | Outcome | Where |
 |-------|---------|-------|
-| Pull request | dev build `1.0.0.dev<run_id>` → **TestPyPI** | `.github/workflows/publish-testpypi.yml` |
-| Merge to `master` | next `1.0.0bN` minted → GitHub **pre-release** (notes via release-drafter, #65; PyPI link, #66) + tag `v1.0.0bN` → **PyPI** pre-release | `release-beta.yml` → `publish-pypi.yml` |
+| Pull request | dev build `X.Y.Z.dev<run_id>` → **TestPyPI** | `.github/workflows/publish-testpypi.yml` |
+| Merge to `master` | next `X.Y.ZbN` minted → GitHub **pre-release** (notes via release-drafter, #65; PyPI link, #66) + tag `vX.Y.ZbN` → **PyPI** pre-release | `release-beta.yml` → `publish-pypi.yml` |
 | Publish the stable draft | **PyPI** stable release | `release-stable.yml` → `publish-pypi.yml` |
 
-GitHub Actions owns publishing; the Azure `deploy_*` stages are legacy and stay off. Betas are gated
-by the `ENABLE_BETA_RELEASES` repo variable, which is on. Full flow: [Road to v1.0](release-plan.md#how-releases-are-automated).
+GitHub Actions owns publishing. Betas are gated
+by the `ENABLE_BETA_RELEASES` repo variable, which is on. Full flow: [Releases](docs/release-plan.md#how-releases-are-automated).
 
 ## C# parity
 

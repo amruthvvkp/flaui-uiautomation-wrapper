@@ -1,8 +1,11 @@
 name: Cut beta pre-release
 
-# On merge to master, mint the next 1.0.0bN beta: publish a GitHub pre-release (with notes
-# drafted by release-drafter from the merged PRs) tagged v1.0.0bN, then build and upload that
+# On merge to master, mint the next beta (X.Y.ZbN): publish a GitHub pre-release (with notes
+# drafted by release-drafter from the merged PRs) tagged vX.Y.ZbN, then build and upload that
 # version to PyPI by starting publish-pypi.yml as its own run.
+#
+# scripts/next_beta.py picks the version. Once X.Y.Z is released, betas move on to the next patch
+# version by themselves; set a higher version in pyproject.toml to start another series.
 #
 # The beta release is published with GITHUB_TOKEN, which by design does NOT trigger a downstream
 # `release`/tag workflow, so we start publish-pypi.yml explicitly (`workflow_dispatch` is exempt from
@@ -33,36 +36,17 @@ jobs:
     outputs:
       tag: ${{ steps.ver.outputs.tag }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Compute next beta version
         id: ver
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          # Count existing tags as well as PyPI versions: an upload that is still running (or failed)
-          # is not on PyPI yet, and its number must not be reused.
-          TAGS=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/v1.0.0b" --jq '.[].ref')
-          export TAGS
-          NEXT=$(python - <<'PY'
-          import json, os, re, urllib.request
-          url = "https://pypi.org/pypi/flaui-uiautomation-wrapper/json"
-          nums = [int(n) for n in re.findall(r"^refs/tags/v1\.0\.0b(\d+)$", os.environ["TAGS"], re.M)]
-          try:
-              with urllib.request.urlopen(url, timeout=15) as resp:
-                  data = json.load(resp)
-              for ver in data.get("releases", {}):
-                  m = re.fullmatch(r"1\.0\.0b(\d+)", ver)
-                  if m:
-                      nums.append(int(m.group(1)))
-          except Exception:
-              # PyPI unreachable or package not found -> rely on the tags alone.
-              pass
-          print((max(nums) + 1) if nums else 1)
-          PY
-          )
-          echo "beta=1.0.0b${NEXT}" >> "$GITHUB_OUTPUT"
-          echo "tag=v1.0.0b${NEXT}" >> "$GITHUB_OUTPUT"
-          echo "Next beta: 1.0.0b${NEXT}"
+          BETA=$(python3 scripts/next_beta.py)
+          echo "beta=${BETA}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${BETA}" >> "$GITHUB_OUTPUT"
+          echo "Next beta: ${BETA}"
 
       - name: Publish beta pre-release with drafted notes
         uses: release-drafter/release-drafter@v6
@@ -75,6 +59,22 @@ jobs:
           publish: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # release-drafter drops the bN suffix from $RESOLVED_VERSION, so its links point at the stable
+      # version. Point them at this beta.
+      - name: Link the notes to this beta
+        continue-on-error: true # cosmetic: never block the upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BETA: ${{ steps.ver.outputs.beta }}
+        run: |
+          set -euo pipefail
+          SERIES="${BETA%b*}"
+          gh release view "v${BETA}" --repo "$GITHUB_REPOSITORY" --json body --jq .body > notes.md
+          sed -i -e "s|\.\.\.v${SERIES})|...v${BETA})|" \
+            -e "s|/flaui-uiautomation-wrapper/${SERIES}/|/flaui-uiautomation-wrapper/${BETA}/|" \
+            -e "s|==${SERIES}\`|==${BETA}\`|" notes.md
+          gh release edit "v${BETA}" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
 
   # Start the build and PyPI upload of the freshly-tagged beta. Runs only if cut-beta succeeded
   # (skipped automatically when ENABLE_BETA_RELEASES is not 'true', since cut-beta is then skipped).

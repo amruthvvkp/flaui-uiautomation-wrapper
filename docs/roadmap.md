@@ -23,7 +23,7 @@ of truth; this page is the human-friendly summary.
 | [Phase 6 — Logging/Tools/Enhancers](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/13) | Logging bridge, tools, Pythonic enhancers | ✅ Complete |
 | [Phase 0 — Stabilize](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/7) | Green CI, stable matrix, 95% core coverage gate | ✅ Complete |
 | [Phase 7 — Docs & Zensical](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/14) | v1 docs, per-framework guides, API reference | ✅ Complete |
-| [Phase 8 — Polish & v1.0](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15) | Release plumbing, beta soak, v1.0.0 | 🚧 In progress |
+| [Phase 8 — Polish & v1.0](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15) | Quality gates, release automation, v1.0.0 | 🚧 Release tasks |
 
 ## ✅ Completed
 
@@ -75,16 +75,16 @@ of truth; this page is the human-friendly summary.
 - [x] [Notepad tests on Windows 11 Store app (#89)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/89) — environment guard in place; full support moved to Post-v1
 - [x] Document upstream Windows/.NET limitations — [ComboBox/WinForms (#75)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/75), [Toggle on WinForms menus (#78)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/78), [UIA3 WinForms context menus (#79)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/79)
 
+### Phase 8 — Polish & v1.0 ([milestone](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15))
+- [x] [Polish and production readiness (#85)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85): code review fixes, benchmarks, integration suite, Python/Windows matrix, static analysis, packaging, MIT license
+- [x] C# parity gaps: Definitions enums, condition combinators, `FlaUI.Core.Debug`, capture settings and overlays, small Core gaps ([#157](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157), [#158](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158), [#159](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159), [#160](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160), [#161](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161)). See the [C# Parity Map](parity.md)
+- [x] Agent skills, Claude Code and Codex plugins, `llms.txt` ([Use with AI agents](ai-agents.md))
+- [x] Versioned docs and PyPI releases with provenance
+- [x] Release automation ([#57](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/57), [#65](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/65), [#66](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/66))
+
 ## 🚧 In progress
 
-### Phase 8 — Polish & v1.0 ([milestone](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15))
-- [ ] [Final polish & production readiness (#85)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85) — benchmarks, integration suite, Python/Windows matrix, static analysis and packaging done; code-review fixes and caching left
-- [ ] C# parity gaps: [Definitions enums (#157)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157), [condition combinators (#158)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158), [`FlaUI.Core.Debug` (#159)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159), [capture settings & overlays (#160)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160), [small Core gaps (#161)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161) — in review
-- [ ] [Bump bundled DLLs to FlaUI 5.1 (#162)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/162) — waits for the NuGet release
-- [x] [release-drafter on PR merge (#65)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/65)
-- [x] [Publish workflow: PR-on-release → master (#57)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/57)
-- [x] [Link PyPI version in release notes (#66)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/66)
-- [ ] [v1.0.0 official release (#84)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/84)
+- [ ] [v1.0.0 official release (#84)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/84): publishing and announcement tasks
 
 ## 💡 Post‑v1 — Ecosystem & Playwright-grade polish ([milestone](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/16))
 - [ ] [Playwright-style auto-waiting for element actions (#139)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/139)
@@ -96,6 +96,11 @@ of truth; this page is the human-friendly summary.
     - [ ] [MCP `control` profile — general desktop automation (#145)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/145)
     - [ ] [MCP `authoring` profile — explore, element maps, test generation (#146)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/146)
     - [ ] [Isolated MCP efficiency benchmark (#147)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/147)
+- [ ] [`ElementMap` base class for name maps (#180)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/180)
+- [ ] [Optional `windows-capture` backend (#179)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/179)
+- [ ] [Bump bundled DLLs to FlaUI 5.1 (#162)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/162), once it is on NuGet
+- [ ] Agent fast paths: typed snapshots from a cached subtree, PNG bytes from captures, faster cold start
+- [ ] [Windows 11 Notepad tests (#89)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/89) and [WinForms ComboBox (#75, upstream)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/75)
 - [ ] [`CustomNavigation` pattern (#121)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/121)
 - [ ] Async / `pytest-asyncio` ergonomics evaluation
 - [ ] Enhanced HTML/Allure reporting helpers

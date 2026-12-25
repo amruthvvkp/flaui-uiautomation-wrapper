@@ -4,6 +4,7 @@ The skills under ``plugins/flaui/skills`` are read by AI agents, so they must no
 
 - every fenced Python block must be copied verbatim from a runnable file under ``examples/``;
 - every dotted ``flaui.*`` path they mention must import;
+- the 1.x names in the upgrade guide's 0.x table must exist;
 - the Claude Code and Codex manifests must agree with each other and with ``pyproject.toml``.
 """
 
@@ -102,6 +103,23 @@ def test_skill_dotted_paths_resolve(skill: Path) -> None:
             break
         else:
             pytest.fail(f"{dotted} does not resolve")
+
+
+def test_upgrade_guide_names_exist() -> None:
+    """Every ``Class.member`` in the 1.x column of the 0.x table exists, so agents get real names."""
+    from flaui.core import application, automation_elements
+    from flaui.lib import collections
+    from flaui.lib.enums import UIAutomationTypes
+    from flaui.modules.automation import Automation
+
+    guide = (REPO_ROOT / "docs" / "upgrade-guide.md").read_text(encoding="utf-8")
+    table = guide.split("| 0.1.1 | 1.x |\n", 1)[1].split("\n\n", 1)[0]
+    replacements = " ".join(row.split(" | ", 1)[1] for row in table.splitlines()[1:])
+    names = set(re.findall(r"`(?:flaui\.[a-z_.]+\.)?([A-Z]\w+)\.([a-z]\w+)", replacements))
+    assert len(names) > 10
+    owners = {**vars(automation_elements), **vars(application), **vars(collections)}
+    owners["Automation"] = Automation(UIAutomationTypes.UIA3)
+    assert [f"{owner}.{member}" for owner, member in sorted(names) if not hasattr(owners[owner], member)] == []
 
 
 def test_manifests_agree() -> None:
