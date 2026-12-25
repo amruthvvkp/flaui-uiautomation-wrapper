@@ -30,19 +30,17 @@ uv add flaui-uiautomation-wrapper
 
 ### Trying a beta
 
-We publish `1.0.0bN` betas on the road to v1.0. Pre-releases are **not** installed by default — opt in explicitly:
+Every change merged to `master` is published as a beta. Pre-releases are **not** installed by default — opt in explicitly:
 
 ```
 pip install --pre --upgrade flaui-uiautomation-wrapper
-# or pin an exact beta for reproducibility
-pip install flaui-uiautomation-wrapper==1.0.0b1
 ```
 
 ```
 uv pip install --prerelease=allow flaui-uiautomation-wrapper
 ```
 
-See [Road to v1.0](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md>) for the beta-soak plan and how to give feedback.
+See [Releases](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#testing-a-beta-release>) for how to pin one and give feedback.
 
 ## Get Started
 
@@ -149,4 +147,4 @@ No lock-in to a single runner. Use FlaUI for Python with **pytest**, **unittest*
 - **[Advanced Concepts](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/index.md>)**: Master XPath, ConditionFactory, and Caching.
 - **[API Reference](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/index.md>)**: Explore the full method documentation for every control.
 - **[Troubleshooting](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/index.md>)**: Resolve common setup and finding issues.
-- **[Road to v1.0](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md>)**: See how the project gets to a stable `v1.0.0`, how to test betas, and how docs are versioned.
+- **[Releases](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md>)**: See how releases are made, how to test betas, and how docs are versioned.

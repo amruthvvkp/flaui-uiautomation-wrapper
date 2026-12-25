@@ -2,6 +2,22 @@
 
 Release notes are sourced live from [GitHub Releases](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases>) at documentation build time.
 
+## [v1.0.0b30](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b30>) — 2026-12-25 · pre-release
+
+## Changelog
+
+- chore(release): prepare for 1.0.0 and add an AI upgrade prompt @amruthvvkp (\#197)
+
+See details of [all code changes](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b29...v1.0.0b30>) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0b30/
+- 📚 **Docs:** https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+- ⬇️ **Install:** `pip install flaui-uiautomation-wrapper==1.0.0b30`
+
+---
+
 ## [v1.0.0b29](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b29>) — 2026-12-25 · pre-release
 
 ## Changelog

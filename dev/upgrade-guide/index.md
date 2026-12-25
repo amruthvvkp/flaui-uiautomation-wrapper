@@ -1,10 +1,76 @@
 # Upgrade guide
 
-This guide covers the two ways people arrive at **FlaUI for Python 1.x**:
+This guide covers the ways people arrive at **FlaUI for Python 1.x**:
 
 - **[Upgrading from 0.x](<#upgrading-from-0x>)**: you used the old 0.x release on PyPI, published several years ago.
 - **[Changes since the 1.0 betas](<#changes-since-the-10-betas>)**: renamed APIs, old to new.
 - **[Migrating from FlaUI C\#](<#migrating-from-flaui-c>)**: you have FlaUI tests or tools in C\# and want to move them, or write new ones, in Python.
+
+Have a whole suite to move? [Let an AI agent do it](<#upgrade-a-test-suite-with-an-ai-agent>) with a ready-made prompt.
+
+## Upgrade a test suite with an AI agent
+
+Claude Code, OpenAI Codex and similar coding agents can upgrade a whole suite for you. Open the agent in your test repository and paste this prompt. It covers both 0.x and the 1.0 betas, and has the agent show you its plan before it changes anything.
+
+Prompt for Claude Code, Codex or another coding agent
+
+```
+Upgrade this repository's UI automation from an older flaui-uiautomation-wrapper to 1.x.
+
+Read these first. They are the only source for API names; do not guess names or port them from C#:
+- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/index.md (old to new names)
+- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt (index of the docs; fetch the pages you need)
+If the FlaUI skills are installed, use them too.
+
+Step 1: inspect, change nothing.
+- Work out the old version from the requirements or lock files and the imports.
+  `flaui.wrappers` or `UIAutomation(...)` means 0.x: use "Upgrading from 0.x".
+  `flaui.modules.automation` means a 1.0 beta: use "Changes since the 1.0 betas".
+- List every file that uses flaui, the test framework, how the app is launched, and how the tests are run.
+- Check that Python is 3.11 to 3.15, 64-bit. If not, stop and tell me.
+- Show me the list and your plan, then wait for my OK.
+
+Step 2: upgrade.
+- Work on a new git branch. Do not commit or push unless I ask.
+- Change the requirement to flaui-uiautomation-wrapper>=1.0,<2 (>=1.0.0b29,<2 if 1.0 is not on PyPI yet).
+  Install it in a virtual environment.
+- Call setup_pythonnet_bridge() once, before any other flaui import. With pytest, put it at the top of conftest.py
+  and stop import sorters from moving it.
+- Fix shared code first (fixtures, base classes, page objects), then the tests, a few files at a time.
+- Read each call before changing it. Names such as .value, .select and .application also exist outside flaui, so do
+  not use blind search and replace.
+
+Step 3: keep the tests honest.
+- Keep each test's purpose and assertions. Do not delete, skip, loosen or add retries to a test to make it pass.
+- 0.x read properties once, when the element was found. 1.x reads them live. If a test compares before and after,
+  save the "before" value in a variable first. If an assertion only holds because 0.x values went stale, leave it
+  and ask me what the test should check.
+- A missing element raises ElementNotFound in 1.x. Replace checks for None with that exception.
+- Compare states with enums such as ToggleState.On, not with strings or numbers.
+
+Step 4: check.
+- After each group of files, run the tests that do not touch the screen, and at least import and collect the rest
+  (pytest --collect-only).
+- UI tests take over the mouse and keyboard. Ask me before running them, and run them one at a time, not in parallel.
+- When a test fails, find the cause before editing. If it looks like a real bug in the application, report it and
+  leave the test as it is.
+- "Windows fatal exception" stack traces from a passing test are noise from pytest's faulthandler. Run pytest with
+  -p no:faulthandler.
+- Search again for leftover old names: flaui.wrappers, UIAutomation(, FlaUI. imports, cast_type_converter,
+  AutomationElementExtensions, get_toogle_state, get_is_checked, get_is_toggled, .element, ByAutomationId and other
+  PascalCase calls.
+
+Finish with a short report: files changed, tests passed, failed and not run, anything whose behaviour changed, and
+anything you were unsure about.
+```
+
+For better results, install the [FlaUI agent skills](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/ai-agents/index.md>) first. They teach the agent how to find elements and write tests with 1.x. If the agent cannot open web pages, download [`llms-full.txt`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt>) into the repository and tell it to read that file instead.
+
+> [!WARNING]
+>
+> **Review the result like any other change**
+>
+> Commit your work before you start, so the diff shows only the upgrade. Check that no assertion was weakened, then run the full suite on a machine where nobody is using the mouse.
 
 ## Upgrading from 0.x
 
@@ -47,7 +113,7 @@ pip install --upgrade flaui-uiautomation-wrapper
 pip install --pre --upgrade flaui-uiautomation-wrapper
 ```
 
-While 1.0 is in beta, use the pre-release channel — see [Road to v1.0](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#testing-a-beta-release>).
+Betas carry changes that are not in a stable release yet — see [Testing a beta release](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#testing-a-beta-release>).
 
 ### The new canonical workflow
 
@@ -73,12 +139,49 @@ New in 1.x and worth adopting:
 - **Typed results** — properties return enums (e.g. `ToggleState.On`) and wrapped geometry types, not bare strings/ints. Assert against enums, not strings.
 - **Condition factory & XPath** — flexible search via `ConditionFactory` or `find_*_by_x_path`.
 
+### 0.x names and their 1.x replacements
+
+These are the names in 0.1.1, the last 0.x release. Element classes and most methods kept their names.
+
+| 0.1.1 | 1.x |
+| --- | --- |
+| `flaui.wrappers.ui_automation.UIAutomation(...)` | `flaui.modules.automation.Automation(...)` |
+| `UIAutomation.automation` (raw C\# object) | `Automation.automation_base`, or `Automation.cs_automation` for the raw C\# object |
+| `flaui.wrappers.core.applicaiton.Application` | `flaui.core.application.Application`, or the ready-made `automation.application` |
+| `app = app.launch(...)`, `app = app.attach(...)` | `automation.application.launch(...)`; it updates and returns the same object |
+| `UIAutomation.automation.Dispose()` | `automation.automation_base.dispose()`, or use `with Automation(...)` |
+| `UIAutomation.main_window` | Keep the result of `Application.get_main_window` yourself |
+| `app.get_main_window()`, `app.application.GetMainWindow(...)`, `app.get_all_top_level_windows()` | Pass the automation: `app.get_main_window(automation)` |
+| `wait_while_busy(time_out=...)`, `wait_while_main_handle_is_missing(time_out=...)` | `timeout=...` |
+| `launch_store_app(app_user_model_ltd=...)` | `app_user_model_id=...` |
+| `flaui.wrappers.core.automation_elements` | `flaui.core.automation_elements` |
+| `AutomationElement(element)`, `Button(element)`, `element.element` | `AutomationElement(raw_element=...)`, `element.as_button()`, `element.raw_element` |
+| `AutomationElementExtensions.as_check_box(element)` and the other `as_*` helpers | Methods on the element: `AutomationElement.as_check_box` |
+| Raw C\# calls on `element.element`, such as `.Toggle()` or `.Patterns` | The snake\_case member on the element: `.toggle()`, `.patterns` |
+| `from FlaUI.Core.Definitions import ToggleState` | `from flaui.core.definitions import ToggleState` |
+| `cf.ByAutomationId(...)`, `cf.ByName(...)` on the raw C\# factory | `cf.by_automation_id(...)`, `cf.by_name(...)` |
+| `CheckBox.get_toogle_state()` | `CheckBox.toggle_state`, a `ToggleState` |
+| `CheckBox.get_is_checked()` | `CheckBox.is_checked` |
+| `CheckBox.get_is_toggled()`, `CheckBox.is_toggled` | `CheckBox.is_toggled()`, now a method |
+| `CheckBox.set_toogle_state()`, `set_is_checked()`, `set_is_toggled()` | `CheckBox.toggle()`, or assign to `CheckBox.toggle_state` |
+| `Slider.get_large_increase_button()`, `get_large_decrease_button()` | `Slider.large_increase_button()`, `Slider.large_decrease_button()` |
+| `Spinner.get_increase_button()`, `get_decrease_button()` | `Spinner.increase_button()`, `Spinner.decrease_button()` |
+| `MenuItems(menu.items).this("File")` | `Menu.get_item_by_name("File")` |
+| `is_property_supported_direct(property=...)` | `property_id=...` |
+| `Calendar.select_date(date=...)`, `add_to_selection(date=...)` | `value=...` |
+| `flaui.lib.cast_type_converter.TypeConverter.cast_to_py_list`, `cast_to_py_dict` | `flaui.lib.collections.TypeCast.py_list`, `flaui.lib.collections.TypeCast.py_dict` |
+
+Two behaviours also changed:
+
+- **Properties are live.** 0.1.1 read `name`, `is_enabled`, `toggle_state` and the rest once, when it created the element. 1.x asks Windows every time. To compare before and after, store the first value in a variable.
+- **A missing element raises `ElementNotFound`** from `flaui.lib.exceptions`.
+
 ### Migration checklist
 
 - [ ] Move to Python 3.11+.
 - [ ] Add `setup_pythonnet_bridge()` as the first import-time call.
 - [ ] Replace old entry points with `flaui.modules.automation.Automation`.
-- [ ] Convert any PascalCase calls to **snake\_case** (`Click()` → `click()`).
+- [ ] Replace the [old names](<#0x-names-and-their-1x-replacements>), and PascalCase calls on raw C\# objects.
 - [ ] Update assertions to compare against **enums** and wrapped types.
 - [ ] Catch the new [Python exceptions](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/exceptions/index.md>) instead of raw .NET errors.
 - [ ] Re-run against [Basics](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/basics/index.md>) to confirm the flow.
@@ -225,4 +328,4 @@ Anything not yet wrapped is still reachable. Every Python element exposes the un
 
 ## Need the old docs?
 
-Once documentation [versioning](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#documentation-versioning>) is live, pick the matching version from the selector in the header. The **`stable`** alias always points at the latest released version; **`latest`** tracks `master`.
+Pick the matching version from the selector in the header ([how docs are versioned](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#documentation-versioning>)). The **`stable`** alias always points at the latest released version; **`latest`** tracks `master`.

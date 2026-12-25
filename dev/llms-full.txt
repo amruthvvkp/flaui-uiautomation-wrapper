@@ -54,15 +54,13 @@ drivers to install.
 
 ### Trying a beta
 
-We publish `1.0.0bN` betas on the road to v1.0. Pre-releases are **not** installed by default —
+Every change merged to `master` is published as a beta. Pre-releases are **not** installed by default —
 opt in explicitly:
 
 === "pip"
 
     ```bash
     pip install --pre --upgrade flaui-uiautomation-wrapper
-    # or pin an exact beta for reproducibility
-    pip install flaui-uiautomation-wrapper==1.0.0b1
     ```
 
 === "uv"
@@ -71,7 +69,7 @@ opt in explicitly:
     uv pip install --prerelease=allow flaui-uiautomation-wrapper
     ```
 
-See [Road to v1.0](release-plan.md) for the beta-soak plan and how to give feedback.
+See [Releases](release-plan.md#testing-a-beta-release) for how to pin one and give feedback.
 
 ## Get Started
 
@@ -205,7 +203,7 @@ No lock-in to a single runner. Use FlaUI for Python with **pytest**, **unittest*
 - **[Advanced Concepts](advanced.md)**: Master XPath, ConditionFactory, and Caching.
 - **[API Reference](api/index.md)**: Explore the full method documentation for every control.
 - **[Troubleshooting](troubleshooting.md)**: Resolve common setup and finding issues.
-- **[Road to v1.0](release-plan.md)**: See how the project gets to a stable `v1.0.0`, how to test betas, and how docs are versioned.
+- **[Releases](release-plan.md)**: See how releases are made, how to test betas, and how docs are versioned.
 
 
 ---
@@ -3265,6 +3263,11 @@ disk:
   `plugins/flaui/skills/flaui-setup` (and the others) from the repository
   `amruthvvkp/flaui-uiautomation-wrapper`, ref `master`.
 
+## Upgrade an existing suite
+
+The upgrade guide has a [prompt for Claude Code, Codex and other agents](upgrade-guide.md#upgrade-a-test-suite-with-an-ai-agent)
+that moves a whole test suite from 0.x or a 1.0 beta to 1.x.
+
 ## llms.txt
 
 The docs site publishes the [llms.txt](https://llmstxt.org/) files at its root:
@@ -3550,6 +3553,9 @@ for each one, and that printing can crash Python. Turn the plugin off:
 [tool.pytest.ini_options]
 addopts = "-p no:faulthandler"
 ```
+
+The same option hides `Windows fatal exception` traces with other codes, such as `0x80040155`, that appear while
+tests still pass. Those are errors Windows raised and handled itself.
 
 You lose the Python stack trace for real native crashes. Remove the option while you debug one.
 
@@ -14726,7 +14732,7 @@ of truth; this page is the human-friendly summary.
 | [Phase 6 — Logging/Tools/Enhancers](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/13) | Logging bridge, tools, Pythonic enhancers | ✅ Complete |
 | [Phase 0 — Stabilize](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/7) | Green CI, stable matrix, 95% core coverage gate | ✅ Complete |
 | [Phase 7 — Docs & Zensical](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/14) | v1 docs, per-framework guides, API reference | ✅ Complete |
-| [Phase 8 — Polish & v1.0](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15) | Release plumbing, beta soak, v1.0.0 | 🚧 In progress |
+| [Phase 8 — Polish & v1.0](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15) | Quality gates, release automation, v1.0.0 | 🚧 Release tasks |
 
 ## ✅ Completed
 
@@ -14778,16 +14784,16 @@ of truth; this page is the human-friendly summary.
 - [x] [Notepad tests on Windows 11 Store app (#89)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/89) — environment guard in place; full support moved to Post-v1
 - [x] Document upstream Windows/.NET limitations — [ComboBox/WinForms (#75)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/75), [Toggle on WinForms menus (#78)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/78), [UIA3 WinForms context menus (#79)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/79)
 
+### Phase 8 — Polish & v1.0 ([milestone](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15))
+- [x] [Polish and production readiness (#85)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85): code review fixes, benchmarks, integration suite, Python/Windows matrix, static analysis, packaging, MIT license
+- [x] C# parity gaps: Definitions enums, condition combinators, `FlaUI.Core.Debug`, capture settings and overlays, small Core gaps ([#157](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157), [#158](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158), [#159](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159), [#160](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160), [#161](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161)). See the [C# Parity Map](parity.md)
+- [x] Agent skills, Claude Code and Codex plugins, `llms.txt` ([Use with AI agents](ai-agents.md))
+- [x] Versioned docs and PyPI releases with provenance
+- [x] Release automation ([#57](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/57), [#65](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/65), [#66](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/66))
+
 ## 🚧 In progress
 
-### Phase 8 — Polish & v1.0 ([milestone](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15))
-- [ ] [Final polish & production readiness (#85)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85) — benchmarks, integration suite, Python/Windows matrix, static analysis and packaging done; code-review fixes and caching left
-- [ ] C# parity gaps: [Definitions enums (#157)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157), [condition combinators (#158)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158), [`FlaUI.Core.Debug` (#159)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159), [capture settings & overlays (#160)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160), [small Core gaps (#161)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161) — in review
-- [ ] [Bump bundled DLLs to FlaUI 5.1 (#162)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/162) — waits for the NuGet release
-- [x] [release-drafter on PR merge (#65)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/65)
-- [x] [Publish workflow: PR-on-release → master (#57)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/57)
-- [x] [Link PyPI version in release notes (#66)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/66)
-- [ ] [v1.0.0 official release (#84)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/84)
+- [ ] [v1.0.0 official release (#84)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/84): publishing and announcement tasks
 
 ## 💡 Post‑v1 — Ecosystem & Playwright-grade polish ([milestone](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/16))
 - [ ] [Playwright-style auto-waiting for element actions (#139)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/139)
@@ -14799,6 +14805,11 @@ of truth; this page is the human-friendly summary.
     - [ ] [MCP `control` profile — general desktop automation (#145)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/145)
     - [ ] [MCP `authoring` profile — explore, element maps, test generation (#146)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/146)
     - [ ] [Isolated MCP efficiency benchmark (#147)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/147)
+- [ ] [`ElementMap` base class for name maps (#180)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/180)
+- [ ] [Optional `windows-capture` backend (#179)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/179)
+- [ ] [Bump bundled DLLs to FlaUI 5.1 (#162)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/162), once it is on NuGet
+- [ ] Agent fast paths: typed snapshots from a cached subtree, PNG bytes from captures, faster cold start
+- [ ] [Windows 11 Notepad tests (#89)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/89) and [WinForms ComboBox (#75, upstream)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/75)
 - [ ] [`CustomNavigation` pattern (#121)](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/121)
 - [ ] Async / `pytest-asyncio` ergonomics evaluation
 - [ ] Enhanced HTML/Allure reporting helpers
@@ -15511,43 +15522,22 @@ your `Automation` object and `automation_base` is `automation.automation_base`.
 
 ---
 
-<!-- Page: Project / Road to v1.0 | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/release-plan/ -->
+<!-- Page: Project / Releases | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/release-plan/ -->
 
-# Road to v1.0
+# Releases
 
-This page explains how FlaUI for Python gets from where it is today to a **stable `v1.0.0`** on
-PyPI, how you can help by testing **beta releases**, and how the documentation is **versioned** so
-the docs you read always match the package you installed.
+This page explains how FlaUI for Python is released, how to try a **beta**, and how the documentation
+is **versioned** so the docs you read match the package you installed. For what is done and what comes
+next, see the [Roadmap](roadmap.md).
 
-For the feature-level checklist see the [Roadmap](roadmap.md); this page is about *releasing*.
+| Channel | How to install | What you get |
+|---------|----------------|--------------|
+| **Stable** (`X.Y.Z`) | `pip install flaui-uiautomation-wrapper` | Reviewed releases, published by hand |
+| **Beta** (`X.Y.ZbN`) | add `--pre` | Every change merged to `master`, published automatically |
 
-## Why a fresh 1.0
-
-The last published release on PyPI is several years old and was a **thin, experimental layer**. The
-current codebase is effectively a ground-up rewrite: Pydantic-backed models, a 1:1 FlaUI surface
-(elements, patterns, events, capturing), UIA2/UIA3 facades, and a typed, Pythonic API. Because of
-that, **0.x and 1.x are not API-compatible** — see the [Upgrade guide](upgrade-guide.md) before
-migrating.
-
-## Release stages
-
-```mermaid
-graph LR
-  A[Complete Phase 0 + Phase 6] --> B[Beta releases on PyPI]
-  B --> C[Community soak & feedback]
-  C --> D[Stable v1.0.0]
-  D --> E[stable docs alias]
-```
-
-1. **Finish the intended scope** — close out [Phase 0 — Stabilize](roadmap.md#in-progress) (green
-   CI + coverage gate) and the [Phase 6 enhancers](roadmap.md#in-progress) (context managers,
-   collections, `expect()`, `py.typed` + `ty`).
-2. **Publish betas to PyPI** — cut `1.0.0bN` pre-releases so users can try the new API on real
-   apps without it becoming the default `pip install`.
-3. **Soak & gather feedback** — triage issues against the [v1.0 milestones](roadmap.md#status-at-a-glance);
-   iterate on betas as needed.
-4. **Promote to stable `v1.0.0`** — once the betas are clean, publish the stable release and make
-   `stable` the default documentation version.
+!!! note "Coming from 0.x?"
+    1.0 is a ground-up rewrite, so **0.x and 1.x are not API-compatible**. See the
+    [Upgrade guide](upgrade-guide.md) before migrating.
 
 ## Testing a beta release
 
@@ -15565,15 +15555,11 @@ Pre-releases are **not** installed by default. Opt in explicitly:
     pip install --pre --upgrade flaui-uiautomation-wrapper
     ```
 
-Pin an exact beta when you want reproducibility:
-
-```bash
-pip install flaui-uiautomation-wrapper==1.0.0b1
-```
+Pin an exact beta when you want reproducibility, for example `flaui-uiautomation-wrapper==1.0.0b29`.
 
 Please report anything surprising on the
-[issue tracker](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues) — beta feedback is
-the whole point of this stage.
+[issue tracker](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues) — that
+is what betas are for.
 
 ## How releases are automated
 
@@ -15589,11 +15575,16 @@ package at a tag and uploads it); `publish-testpypi.yml` handles pull-request de
 
 | Event | What happens | Where |
 |-------|--------------|-------|
-| **Pull request** | A dev build `1.0.0.dev<run_id>` is published to **TestPyPI** so reviewers can install the candidate. | `.github/workflows/publish-testpypi.yml` |
-| **Merge to `master`** | The `release-beta` workflow mints the next `1.0.0bN`, publishes a GitHub **pre-release** with notes drafted by [release-drafter](https://github.com/release-drafter/release-drafter), pushes tag `v1.0.0bN`, then starts `publish-pypi.yml` to build and upload to **PyPI**. PyPI auto-classifies it as a pre-release (only `--pre` installs it). | `release-beta.yml` → `publish-pypi.yml` |
-| **Stable release (manual)** | You run the **Draft stable release** workflow (Actions → Run workflow → type the version, e.g. `1.0.0`). It creates a **draft** release — *no tag yet*. You review and click **Publish**, which creates tag `v1.0.0` and emits a `release: published` event. | `.github/workflows/release-stable.yml` |
+| **Pull request** | A dev build `X.Y.Z.dev<run_id>` is published to **TestPyPI** so reviewers can install the candidate. | `.github/workflows/publish-testpypi.yml` |
+| **Merge to `master`** | The `release-beta` workflow mints the next `X.Y.ZbN`, publishes a GitHub **pre-release** with notes drafted by [release-drafter](https://github.com/release-drafter/release-drafter), pushes tag `vX.Y.ZbN`, then starts `publish-pypi.yml` to build and upload to **PyPI**. PyPI auto-classifies it as a pre-release (only `--pre` installs it). | `release-beta.yml` → `publish-pypi.yml` |
+| **Stable release (manual)** | You run the **Draft stable release** workflow (Actions → Run workflow → type the version, e.g. `1.0.1`). It creates a **draft** release — *no tag yet*. You review and click **Publish**, which creates the tag and emits a `release: published` event. | `.github/workflows/release-stable.yml` |
 | **Publishing the stable draft** | The `release: published` event runs `publish-pypi.yml`, which ships the **stable** release to PyPI. | `release-stable.yml` → `publish-pypi.yml` |
 | **Manual backfill** | Run `publish-pypi.yml` directly (Actions → Run workflow → enter an existing tag, e.g. `v1.0.0b1`) to build and publish a tag that was created on GitHub but never reached PyPI. | `.github/workflows/publish-pypi.yml` |
+
+`scripts/next_beta.py` picks the beta version. Betas lead up to the version in `pyproject.toml`; once that
+is released they move on to the next patch version (`1.0.0`, then `1.0.1b1`), so a beta is always newer
+than the latest stable release. To start another series, raise the version in `pyproject.toml` and in both
+plugin manifests under `plugins/flaui/`.
 
 Betas are minted and published automatically on merge; the **stable** release is the one human
 checkpoint — nothing stable reaches PyPI until you publish the reviewed draft from GitHub Releases.
@@ -15651,8 +15642,8 @@ Versions are published as subdirectories of the site, with two moving aliases:
 | `latest` | docs built from `master` (in-development, version `dev`) | `…/latest/` |
 | `stable` | the most recent stable release (version `MAJOR.MINOR`) | `…/stable/` |
 
-Until the first stable release ships, **`latest` is the default** landing version. The first
-stable release sets `stable` as the default so first-time visitors see released docs.
+The first stable release makes `stable` the landing version, so first-time visitors see released docs.
+Until then the site opens on `latest`.
 
 ### Maintainer workflow
 
@@ -15672,9 +15663,9 @@ uv run zensical build -f zensical.toml
 mike deploy --push --update-aliases dev latest
 
 # On a release, deploy the version and move the `stable` alias
-mike deploy --push --update-aliases 1.0.0 stable
+mike deploy --push --update-aliases 1.0 stable
 
-# At v1.0.0, make `stable` the landing version
+# At the first stable release, make `stable` the landing version
 mike set-default --push stable
 ```
 
@@ -15716,6 +15707,21 @@ files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
 # Changelog
 
 Release notes are sourced live from [GitHub Releases](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases) at documentation build time.
+
+## [v1.0.0b30](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b30) — 2026-12-25 · pre-release
+
+## Changelog
+- chore(release): prepare for 1.0.0 and add an AI upgrade prompt @amruthvvkp (#197)
+
+See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b29...v1.0.0b30) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0b30/
+- 📚 **Docs:** https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+- ⬇️ **Install:** `pip install flaui-uiautomation-wrapper==1.0.0b30`
+
+---
 
 ## [v1.0.0b29](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b29) — 2026-12-25 · pre-release
 
@@ -16273,13 +16279,80 @@ See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomati
 
 # Upgrade guide
 
-This guide covers the two ways people arrive at **FlaUI for Python 1.x**:
+This guide covers the ways people arrive at **FlaUI for Python 1.x**:
 
 - **[Upgrading from 0.x](#upgrading-from-0x)**: you used the old 0.x release on PyPI, published
   several years ago.
 - **[Changes since the 1.0 betas](#changes-since-the-10-betas)**: renamed APIs, old to new.
 - **[Migrating from FlaUI C#](#migrating-from-flaui-c)**: you have FlaUI tests or tools in C# and
   want to move them, or write new ones, in Python.
+
+Have a whole suite to move? [Let an AI agent do it](#upgrade-a-test-suite-with-an-ai-agent) with a
+ready-made prompt.
+
+## Upgrade a test suite with an AI agent
+
+Claude Code, OpenAI Codex and similar coding agents can upgrade a whole suite for you. Open the agent in
+your test repository and paste this prompt. It covers both 0.x and the 1.0 betas, and has the agent show you
+its plan before it changes anything.
+
+```text title="Prompt for Claude Code, Codex or another coding agent"
+Upgrade this repository's UI automation from an older flaui-uiautomation-wrapper to 1.x.
+
+Read these first. They are the only source for API names; do not guess names or port them from C#:
+- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/index.md (old to new names)
+- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt (index of the docs; fetch the pages you need)
+If the FlaUI skills are installed, use them too.
+
+Step 1: inspect, change nothing.
+- Work out the old version from the requirements or lock files and the imports.
+  `flaui.wrappers` or `UIAutomation(...)` means 0.x: use "Upgrading from 0.x".
+  `flaui.modules.automation` means a 1.0 beta: use "Changes since the 1.0 betas".
+- List every file that uses flaui, the test framework, how the app is launched, and how the tests are run.
+- Check that Python is 3.11 to 3.15, 64-bit. If not, stop and tell me.
+- Show me the list and your plan, then wait for my OK.
+
+Step 2: upgrade.
+- Work on a new git branch. Do not commit or push unless I ask.
+- Change the requirement to flaui-uiautomation-wrapper>=1.0,<2 (>=1.0.0b29,<2 if 1.0 is not on PyPI yet).
+  Install it in a virtual environment.
+- Call setup_pythonnet_bridge() once, before any other flaui import. With pytest, put it at the top of conftest.py
+  and stop import sorters from moving it.
+- Fix shared code first (fixtures, base classes, page objects), then the tests, a few files at a time.
+- Read each call before changing it. Names such as .value, .select and .application also exist outside flaui, so do
+  not use blind search and replace.
+
+Step 3: keep the tests honest.
+- Keep each test's purpose and assertions. Do not delete, skip, loosen or add retries to a test to make it pass.
+- 0.x read properties once, when the element was found. 1.x reads them live. If a test compares before and after,
+  save the "before" value in a variable first. If an assertion only holds because 0.x values went stale, leave it
+  and ask me what the test should check.
+- A missing element raises ElementNotFound in 1.x. Replace checks for None with that exception.
+- Compare states with enums such as ToggleState.On, not with strings or numbers.
+
+Step 4: check.
+- After each group of files, run the tests that do not touch the screen, and at least import and collect the rest
+  (pytest --collect-only).
+- UI tests take over the mouse and keyboard. Ask me before running them, and run them one at a time, not in parallel.
+- When a test fails, find the cause before editing. If it looks like a real bug in the application, report it and
+  leave the test as it is.
+- "Windows fatal exception" stack traces from a passing test are noise from pytest's faulthandler. Run pytest with
+  -p no:faulthandler.
+- Search again for leftover old names: flaui.wrappers, UIAutomation(, FlaUI. imports, cast_type_converter,
+  AutomationElementExtensions, get_toogle_state, get_is_checked, get_is_toggled, .element, ByAutomationId and other
+  PascalCase calls.
+
+Finish with a short report: files changed, tests passed, failed and not run, anything whose behaviour changed, and
+anything you were unsure about.
+```
+
+For better results, install the [FlaUI agent skills](ai-agents.md) first. They teach the agent how to find
+elements and write tests with 1.x. If the agent cannot open web pages, download
+[`llms-full.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt) into the repository and tell it to read that file instead.
+
+!!! warning "Review the result like any other change"
+    Commit your work before you start, so the diff shows only the upgrade. Check that no assertion was
+    weakened, then run the full suite on a machine where nobody is using the mouse.
 
 ## Upgrading from 0.x
 
@@ -16326,7 +16399,7 @@ This guide covers the two ways people arrive at **FlaUI for Python 1.x**:
     pip install --pre --upgrade flaui-uiautomation-wrapper
     ```
 
-While 1.0 is in beta, use the pre-release channel — see [Road to v1.0](release-plan.md#testing-a-beta-release).
+Betas carry changes that are not in a stable release yet — see [Testing a beta release](release-plan.md#testing-a-beta-release).
 
 ### The new canonical workflow
 
@@ -16355,12 +16428,50 @@ New in 1.x and worth adopting:
   not bare strings/ints. Assert against enums, not strings.
 - **Condition factory & XPath** — flexible search via `ConditionFactory` or `find_*_by_x_path`.
 
+### 0.x names and their 1.x replacements
+
+These are the names in 0.1.1, the last 0.x release. Element classes and most methods kept their names.
+
+| 0.1.1 | 1.x |
+|-------|-----|
+| `flaui.wrappers.ui_automation.UIAutomation(...)` | `flaui.modules.automation.Automation(...)` |
+| `UIAutomation.automation` (raw C# object) | `Automation.automation_base`, or `Automation.cs_automation` for the raw C# object |
+| `flaui.wrappers.core.applicaiton.Application` | `flaui.core.application.Application`, or the ready-made `automation.application` |
+| `app = app.launch(...)`, `app = app.attach(...)` | `automation.application.launch(...)`; it updates and returns the same object |
+| `UIAutomation.automation.Dispose()` | `automation.automation_base.dispose()`, or use `with Automation(...)` |
+| `UIAutomation.main_window` | Keep the result of `Application.get_main_window` yourself |
+| `app.get_main_window()`, `app.application.GetMainWindow(...)`, `app.get_all_top_level_windows()` | Pass the automation: `app.get_main_window(automation)` |
+| `wait_while_busy(time_out=...)`, `wait_while_main_handle_is_missing(time_out=...)` | `timeout=...` |
+| `launch_store_app(app_user_model_ltd=...)` | `app_user_model_id=...` |
+| `flaui.wrappers.core.automation_elements` | `flaui.core.automation_elements` |
+| `AutomationElement(element)`, `Button(element)`, `element.element` | `AutomationElement(raw_element=...)`, `element.as_button()`, `element.raw_element` |
+| `AutomationElementExtensions.as_check_box(element)` and the other `as_*` helpers | Methods on the element: `AutomationElement.as_check_box` |
+| Raw C# calls on `element.element`, such as `.Toggle()` or `.Patterns` | The snake_case member on the element: `.toggle()`, `.patterns` |
+| `from FlaUI.Core.Definitions import ToggleState` | `from flaui.core.definitions import ToggleState` |
+| `cf.ByAutomationId(...)`, `cf.ByName(...)` on the raw C# factory | `cf.by_automation_id(...)`, `cf.by_name(...)` |
+| `CheckBox.get_toogle_state()` | `CheckBox.toggle_state`, a `ToggleState` |
+| `CheckBox.get_is_checked()` | `CheckBox.is_checked` |
+| `CheckBox.get_is_toggled()`, `CheckBox.is_toggled` | `CheckBox.is_toggled()`, now a method |
+| `CheckBox.set_toogle_state()`, `set_is_checked()`, `set_is_toggled()` | `CheckBox.toggle()`, or assign to `CheckBox.toggle_state` |
+| `Slider.get_large_increase_button()`, `get_large_decrease_button()` | `Slider.large_increase_button()`, `Slider.large_decrease_button()` |
+| `Spinner.get_increase_button()`, `get_decrease_button()` | `Spinner.increase_button()`, `Spinner.decrease_button()` |
+| `MenuItems(menu.items).this("File")` | `Menu.get_item_by_name("File")` |
+| `is_property_supported_direct(property=...)` | `property_id=...` |
+| `Calendar.select_date(date=...)`, `add_to_selection(date=...)` | `value=...` |
+| `flaui.lib.cast_type_converter.TypeConverter.cast_to_py_list`, `cast_to_py_dict` | `flaui.lib.collections.TypeCast.py_list`, `flaui.lib.collections.TypeCast.py_dict` |
+
+Two behaviours also changed:
+
+- **Properties are live.** 0.1.1 read `name`, `is_enabled`, `toggle_state` and the rest once, when it created
+  the element. 1.x asks Windows every time. To compare before and after, store the first value in a variable.
+- **A missing element raises `ElementNotFound`** from `flaui.lib.exceptions`.
+
 ### Migration checklist
 
 - [ ] Move to Python 3.11+.
 - [ ] Add `setup_pythonnet_bridge()` as the first import-time call.
 - [ ] Replace old entry points with `flaui.modules.automation.Automation`.
-- [ ] Convert any PascalCase calls to **snake_case** (`Click()` → `click()`).
+- [ ] Replace the [old names](#0x-names-and-their-1x-replacements), and PascalCase calls on raw C# objects.
 - [ ] Update assertions to compare against **enums** and wrapped types.
 - [ ] Catch the new [Python exceptions](api/exceptions.md) instead of raw .NET errors.
 - [ ] Re-run against [Basics](basics.md) to confirm the flow.
@@ -16537,8 +16648,8 @@ closed.
 
 ## Need the old docs?
 
-Once documentation [versioning](release-plan.md#documentation-versioning) is live, pick the matching
-version from the selector in the header. The **`stable`** alias always points at the latest
+Pick the matching version from the selector in the header
+([how docs are versioned](release-plan.md#documentation-versioning)). The **`stable`** alias always points at the latest
 released version; **`latest`** tracks `master`.
 
 
@@ -17640,7 +17751,7 @@ investigation as a genuine wrapper bug; **Env** = environment guard.
 > hardened (retry/wait) and CI-scoped where needed. Suspected wrapper issues stay `xfail` with a
 > `bug` marker until a fix is verified against the full UIA2/UIA3 × WinForms/WPF matrix. The #88
 > coverage gate is enforced on the full suite (AppVeyor PR/master) — see
-> [Road to v1.0](release-plan.md).
+> [Releases](release-plan.md).
 
 ### Marker taxonomy (which marker to use)
 
