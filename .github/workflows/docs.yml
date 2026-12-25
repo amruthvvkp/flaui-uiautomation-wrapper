@@ -1,7 +1,7 @@
 name: Documentation
 
 # Builds the Zensical docs site and publishes it, versioned, to the `gh-pages` branch with mike
-# (Zensical's fork): https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+# (Zensical's fork): https://pyflaui.dev/
 #
 # | Trigger                                  | Version        | Alias    | Default?                      |
 # |------------------------------------------|----------------|----------|-------------------------------|
@@ -19,7 +19,8 @@ name: Documentation
 #
 # Only this workflow publishes the docs; the Azure `deploy_docs` stage no longer exists.
 # mike only rewrites version directories, `versions.json` and the root `index.html` redirect, so
-# other root files (`llms.txt`, `404.html`, a future `CNAME`) survive deploys. `CNAME` needs no handling here.
+# other root files (`llms.txt`, `404.html`, `CNAME`) survive deploys. `CNAME` holds the custom
+# domain, pyflaui.dev; it is set in Settings -> Pages and only lives on `gh-pages`.
 
 on:
   push:
@@ -125,7 +126,7 @@ jobs:
           uv run python scripts/extract_versions.py
           uv run python scripts/build_changelog.py
           uv run --group docs python scripts/build_llms_txt.py \
-            --base-url "https://amruthvvkp.github.io/flaui-uiautomation-wrapper/${DOCS_PATH}/"
+            --base-url "https://pyflaui.dev/${DOCS_PATH}/"
           uv run zensical build --strict -f zensical.toml
 
       - name: Configure git identity

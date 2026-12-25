@@ -130,4 +130,4 @@ Also available: `While`, `WhileNot`, `WhileTrue`, `WhileNull`, `WhileNotNull`, `
 Read AutomationIds, names and control types with FlaUInspect or Accessibility Insights for Windows
 before writing locators. Do not guess them.
 
-One recipe per control: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/element-cookbook/
+One recipe per control: https://pyflaui.dev/latest/examples/element-cookbook/

@@ -88,5 +88,5 @@ FlaUI timeouts are in **milliseconds**, as in C#: `Retry.*(timeout=...)`,
 
 - Finding and driving controls: the `flaui-find-and-act` skill.
 - Writing tests: the `flaui-write-tests` skill.
-- Guide: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/basics/
+- Guide: https://pyflaui.dev/latest/basics/
 - Runnable script: `examples/scripts/quickstart.py` in the repository.

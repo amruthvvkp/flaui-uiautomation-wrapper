@@ -21,8 +21,8 @@ its plan before it changes anything.
 Upgrade this repository's UI automation from an older flaui-uiautomation-wrapper to 1.x.
 
 Read these first. They are the only source for API names; do not guess names or port them from C#:
-- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/index.md (old to new names)
-- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt (index of the docs; fetch the pages you need)
+- https://pyflaui.dev/latest/upgrade-guide/index.md (old to new names)
+- https://pyflaui.dev/latest/llms.txt (index of the docs; fetch the pages you need)
 If the FlaUI skills are installed, use them too.
 
 Step 1: inspect, change nothing.
@@ -69,7 +69,7 @@ anything you were unsure about.
 
 For better results, install the [FlaUI agent skills](ai-agents.md) first. They teach the agent how to find
 elements and write tests with 1.x. If the agent cannot open web pages, download
-[`llms-full.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt) into the repository and tell it to read that file instead.
+[`llms-full.txt`](https://pyflaui.dev/llms-full.txt) into the repository and tell it to read that file instead.
 
 !!! warning "Review the result like any other change"
     Commit your work before you start, so the diff shows only the upgrade. Check that no assertion was

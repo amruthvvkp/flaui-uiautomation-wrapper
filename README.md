@@ -10,7 +10,7 @@
 [![Build Status](https://dev.azure.com/amruthvvkp/amruthvvkp/_apis/build/status%2Fflaui-uiautomation-wrapper-ci?branchName=master)](https://dev.azure.com/amruthvvkp/amruthvvkp/_build/latest?definitionId=1&branchName=master)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 ![Interrogate](badges/interrogate_badge.svg)
-[![Docs](https://img.shields.io/badge/docs-zensical-blue)](https://amruthvvkp.github.io/flaui-uiautomation-wrapper)
+[![Docs](https://img.shields.io/badge/docs-zensical-blue)](https://pyflaui.dev)
 
 [FlaUI](https://github.com/FlaUI/FlaUI) is a .NET library for UI automated testing of Windows
 desktop applications — Win32, WinForms, WPF, and Store apps — built on top of Microsoft's UI
@@ -81,7 +81,7 @@ where it applies (WinForms only, no AutomationId); its clicks take as long as `u
 ## Documentation
 
 Full documentation lives at
-**[amruthvvkp.github.io/flaui-uiautomation-wrapper](https://amruthvvkp.github.io/flaui-uiautomation-wrapper)**,
+**[pyflaui.dev](https://pyflaui.dev)**,
 including:
 
 - **Basics & Advanced** guides (Initialize → Launch → Find → Interact, XPath, ConditionFactory,
@@ -93,8 +93,8 @@ including:
 ### Use with AI agents
 
 FlaUI ships agent skills as a plugin for Claude Code and OpenAI Codex, plus
-[`llms.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms.txt) and
-[`llms-full.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt) for any LLM
+[`llms.txt`](https://pyflaui.dev/llms.txt) and
+[`llms-full.txt`](https://pyflaui.dev/llms-full.txt) for any LLM
 tool. In Claude Code:
 
 ```text
@@ -104,7 +104,7 @@ tool. In Claude Code:
 
 For Codex, run `codex plugin marketplace add amruthvvkp/flaui-uiautomation-wrapper`, then
 `codex plugin add flaui@flaui-uiautomation-wrapper`. The details are in
-[Use with AI agents](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ai-agents/).
+[Use with AI agents](https://pyflaui.dev/latest/ai-agents/).
 
 ## Roadmap
 

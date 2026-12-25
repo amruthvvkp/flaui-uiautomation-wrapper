@@ -93,4 +93,4 @@ enable_csharp_logging(logger=logging.getLogger("myapp.flaui"), level="INFO")
 - Read many properties of many elements inside a `CacheRequest`, which fetches them in one round
   trip.
 
-Full guide: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/troubleshooting/
+Full guide: https://pyflaui.dev/latest/troubleshooting/

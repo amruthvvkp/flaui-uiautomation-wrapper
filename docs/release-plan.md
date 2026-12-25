@@ -164,7 +164,9 @@ Betas are tagged on every merge to `master`, so they never get a docs version of
 
 Runs are serialised by a `concurrency` group so two runs never push `gh-pages` at once. mike only
 touches version directories, `versions.json` and the root `index.html` redirect, so root-level
-files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
+files such as `llms.txt`, `llms-full.txt` and `CNAME` survive deploys. `CNAME` holds the custom
+domain, `pyflaui.dev`, which is set in **Settings → Pages**. Links to the old
+`amruthvvkp.github.io/flaui-uiautomation-wrapper` address redirect to it.
 
 !!! warning "One-time manual step (maintainer)"
     After the first run creates the `gh-pages` branch, go to **Settings → Pages → Build and

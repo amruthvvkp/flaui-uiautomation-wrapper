@@ -50,8 +50,8 @@ classifiers = [
 
 [project.urls]
 Changelog = "https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases"
-Documentation = "https://amruthvvkp.github.io/flaui-uiautomation-wrapper"
-Homepage = "https://amruthvvkp.github.io/flaui-uiautomation-wrapper"
+Documentation = "https://pyflaui.dev"
+Homepage = "https://pyflaui.dev"
 Issues = "https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues"
 Repository = "https://github.com/amruthvvkp/flaui-uiautomation-wrapper"
 

@@ -6,7 +6,7 @@
     "name": "Amruth VVKP",
     "url": "https://github.com/amruthvvkp"
   },
-  "homepage": "https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ai-agents/",
+  "homepage": "https://pyflaui.dev/latest/ai-agents/",
   "repository": "https://github.com/amruthvvkp/flaui-uiautomation-wrapper",
   "license": "MIT",
   "keywords": ["windows", "ui-automation", "flaui", "uia2", "uia3", "pytest", "computer-use"],
@@ -18,7 +18,7 @@
     "developerName": "Amruth VVKP",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
-    "websiteURL": "https://amruthvvkp.github.io/flaui-uiautomation-wrapper/",
+    "websiteURL": "https://pyflaui.dev/",
     "defaultPrompt": [
       "Write a FlaUI for Python script that launches my Windows app and fills in a form"
     ],
