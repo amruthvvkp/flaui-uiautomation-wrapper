@@ -301,6 +301,8 @@ def find_all_children(self, condition: Optional[PropertyCondition] = None) -> Li
 - **Holder fields.** `raw_<thing>` is the stored C# reference (`raw_element`, `raw_application`,
   `raw_cache_request`, `raw_condition_factory`, `raw_value`); `cs_object` is a computed "give me the C# value"
   property on `Point`/`Rectangle`/`CaptureSettings`.
+- **Coordinates.** All coordinates are real pixels. `setup_pythonnet_bridge()` makes the process DPI aware to keep it
+  that way on scaled displays (`FLAUI_DPI_AWARE=0` opts out), so never scale them in the wrapper.
 - **Renames.** Rename outright, update every caller, test, doc and example, and record the change in the "Changes since
   the 1.0 betas" table in `docs/upgrade-guide.md`. Add no deprecated aliases for names that only shipped in pre-releases.
 
