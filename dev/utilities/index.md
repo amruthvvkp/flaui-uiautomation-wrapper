@@ -29,7 +29,7 @@ FlaUI ships a set of helpers alongside the element API: waiting and retrying, ke
 >
 > **Check the units**
 >
-> `Retry` timeouts and intervals are **milliseconds** (int). `Wait` timeouts are **seconds** (float). C\# uses `TimeSpan` for both. The [units table](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#units-at-a-glance>) lists every API.
+> `Retry` timeouts and intervals are **milliseconds** (int). `Wait` timeouts are **seconds** (float). C\# uses `TimeSpan` for both. The [units table](<https://pyflaui.dev/dev/configuration/index.md#units-at-a-glance>) lists every API.
 
 ## Retry
 
@@ -75,9 +75,9 @@ How it differs from C\#:
 - **Lookups raise instead of returning `null`.** In C\#, `FindFirst*` returns `null`, so you poll with `WhileNull`. In Python it raises `ElementNotFound`, so poll with **`WhileException`**. The other methods only retry on `ValueError` / `AssertionError` (and only with `ignore_exception=True`); any other exception stops them straight away.
 - **No `RetryResult`.** Python returns the value or `bool` directly, rather than `.Result`.
 - **No separate check function.** C\#'s `Retry.while_(method, checkMethod)` tests a second callable; Python's `While` tests the method's own return value for truthiness.
-- **`throw_on_timeout`** behaves differently depending on the method: `WhileFalse` / `WhileTrue` / `WhileNull` / `WhileNotNull` return quietly on timeout unless it is set, while `While`, `WhileNot` and `WhileEmpty` always raise unless you give them `last_value_on_timeout` or `default_on_timeout`. Each method's [API reference](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/retry/index.md>) spells this out.
+- **`throw_on_timeout`** behaves differently depending on the method: `WhileFalse` / `WhileTrue` / `WhileNull` / `WhileNotNull` return quietly on timeout unless it is set, while `While`, `WhileNot` and `WhileEmpty` always raise unless you give them `last_value_on_timeout` or `default_on_timeout`. Each method's [API reference](<https://pyflaui.dev/dev/api/retry/index.md>) spells this out.
 
-For assertions that wait, [`expect(...)`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/index.md#fluent-assertions-expect>) reads better than wrapping `Retry` in an `assert`.
+For assertions that wait, [`expect(...)`](<https://pyflaui.dev/dev/advanced/index.md#fluent-assertions-expect>) reads better than wrapping `Retry` in an `assert`.
 
 ## Wait
 
@@ -155,7 +155,7 @@ Wait.UntilInputIsProcessed();
 Mouse.Scroll(-2);
 ```
 
-Also available: `right_click`, `double_click`, `drag(start, end)`, `drag_horizontally` / `drag_vertically`, and `horizontal_scroll`. Every method accepts `post_wait`. Movement speed is set by `Mouse.move_pixels_per_millisecond` (see [Configuration](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#mouse-speed>)). `element.click()` combines finding the clickable point and clicking it.
+Also available: `right_click`, `double_click`, `drag(start, end)`, `drag_horizontally` / `drag_vertically`, and `horizontal_scroll`. Every method accepts `post_wait`. Movement speed is set by `Mouse.move_pixels_per_millisecond` (see [Configuration](<https://pyflaui.dev/dev/configuration/index.md#mouse-speed>)). `element.click()` combines finding the clickable point and clicking it.
 
 ## Drawing types
 
@@ -216,13 +216,13 @@ using (var screen = Capture.MainScreen(new CaptureSettings { OutputScale = 0.5 }
 window.CaptureToFile(@"C:\temp\shortcut.png");
 ```
 
-`Capture` can also grab a single screen (`screen(index)`), any rectangle (`rectangle(bounds)`), or every screen an element spans (`screens_with_element`). `image.apply_overlays(MouseOverlay(image), InfoOverlay(image))` draws the cursor and an info bar (time, machine name, CPU/RAM) onto a capture. To record video, use `VideoRecorder`. It needs ffmpeg, which `VideoRecorder.download_ffmpeg(folder)` can fetch for you. See the [Capturing reference](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/capturing/index.md>) for overlays, typed settings and recording examples.
+`Capture` can also grab a single screen (`screen(index)`), any rectangle (`rectangle(bounds)`), or every screen an element spans (`screens_with_element`). `image.apply_overlays(MouseOverlay(image), InfoOverlay(image))` draws the cursor and an info bar (time, machine name, CPU/RAM) onto a capture. To record video, use `VideoRecorder`. It needs ffmpeg, which `VideoRecorder.download_ffmpeg(folder)` can fetch for you. See the [Capturing reference](<https://pyflaui.dev/dev/api/capturing/index.md>) for overlays, typed settings and recording examples.
 
 > [!TIP]
 >
 > **Screenshot every failure automatically**
 >
-> Taking the screenshot from a test-framework hook means every failure gets one without any changes to the tests themselves. See [Test design tips](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md#capture-evidence-on-failure>).
+> Taking the screenshot from a test-framework hook means every failure gets one without any changes to the tests themselves. See [Test design tips](<https://pyflaui.dev/dev/test-design/index.md#capture-evidence-on-failure>).
 
 ## Highlighting elements
 
@@ -338,7 +338,7 @@ var state = AccessibilityTextResolver.GetStateText(legacy.State.Value);
 
 ### Also in `flaui.core.tools`
 
-- **`WindowsStoreAppLauncher.launch(aumid)`** starts a Store app and returns its process id. `automation.application.launch_store_app(aumid)` wraps it, as the [Calculator gallery script](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/gallery/index.md#calculator>) shows.
+- **`WindowsStoreAppLauncher.launch(aumid)`** starts a Store app and returns its process id. `automation.application.launch_store_app(aumid)` wraps it, as the [Calculator gallery script](<https://pyflaui.dev/dev/examples/gallery/index.md#calculator>) shows.
 - **`LocalizedStrings`** gives the scroll-bar names FlaUI uses for the current Windows language.
 
 ## Converting values (`TypeCast`)

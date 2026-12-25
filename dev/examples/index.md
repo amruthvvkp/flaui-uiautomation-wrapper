@@ -4,8 +4,8 @@ Everything in this section is backed by **runnable code** in the repository unde
 
 ## Start here
 
-- **[Gallery](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/gallery/index.md>)**: complete scripts for Calculator, Notepad, and the bundled WPF / WinForms apps.
-- **[Element Cookbook](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/element-cookbook/index.md>)**: one runnable recipe per control (button, combo box, tree, grid, ...).
+- **[Gallery](<https://pyflaui.dev/dev/examples/gallery/index.md>)**: complete scripts for Calculator, Notepad, and the bundled WPF / WinForms apps.
+- **[Element Cookbook](<https://pyflaui.dev/dev/examples/element-cookbook/index.md>)**: one runnable recipe per control (button, combo box, tree, grid, ...).
 
 ## Which test framework, when?
 
@@ -13,11 +13,11 @@ Every suite automates the same controls on the bundled WPF test application, so 
 
 | Framework | Reach for it when… | Runnable suite | Walkthrough |
 | --- | --- | --- | --- |
-| **pytest** | You want the default: fixtures, parametrization, and the richest plugin ecosystem. | `examples/pytest/` | [Pytest](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/pytest/index.md>) |
-| **unittest** | You want zero extra dependencies; it's in the standard library. | `examples/unittest/` | [Unittest](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/unittest/index.md>) |
-| **behave** | Non-engineers read or own the specs (BDD / Gherkin). | `examples/behave/` | [Behave](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/behave/index.md>) |
-| **Testplan** | You run large, structured campaigns and want rich built-in reporting. | `examples/testplan/` | [Testplan](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/testplan/index.md>) |
-| **Robot Framework** | Your organisation already standardises on Robot keywords. | Planned after v1 | [Robot Framework](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/robot-framework/index.md>) |
+| **pytest** | You want the default: fixtures, parametrization, and the richest plugin ecosystem. | `examples/pytest/` | [Pytest](<https://pyflaui.dev/dev/examples/pytest/index.md>) |
+| **unittest** | You want zero extra dependencies; it's in the standard library. | `examples/unittest/` | [Unittest](<https://pyflaui.dev/dev/examples/unittest/index.md>) |
+| **behave** | Non-engineers read or own the specs (BDD / Gherkin). | `examples/behave/` | [Behave](<https://pyflaui.dev/dev/examples/behave/index.md>) |
+| **Testplan** | You run large, structured campaigns and want rich built-in reporting. | `examples/testplan/` | [Testplan](<https://pyflaui.dev/dev/examples/testplan/index.md>) |
+| **Robot Framework** | Your organisation already standardises on Robot keywords. | Planned after v1 | [Robot Framework](<https://pyflaui.dev/dev/examples/robot-framework/index.md>) |
 
 `pytest` ships with the project and `unittest` with Python. Install `behave` and `testplan` when you need them (`uv pip install behave` / `uv pip install testplan`).
 

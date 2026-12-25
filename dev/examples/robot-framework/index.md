@@ -4,7 +4,7 @@
 >
 > **Planned for after v1.0**
 >
-> A first-class Robot Framework keyword library is **not part of the v1.0 scope** — it's tracked as post-v1 companion tooling alongside `pytest-flaui` and the recorder (see the [Roadmap](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/roadmap/index.md>) wishlist). You can already drive the wrapper from Robot Framework today using a thin custom library; the sketch below shows the shape such a library would take.
+> A first-class Robot Framework keyword library is **not part of the v1.0 scope** — it's tracked as post-v1 companion tooling alongside `pytest-flaui` and the recorder (see the [Roadmap](<https://pyflaui.dev/dev/roadmap/index.md>) wishlist). You can already drive the wrapper from Robot Framework today using a thin custom library; the sketch below shows the shape such a library would take.
 
 ```
 *** Settings ***

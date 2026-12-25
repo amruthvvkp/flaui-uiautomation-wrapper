@@ -83,7 +83,7 @@ Checklist for the VM:
 >
 > **Make finds resilient**
 >
-> Even on a healthy interactive runner, the automation tree can momentarily be incomplete right after an app launches or a tab switches. Wrap the first lookups in a small retry (this library ships [`flaui.core.tools`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/tools/index.md>) retry helpers and [`Wait`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/wait/index.md>)), and prefer stable conditions (`ControlType` + `Name`) over volatile AutomationIDs.
+> Even on a healthy interactive runner, the automation tree can momentarily be incomplete right after an app launches or a tab switches. Wrap the first lookups in a small retry (this library ships [`flaui.core.tools`](<https://pyflaui.dev/dev/api/tools/index.md>) retry helpers and [`Wait`](<https://pyflaui.dev/dev/api/wait/index.md>)), and prefer stable conditions (`ControlType` + `Name`) over volatile AutomationIDs.
 
 ---
 
@@ -94,4 +94,4 @@ This repository uses a **hybrid CI** that splits the work by what each runner is
 - **Azure Pipelines** (Microsoft‑hosted `windows-2022`) owns the fast gates — Ruff + Interrogate linting, the strict docs build, a small unit/identifier smoke suite, and package/deploy stages.
 - **AppVeyor** (`Visual Studio 2026`) is the **interactive desktop gate** that runs the full UIA2/UIA3 × WinForms/WPF UI suite, where a real logged‑in session is available.
 
-This is a good template to copy: run lint/unit/build anywhere, and pin the **desktop UI suite** to a runner that guarantees an interactive session. See the contributor [Development Workflow](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/development/index.md>) for the full pipeline details, and [Troubleshooting](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/index.md>) for non‑CI setup issues.
+This is a good template to copy: run lint/unit/build anywhere, and pin the **desktop UI suite** to a runner that guarantees an interactive session. See the contributor [Development Workflow](<https://pyflaui.dev/dev/contributing/development/index.md>) for the full pipeline details, and [Troubleshooting](<https://pyflaui.dev/dev/troubleshooting/index.md>) for non‑CI setup issues.

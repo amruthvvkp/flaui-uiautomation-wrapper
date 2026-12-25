@@ -2,7 +2,7 @@
 
 This wrapper mirrors FlaUI's C\# test suite. Use this step-by-step process to port a test from [`FlaUI.Core.UITests`](<https://github.com/FlaUI/FlaUI/tree/master/src/FlaUI.Core.UITests>) to Python.
 
-For matrix fixtures and assertion helpers used below, see [Testing](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/testing/index.md>).
+For matrix fixtures and assertion helpers used below, see [Testing](<https://pyflaui.dev/dev/contributing/testing/index.md>).
 
 ## Step 1 — Locate the C\# test
 

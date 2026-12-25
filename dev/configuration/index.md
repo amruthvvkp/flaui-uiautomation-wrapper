@@ -202,7 +202,7 @@ Sample output:
 >
 > **Logs can contain sensitive data**
 >
-> C\# messages include full process paths and working directories. Your own logging of element values can capture whatever is on screen. Treat log files like any other test artifact before uploading them from CI. See the [Security Policy](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/security/index.md#safe-usage-notes>).
+> C\# messages include full process paths and working directories. Your own logging of element values can capture whatever is on screen. Treat log files like any other test artifact before uploading them from CI. See the [Security Policy](<https://pyflaui.dev/dev/security/index.md#safe-usage-notes>).
 
 ## Environment variables
 

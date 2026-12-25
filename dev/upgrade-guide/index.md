@@ -18,8 +18,8 @@ Prompt for Claude Code, Codex or another coding agent
 Upgrade this repository's UI automation from an older flaui-uiautomation-wrapper to 1.x.
 
 Read these first. They are the only source for API names; do not guess names or port them from C#:
-- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/index.md (old to new names)
-- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt (index of the docs; fetch the pages you need)
+- https://pyflaui.dev/latest/upgrade-guide/index.md (old to new names)
+- https://pyflaui.dev/latest/llms.txt (index of the docs; fetch the pages you need)
 If the FlaUI skills are installed, use them too.
 
 Step 1: inspect, change nothing.
@@ -64,7 +64,7 @@ Finish with a short report: files changed, tests passed, failed and not run, any
 anything you were unsure about.
 ```
 
-For better results, install the [FlaUI agent skills](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/ai-agents/index.md>) first. They teach the agent how to find elements and write tests with 1.x. If the agent cannot open web pages, download [`llms-full.txt`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt>) into the repository and tell it to read that file instead.
+For better results, install the [FlaUI agent skills](<https://pyflaui.dev/dev/ai-agents/index.md>) first. They teach the agent how to find elements and write tests with 1.x. If the agent cannot open web pages, download [`llms-full.txt`](<https://pyflaui.dev/llms-full.txt>) into the repository and tell it to read that file instead.
 
 > [!WARNING]
 >
@@ -78,7 +78,7 @@ For better results, install the [FlaUI agent skills](<https://amruthvvkp.github.
 >
 > **0.x → 1.x is not a drop-in upgrade**
 >
-> The old 0.x package was a thin, experimental wrapper. The 1.x line is effectively a ground-up rewrite with a different, fully typed API surface. Treat this as **re-onboarding**, not a version bump. Read [Basics](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/basics/index.md>) once after upgrading — it is short and covers the new canonical workflow end to end.
+> The old 0.x package was a thin, experimental wrapper. The 1.x line is effectively a ground-up rewrite with a different, fully typed API surface. Treat this as **re-onboarding**, not a version bump. Read [Basics](<https://pyflaui.dev/dev/basics/index.md>) once after upgrading — it is short and covers the new canonical workflow end to end.
 
 ### What changed at a glance
 
@@ -113,7 +113,7 @@ pip install --upgrade flaui-uiautomation-wrapper
 pip install --pre --upgrade flaui-uiautomation-wrapper
 ```
 
-Betas carry changes that are not in a stable release yet — see [Testing a beta release](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#testing-a-beta-release>).
+Betas carry changes that are not in a stable release yet — see [Testing a beta release](<https://pyflaui.dev/dev/release-plan/index.md#testing-a-beta-release>).
 
 ### The new canonical workflow
 
@@ -183,8 +183,8 @@ Two behaviours also changed:
 - [ ] Replace old entry points with `flaui.modules.automation.Automation`.
 - [ ] Replace the [old names](<#0x-names-and-their-1x-replacements>), and PascalCase calls on raw C\# objects.
 - [ ] Update assertions to compare against **enums** and wrapped types.
-- [ ] Catch the new [Python exceptions](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/exceptions/index.md>) instead of raw .NET errors.
-- [ ] Re-run against [Basics](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/basics/index.md>) to confirm the flow.
+- [ ] Catch the new [Python exceptions](<https://pyflaui.dev/dev/api/exceptions/index.md>) instead of raw .NET errors.
+- [ ] Re-run against [Basics](<https://pyflaui.dev/dev/basics/index.md>) to confirm the flow.
 
 ## Changes since the 1.0 betas
 
@@ -253,7 +253,7 @@ The C\# notification, structure-changed and text-edit callbacks, `connection_rec
 
 ## Migrating from FlaUI C
 
-The Python API is a **1:1 port** of FlaUI. Class names, the element hierarchy, and the find → convert → act workflow are all the same, so most C\# code translates line by line. The docs show the C\# next to the Python in tabs throughout. Start with [Basics](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/basics/index.md>) and the [Element Cookbook](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/element-cookbook/index.md>), and keep the [C\# Parity Map](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/parity/index.md>) open for anything not covered here.
+The Python API is a **1:1 port** of FlaUI. Class names, the element hierarchy, and the find → convert → act workflow are all the same, so most C\# code translates line by line. The docs show the C\# next to the Python in tabs throughout. Start with [Basics](<https://pyflaui.dev/dev/basics/index.md>) and the [Element Cookbook](<https://pyflaui.dev/dev/examples/element-cookbook/index.md>), and keep the [C\# Parity Map](<https://pyflaui.dev/dev/parity/index.md>) open for anything not covered here.
 
 ### Side by side
 
@@ -310,7 +310,7 @@ textBox.Text = "hello";
 | `Retry.WhileNull(...).Result` | `Retry.while_null(...)` | Python returns the value directly. |
 | `Click(); Wait.UntilInputIsProcessed();` | `click(post_wait=True)` | `post_wait` is a Python addition. |
 | `ToggleState.On`, `ControlType.Button` | `ToggleState.On`, `ControlType.Button` | Same enum names, from `flaui.core.definitions`. |
-| .NET exceptions | [Python exceptions](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/exceptions/index.md>) | e.g. `PatternNotSupportedException`, `ElementNotFound`. |
+| .NET exceptions | [Python exceptions](<https://pyflaui.dev/dev/api/exceptions/index.md>) | e.g. `PatternNotSupportedException`, `ElementNotFound`. |
 | `using (cacheRequest.Activate())` | `with cache_request.activate():` |  |
 
 ### What Python adds
@@ -318,7 +318,7 @@ textBox.Text = "hello";
 These have no direct C\# equivalent:
 
 - **`post_wait=`** on input methods, so you don't need a separate wait call after a click.
-- **`expect(element)`**: auto-waiting assertions, e.g. `expect(button).to_be_enabled()`. See [Pythonic API](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/pythonic-api/index.md#fluent-assertions-expect>).
+- **`expect(element)`**: auto-waiting assertions, e.g. `expect(button).to_be_enabled()`. See [Pythonic API](<https://pyflaui.dev/dev/pythonic-api/index.md#fluent-assertions-expect>).
 - **Collection helpers** on `find_all_*` results.
 - **Pydantic models and type hints** throughout, so your IDE autocompletes the API.
 
@@ -328,4 +328,4 @@ Anything not yet wrapped is still reachable. Every Python element exposes the un
 
 ## Need the old docs?
 
-Pick the matching version from the selector in the header ([how docs are versioned](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#documentation-versioning>)). The **`stable`** alias always points at the latest released version; **`latest`** tracks `master`.
+Pick the matching version from the selector in the header ([how docs are versioned](<https://pyflaui.dev/dev/release-plan/index.md#documentation-versioning>)). The **`stable`** alias always points at the latest released version; **`latest`** tracks `master`.

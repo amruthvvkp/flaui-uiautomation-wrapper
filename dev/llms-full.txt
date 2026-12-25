@@ -4,7 +4,7 @@
 
 ---
 
-<!-- Page: Home / Home | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ -->
+<!-- Page: Home / Home | Source: https://pyflaui.dev/latest/ -->
 
 # FlaUI for Python
 
@@ -208,7 +208,7 @@ No lock-in to a single runner. Use FlaUI for Python with **pytest**, **unittest*
 
 ---
 
-<!-- Page: Guide / Basics | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/basics/ -->
+<!-- Page: Guide / Basics | Source: https://pyflaui.dev/latest/basics/ -->
 
 # Basics
 
@@ -468,7 +468,7 @@ You've covered the basics: initialize → launch → find → interact.
 
 ---
 
-<!-- Page: Guide / UIA2 vs UIA3 | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/uia2-uia3/ -->
+<!-- Page: Guide / UIA2 vs UIA3 | Source: https://pyflaui.dev/latest/uia2-uia3/ -->
 
 # UIA2 vs UIA3
 
@@ -512,7 +512,7 @@ Upstream guidance: **do not mix UIA2 and UIA3 in one process** in unsupported wa
 
 ---
 
-<!-- Page: Guide / Advanced | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/advanced/ -->
+<!-- Page: Guide / Advanced | Source: https://pyflaui.dev/latest/advanced/ -->
 
 # Advanced
 
@@ -925,7 +925,7 @@ graph LR
 
 ---
 
-<!-- Page: Guide / Utilities | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/utilities/ -->
+<!-- Page: Guide / Utilities | Source: https://pyflaui.dev/latest/utilities/ -->
 
 # Utilities
 
@@ -1364,7 +1364,7 @@ items = TypeCast.py_list(span.ToString().split(":"))  # any C# IEnumerable -> Py
 
 ---
 
-<!-- Page: Guide / Test design tips | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/test-design/ -->
+<!-- Page: Guide / Test design tips | Source: https://pyflaui.dev/latest/test-design/ -->
 
 # Test design tips
 
@@ -1968,7 +1968,7 @@ timeline next to the image.
 
 ---
 
-<!-- Page: Guide / Pythonic API | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/pythonic-api/ -->
+<!-- Page: Guide / Pythonic API | Source: https://pyflaui.dev/latest/pythonic-api/ -->
 
 # Pythonic API
 
@@ -2045,7 +2045,7 @@ reading `is_offscreen` yourself: with UIA3, a WinForms control on an unselected 
 
 ---
 
-<!-- Page: Guide / Configuration & logging | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/configuration/ -->
+<!-- Page: Guide / Configuration & logging | Source: https://pyflaui.dev/latest/configuration/ -->
 
 # Configuration & logging
 
@@ -2383,7 +2383,7 @@ following movement.
 
 ---
 
-<!-- Page: Guide / Multiple instances | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/multi-instance/ -->
+<!-- Page: Guide / Multiple instances | Source: https://pyflaui.dev/latest/multi-instance/ -->
 
 # Multiple instances
 
@@ -2601,7 +2601,7 @@ windows or tabs inside the process that's already running. For them:
 
 ---
 
-<!-- Page: Guide / Concepts | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/concepts/ -->
+<!-- Page: Guide / Concepts | Source: https://pyflaui.dev/latest/concepts/ -->
 
 # Concepts
 
@@ -2688,7 +2688,7 @@ Sometimes a custom control might look like a button but implements the `TogglePa
 
 ---
 
-<!-- Page: Guide / Performance | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/performance/ -->
+<!-- Page: Guide / Performance | Source: https://pyflaui.dev/latest/performance/ -->
 
 # Performance
 
@@ -3057,7 +3057,7 @@ group installs it for the comparison only.
 
 ---
 
-<!-- Page: Guide / Running on CI/CD | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ci-cd/ -->
+<!-- Page: Guide / Running on CI/CD | Source: https://pyflaui.dev/latest/ci-cd/ -->
 
 # Running UI Tests on CI/CD
 
@@ -3185,7 +3185,7 @@ runner that guarantees an interactive session. See the contributor
 
 ---
 
-<!-- Page: Guide / Use with AI agents | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ai-agents/ -->
+<!-- Page: Guide / Use with AI agents | Source: https://pyflaui.dev/latest/ai-agents/ -->
 
 # Use with AI agents
 
@@ -3274,11 +3274,11 @@ The docs site publishes the [llms.txt](https://llmstxt.org/) files at its root:
 
 | File | What it holds |
 |------|---------------|
-| [`llms.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms.txt) | An index: a summary, key facts, and one line per docs page. |
-| [`llms-full.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt) | All the docs in one Markdown file. Snippets are expanded from `examples/`, and the API reference is rendered from the docstrings. |
+| [`llms.txt`](https://pyflaui.dev/llms.txt) | An index: a summary, key facts, and one line per docs page. |
+| [`llms-full.txt`](https://pyflaui.dev/llms-full.txt) | All the docs in one Markdown file. Snippets are expanded from `examples/`, and the API reference is rendered from the docstrings. |
 
 Each published docs version has its own copy at its own root, for example
-`https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt`. The links inside each
+`https://pyflaui.dev/latest/llms.txt`. The links inside each
 copy point at that version.
 
 Every page also has a Markdown copy: add `index.md` to its URL, or press **Copy as Markdown** at the
@@ -3309,7 +3309,7 @@ A first-party MCP server is planned. Its progress is tracked in
 
 ---
 
-<!-- Page: Guide / Troubleshooting | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/troubleshooting/ -->
+<!-- Page: Guide / Troubleshooting | Source: https://pyflaui.dev/latest/troubleshooting/ -->
 
 # Troubleshooting
 
@@ -3567,7 +3567,7 @@ You lose the Python stack trace for real native crashes. Remove the option while
 
 ---
 
-<!-- Page: API Reference / Overview | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/ -->
+<!-- Page: API Reference / Overview | Source: https://pyflaui.dev/latest/api/ -->
 
 # API Reference
 
@@ -3638,7 +3638,7 @@ Auto-generated with mkdocstrings from the FlaUI Python wrapper. Element-specific
 
 ---
 
-<!-- Page: API Reference / Automation | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/automation/ -->
+<!-- Page: API Reference / Automation | Source: https://pyflaui.dev/latest/api/automation/ -->
 
 # Automation
 
@@ -3680,7 +3680,7 @@ Return the UI automation backend (UIA2 or UIA3) this instance was created with.
 
 ---
 
-<!-- Page: API Reference / AutomationBase (UIA facades) | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/automation_base/ -->
+<!-- Page: API Reference / AutomationBase (UIA facades) | Source: https://pyflaui.dev/latest/api/automation_base/ -->
 
 # AutomationBase and UIA facades
 
@@ -3867,7 +3867,7 @@ UIA3 automation stack; wraps a C# FlaUI.UIA3.UIA3Automation instance.
 
 ---
 
-<!-- Page: API Reference / Application | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/application/ -->
+<!-- Page: API Reference / Application | Source: https://pyflaui.dev/latest/api/application/ -->
 
 # Application
 
@@ -4077,7 +4077,7 @@ Waits as long as the application is busy.
 
 ---
 
-<!-- Page: API Reference / Condition Factory | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/condition_factory/ -->
+<!-- Page: API Reference / Condition Factory | Source: https://pyflaui.dev/latest/api/condition_factory/ -->
 
 # Condition Factory
 
@@ -4471,7 +4471,7 @@ Wrap a raw C# condition in the matching Python class.
 
 ---
 
-<!-- Page: API Reference / Automation Element | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/automation_element/ -->
+<!-- Page: API Reference / Automation Element | Source: https://pyflaui.dev/latest/api/automation_element/ -->
 
 # Automation Element
 
@@ -5326,7 +5326,7 @@ Converts the element to a Window.
 
 ---
 
-<!-- Page: API Reference / Identifiers | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/identifiers/ -->
+<!-- Page: API Reference / Identifiers | Source: https://pyflaui.dev/latest/api/identifiers/ -->
 
 # Identifiers
 
@@ -5440,7 +5440,7 @@ Python wrapper around a C# ``EventId`` (identifies an automation event).
 
 ---
 
-<!-- Page: API Reference / Definitions (enums) | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/definitions/ -->
+<!-- Page: API Reference / Definitions (enums) | Source: https://pyflaui.dev/latest/api/definitions/ -->
 
 # Definitions
 
@@ -6084,7 +6084,7 @@ Convert a Python enum member to the C# value FlaUI expects.
 
 ---
 
-<!-- Page: API Reference / Patterns | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/patterns/ -->
+<!-- Page: API Reference / Patterns | Source: https://pyflaui.dev/latest/api/patterns/ -->
 
 # Patterns
 
@@ -7864,7 +7864,7 @@ Select the text range, replacing any existing selection.
 
 ---
 
-<!-- Page: API Reference / XPath Navigator | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/xpath_navigator/ -->
+<!-- Page: API Reference / XPath Navigator | Source: https://pyflaui.dev/latest/api/xpath_navigator/ -->
 
 # XPath Navigator
 
@@ -8073,7 +8073,7 @@ Move to the named attribute of the current element.
 
 ---
 
-<!-- Page: API Reference / Event Handlers | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/event_handlers/ -->
+<!-- Page: API Reference / Event Handlers | Source: https://pyflaui.dev/latest/api/event_handlers/ -->
 
 # Event Handlers
 
@@ -8132,7 +8132,7 @@ Alias for :meth:`unregister` (mirrors the C# disposable pattern).
 
 ---
 
-<!-- Page: API Reference / Capturing & Video | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/capturing/ -->
+<!-- Page: API Reference / Capturing & Video | Source: https://pyflaui.dev/latest/api/capturing/ -->
 
 # Capturing & Video
 
@@ -8680,7 +8680,7 @@ Video codec used by :class:`VideoRecorder` (mirrors ``FlaUI.Core.Capturing.Video
 
 ---
 
-<!-- Page: API Reference / Overlay | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/overlay/ -->
+<!-- Page: API Reference / Overlay | Source: https://pyflaui.dev/latest/api/overlay/ -->
 
 # Overlay
 
@@ -8740,7 +8740,7 @@ Dispose the overlay manager and release its resources.
 
 ---
 
-<!-- Page: API Reference / Debug | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/debug/ -->
+<!-- Page: API Reference / Debug | Source: https://pyflaui.dev/latest/api/debug/ -->
 
 # Debug
 
@@ -8814,7 +8814,7 @@ one-based ``[n]`` index when its parent has several children of that type, for e
 
 ---
 
-<!-- Page: API Reference / Logging | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/logging/ -->
+<!-- Page: API Reference / Logging | Source: https://pyflaui.dev/latest/api/logging/ -->
 
 # Logging
 
@@ -8902,7 +8902,7 @@ No-op when the flag is off. Failures are swallowed (logging must never break aut
 
 ---
 
-<!-- Page: API Reference / Mouse | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/mouse/ -->
+<!-- Page: API Reference / Mouse | Source: https://pyflaui.dev/latest/api/mouse/ -->
 
 # Mouse
 
@@ -9114,7 +9114,7 @@ Performs a right double click.
 
 ---
 
-<!-- Page: API Reference / Keyboard | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/keyboard/ -->
+<!-- Page: API Reference / Keyboard | Source: https://pyflaui.dev/latest/api/keyboard/ -->
 
 # Keyboard
 
@@ -9256,7 +9256,7 @@ Mirrors C# ``Keyboard.Pressing``, which returns an ``IDisposable``.
 
 ---
 
-<!-- Page: API Reference / Wait | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/wait/ -->
+<!-- Page: API Reference / Wait | Source: https://pyflaui.dev/latest/api/wait/ -->
 
 # Wait
 
@@ -9328,7 +9328,7 @@ preference for Python for non-core system utilities.
 
 ---
 
-<!-- Page: API Reference / Retry | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/retry/ -->
+<!-- Page: API Reference / Retry | Source: https://pyflaui.dev/latest/api/retry/ -->
 
 # Retry
 
@@ -9590,7 +9590,7 @@ Return whether ``timeout`` milliseconds have passed since ``start_time``.
 
 ---
 
-<!-- Page: API Reference / Expectations | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/expectations/ -->
+<!-- Page: API Reference / Expectations | Source: https://pyflaui.dev/latest/api/expectations/ -->
 
 # Expectations
 
@@ -9706,7 +9706,7 @@ Assert the element's ``value`` equals ``expected``.
 
 ---
 
-<!-- Page: API Reference / Tools & Utilities | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/tools/ -->
+<!-- Page: API Reference / Tools & Utilities | Source: https://pyflaui.dev/latest/api/tools/ -->
 
 # Tools
 
@@ -9921,7 +9921,7 @@ Return the used virtual (swap/page-file) memory in bytes.
 
 ---
 
-<!-- Page: API Reference / Cache Request | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/cache_request/ -->
+<!-- Page: API Reference / Cache Request | Source: https://pyflaui.dev/latest/api/cache_request/ -->
 
 # Cache Request
 
@@ -10062,7 +10062,7 @@ Force no cache for the duration of a ``with`` block (C# ``CacheRequest.ForceNoCa
 
 ---
 
-<!-- Page: API Reference / Drawing | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/drawing/ -->
+<!-- Page: API Reference / Drawing | Source: https://pyflaui.dev/latest/api/drawing/ -->
 
 # Drawing
 
@@ -11538,7 +11538,7 @@ This is a direct coversion of Even method listed in FlaUI.Core.Tools.ExtensionMe
 
 ---
 
-<!-- Page: API Reference / Collections | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/collections/ -->
+<!-- Page: API Reference / Collections | Source: https://pyflaui.dev/latest/api/collections/ -->
 
 # Collections
 
@@ -11609,7 +11609,7 @@ Parses Python date as C# Datetime object
 
 ---
 
-<!-- Page: API Reference / Exceptions | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/exceptions/ -->
+<!-- Page: API Reference / Exceptions | Source: https://pyflaui.dev/latest/api/exceptions/ -->
 
 # Exceptions
 
@@ -11798,7 +11798,7 @@ The C# exception text is preserved in the re-raised message, and the offending
 
 ---
 
-<!-- Page: API Reference / Button | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/button/ -->
+<!-- Page: API Reference / Button | Source: https://pyflaui.dev/latest/api/elements/button/ -->
 
 # Button
 
@@ -11809,7 +11809,7 @@ Class to interact with a button element
 
 ---
 
-<!-- Page: API Reference / Calendar | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/calendar/ -->
+<!-- Page: API Reference / Calendar | Source: https://pyflaui.dev/latest/api/elements/calendar/ -->
 
 # Calendar
 
@@ -11875,7 +11875,7 @@ This method is supported only for WPF calendar.
 
 ---
 
-<!-- Page: API Reference / CheckBox | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/checkbox/ -->
+<!-- Page: API Reference / CheckBox | Source: https://pyflaui.dev/latest/api/elements/checkbox/ -->
 
 # CheckBox
 
@@ -11898,7 +11898,7 @@ Gets the text of the element
 
 ---
 
-<!-- Page: API Reference / ComboBox | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/combobox/ -->
+<!-- Page: API Reference / ComboBox | Source: https://pyflaui.dev/latest/api/elements/combobox/ -->
 
 # ComboBox
 
@@ -12008,7 +12008,7 @@ Select an item by index, or the first item which matches the given text.
 
 ---
 
-<!-- Page: API Reference / ComboBoxItem | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/combobox_item/ -->
+<!-- Page: API Reference / ComboBoxItem | Source: https://pyflaui.dev/latest/api/elements/combobox_item/ -->
 
 # ComboBoxItem
 
@@ -12025,7 +12025,7 @@ Gets the text of the element
 
 ---
 
-<!-- Page: API Reference / DataGridView | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/datagridview/ -->
+<!-- Page: API Reference / DataGridView | Source: https://pyflaui.dev/latest/api/elements/datagridview/ -->
 
 # DataGridView
 
@@ -12055,7 +12055,7 @@ Gets all the data rows.
 
 ---
 
-<!-- Page: API Reference / DateTimePicker | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/datetimepicker/ -->
+<!-- Page: API Reference / DateTimePicker | Source: https://pyflaui.dev/latest/api/elements/datetimepicker/ -->
 
 # DateTimePicker
 
@@ -12074,7 +12074,7 @@ Also for Win32, if the control is unchecked then SelectedDate will return null.
 
 ---
 
-<!-- Page: API Reference / Grid | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/grid/ -->
+<!-- Page: API Reference / Grid | Source: https://pyflaui.dev/latest/api/elements/grid/ -->
 
 # Grid
 
@@ -12218,7 +12218,7 @@ Get all rows where the value of the given column matches the given value.
 
 ---
 
-<!-- Page: API Reference / Label | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/label/ -->
+<!-- Page: API Reference / Label | Source: https://pyflaui.dev/latest/api/elements/label/ -->
 
 # Label
 
@@ -12235,7 +12235,7 @@ Gets the text of the element.
 
 ---
 
-<!-- Page: API Reference / ListBox | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/listbox/ -->
+<!-- Page: API Reference / ListBox | Source: https://pyflaui.dev/latest/api/elements/listbox/ -->
 
 # ListBox
 
@@ -12310,7 +12310,7 @@ Remove a row to the selection by index/by text.
 
 ---
 
-<!-- Page: API Reference / ListBoxItem | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/listbox_item/ -->
+<!-- Page: API Reference / ListBoxItem | Source: https://pyflaui.dev/latest/api/elements/listbox_item/ -->
 
 # ListBoxItem
 
@@ -12343,7 +12343,7 @@ Gets if the listbox item is checked, if checking is supported
 
 ---
 
-<!-- Page: API Reference / Menu | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/menu/ -->
+<!-- Page: API Reference / Menu | Source: https://pyflaui.dev/latest/api/elements/menu/ -->
 
 # Menu
 
@@ -12394,7 +12394,7 @@ Mirrors C# ``Menu.IsWin32Menu``; :attr:`is_win_menu` is the older alias for the 
 
 ---
 
-<!-- Page: API Reference / MenuItem | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/menu_item/ -->
+<!-- Page: API Reference / MenuItem | Source: https://pyflaui.dev/latest/api/elements/menu_item/ -->
 
 # MenuItem
 
@@ -12485,7 +12485,7 @@ Gets the menu item by name.
 
 ---
 
-<!-- Page: API Reference / ProgressBar | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/progressbar/ -->
+<!-- Page: API Reference / ProgressBar | Source: https://pyflaui.dev/latest/api/elements/progressbar/ -->
 
 # ProgressBar
 
@@ -12538,7 +12538,7 @@ Whether the progress bar value is read-only, read through the RangeValue pattern
 
 ---
 
-<!-- Page: API Reference / RadioButton | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/radiobutton/ -->
+<!-- Page: API Reference / RadioButton | Source: https://pyflaui.dev/latest/api/elements/radiobutton/ -->
 
 # RadioButton
 
@@ -12555,7 +12555,7 @@ Flag to get the selection of this element.
 
 ---
 
-<!-- Page: API Reference / ScrollBar | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/scrollbar/ -->
+<!-- Page: API Reference / ScrollBar | Source: https://pyflaui.dev/latest/api/elements/scrollbar/ -->
 
 # ScrollBar
 
@@ -12678,7 +12678,7 @@ Scroll down by a large amount (page).
 
 ---
 
-<!-- Page: API Reference / Slider | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/slider/ -->
+<!-- Page: API Reference / Slider | Source: https://pyflaui.dev/latest/api/elements/slider/ -->
 
 # Slider
 
@@ -12796,7 +12796,7 @@ Performs a large decrement.
 
 ---
 
-<!-- Page: API Reference / Spinner | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/spinner/ -->
+<!-- Page: API Reference / Spinner | Source: https://pyflaui.dev/latest/api/elements/spinner/ -->
 
 # Spinner
 
@@ -12882,7 +12882,7 @@ Performs a decrement.
 
 ---
 
-<!-- Page: API Reference / Tab | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tab/ -->
+<!-- Page: API Reference / Tab | Source: https://pyflaui.dev/latest/api/elements/tab/ -->
 
 # Tab
 
@@ -12924,7 +12924,7 @@ Selects a TabItem by index or value
 
 ---
 
-<!-- Page: API Reference / TabItem | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tab_item/ -->
+<!-- Page: API Reference / TabItem | Source: https://pyflaui.dev/latest/api/elements/tab_item/ -->
 
 # TabItem
 
@@ -12935,7 +12935,7 @@ Class to interact with a tabitem element.
 
 ---
 
-<!-- Page: API Reference / TextBox | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/textbox/ -->
+<!-- Page: API Reference / TextBox | Source: https://pyflaui.dev/latest/api/elements/textbox/ -->
 
 # TextBox
 
@@ -12969,7 +12969,7 @@ Simulate typing in text. This is slower than setting Text but raises more events
 
 ---
 
-<!-- Page: API Reference / Thumb | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/thumb/ -->
+<!-- Page: API Reference / Thumb | Source: https://pyflaui.dev/latest/api/elements/thumb/ -->
 
 # Thumb
 
@@ -13000,7 +13000,7 @@ Moves the slider vertically.
 
 ---
 
-<!-- Page: API Reference / TitleBar | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/titlebar/ -->
+<!-- Page: API Reference / TitleBar | Source: https://pyflaui.dev/latest/api/elements/titlebar/ -->
 
 # TitleBar
 
@@ -13035,7 +13035,7 @@ Gets the close button element.
 
 ---
 
-<!-- Page: API Reference / ToggleButton | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/togglebutton/ -->
+<!-- Page: API Reference / ToggleButton | Source: https://pyflaui.dev/latest/api/elements/togglebutton/ -->
 
 # ToggleButton
 
@@ -13055,7 +13055,7 @@ Toggles the toggle button.
 
 ---
 
-<!-- Page: API Reference / Tree | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tree/ -->
+<!-- Page: API Reference / Tree | Source: https://pyflaui.dev/latest/api/elements/tree/ -->
 
 # Tree
 
@@ -13085,7 +13085,7 @@ All child TreeItem" /> objects from this Tree" />
 
 ---
 
-<!-- Page: API Reference / TreeItem | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/tree_item/ -->
+<!-- Page: API Reference / TreeItem | Source: https://pyflaui.dev/latest/api/elements/tree_item/ -->
 
 # TreeItem
 
@@ -13170,7 +13170,7 @@ Gets if the tree item is checked, if checking is supported.
 
 ---
 
-<!-- Page: API Reference / Window | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/api/elements/window/ -->
+<!-- Page: API Reference / Window | Source: https://pyflaui.dev/latest/api/elements/window/ -->
 
 # Window
 
@@ -13272,7 +13272,7 @@ Brings the element to the foreground.
 
 ---
 
-<!-- Page: Examples / Overview | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/ -->
+<!-- Page: Examples / Overview | Source: https://pyflaui.dev/latest/examples/ -->
 
 # Examples
 
@@ -13332,7 +13332,7 @@ uv run python examples/scripts/quickstart.py --app winforms   # gallery scripts
 
 ---
 
-<!-- Page: Examples / Gallery | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/gallery/ -->
+<!-- Page: Examples / Gallery | Source: https://pyflaui.dev/latest/examples/gallery/ -->
 
 # Example Gallery
 
@@ -13603,7 +13603,7 @@ are sent and nothing else on the desktop can get mixed into the input.
 
 ---
 
-<!-- Page: Examples / Pytest | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/pytest/ -->
+<!-- Page: Examples / Pytest | Source: https://pyflaui.dev/latest/examples/pytest/ -->
 
 # Pytest Example
 
@@ -13812,7 +13812,7 @@ The same fixtures also drive the recipes the docs include:
 
 ---
 
-<!-- Page: Examples / Unittest | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/unittest/ -->
+<!-- Page: Examples / Unittest | Source: https://pyflaui.dev/latest/examples/unittest/ -->
 
 # Unittest Example
 
@@ -13997,7 +13997,7 @@ FlaUI's own UI tests use.
 
 ---
 
-<!-- Page: Examples / Robot Framework | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/robot-framework/ -->
+<!-- Page: Examples / Robot Framework | Source: https://pyflaui.dev/latest/examples/robot-framework/ -->
 
 # Robot Framework (planned post-v1)
 
@@ -14032,7 +14032,7 @@ Notes:
 
 ---
 
-<!-- Page: Examples / Behave | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/behave/ -->
+<!-- Page: Examples / Behave | Source: https://pyflaui.dev/latest/examples/behave/ -->
 
 # Behave (BDD) Example
 
@@ -14233,7 +14233,7 @@ def step_checkbox_inverted(context) -> None:
 
 ---
 
-<!-- Page: Examples / TestPlan | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/testplan/ -->
+<!-- Page: Examples / TestPlan | Source: https://pyflaui.dev/latest/examples/testplan/ -->
 
 # Testplan Example
 
@@ -14375,7 +14375,7 @@ if __name__ == "__main__":
 
 ---
 
-<!-- Page: Examples / Element Cookbook | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/examples/element-cookbook/ -->
+<!-- Page: Examples / Element Cookbook | Source: https://pyflaui.dev/latest/examples/element-cookbook/ -->
 
 # Element Cookbook
 
@@ -14642,7 +14642,7 @@ The tree lives on the **Complex Controls** tab. The runnable test switches to th
 
 ---
 
-<!-- Page: Project / Motivation | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/motivation/ -->
+<!-- Page: Project / Motivation | Source: https://pyflaui.dev/latest/motivation/ -->
 
 # Motivation
 
@@ -14705,7 +14705,7 @@ platforms.
 
 ---
 
-<!-- Page: Project / Roadmap | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/roadmap/ -->
+<!-- Page: Project / Roadmap | Source: https://pyflaui.dev/latest/roadmap/ -->
 
 # Roadmap
 
@@ -14822,7 +14822,7 @@ nav and is intended as the at-a-glance overview of overall scale.*
 
 ---
 
-<!-- Page: Project / C# Parity Map | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/parity/ -->
+<!-- Page: Project / C# Parity Map | Source: https://pyflaui.dev/latest/parity/ -->
 
 <!-- Auto-generated by scripts/parity_audit.py. Do not edit manually. -->
 # FlaUI C# Parity Map
@@ -15522,7 +15522,7 @@ your `Automation` object and `automation_base` is `automation.automation_base`.
 
 ---
 
-<!-- Page: Project / Releases | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/release-plan/ -->
+<!-- Page: Project / Releases | Source: https://pyflaui.dev/latest/release-plan/ -->
 
 # Releases
 
@@ -15690,7 +15690,9 @@ Betas are tagged on every merge to `master`, so they never get a docs version of
 
 Runs are serialised by a `concurrency` group so two runs never push `gh-pages` at once. mike only
 touches version directories, `versions.json` and the root `index.html` redirect, so root-level
-files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
+files such as `llms.txt`, `llms-full.txt` and `CNAME` survive deploys. `CNAME` holds the custom
+domain, `pyflaui.dev`, which is set in **Settings → Pages**. Links to the old
+`amruthvvkp.github.io/flaui-uiautomation-wrapper` address redirect to it.
 
 !!! warning "One-time manual step (maintainer)"
     After the first run creates the `gh-pages` branch, go to **Settings → Pages → Build and
@@ -15701,12 +15703,27 @@ files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
 
 ---
 
-<!-- Page: Project / Changelog | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/changelog/ -->
+<!-- Page: Project / Changelog | Source: https://pyflaui.dev/latest/changelog/ -->
 
 <!-- Auto-generated by scripts/build_changelog.py from GitHub Releases. Do not edit manually. -->
 # Changelog
 
 Release notes are sourced live from [GitHub Releases](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases) at documentation build time.
+
+## [v1.0.0b31](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b31) — 2026-12-25 · pre-release
+
+## Changelog
+- docs: move the documentation to pyflaui.dev @amruthvvkp (#198)
+
+See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b30...v1.0.0b31) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0b31/
+- 📚 **Docs:** https://pyflaui.dev/
+- ⬇️ **Install:** `pip install flaui-uiautomation-wrapper==1.0.0b31`
+
+---
 
 ## [v1.0.0b30](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b30) — 2026-12-25 · pre-release
 
@@ -16275,7 +16292,7 @@ See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomati
 
 ---
 
-<!-- Page: Project / Upgrade Guide | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/ -->
+<!-- Page: Project / Upgrade Guide | Source: https://pyflaui.dev/latest/upgrade-guide/ -->
 
 # Upgrade guide
 
@@ -16300,8 +16317,8 @@ its plan before it changes anything.
 Upgrade this repository's UI automation from an older flaui-uiautomation-wrapper to 1.x.
 
 Read these first. They are the only source for API names; do not guess names or port them from C#:
-- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/index.md (old to new names)
-- https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt (index of the docs; fetch the pages you need)
+- https://pyflaui.dev/latest/upgrade-guide/index.md (old to new names)
+- https://pyflaui.dev/latest/llms.txt (index of the docs; fetch the pages you need)
 If the FlaUI skills are installed, use them too.
 
 Step 1: inspect, change nothing.
@@ -16348,7 +16365,7 @@ anything you were unsure about.
 
 For better results, install the [FlaUI agent skills](ai-agents.md) first. They teach the agent how to find
 elements and write tests with 1.x. If the agent cannot open web pages, download
-[`llms-full.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt) into the repository and tell it to read that file instead.
+[`llms-full.txt`](https://pyflaui.dev/llms-full.txt) into the repository and tell it to read that file instead.
 
 !!! warning "Review the result like any other change"
     Commit your work before you start, so the diff shows only the upgrade. Check that no assertion was
@@ -16655,7 +16672,7 @@ released version; **`latest`** tracks `master`.
 
 ---
 
-<!-- Page: Project / Security Policy | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/security/ -->
+<!-- Page: Project / Security Policy | Source: https://pyflaui.dev/latest/security/ -->
 
 # Security Policy
 
@@ -16670,7 +16687,7 @@ Security fixes are released for the **1.x** line only.
 | Version | Supported | Notes |
 |---------|-----------|-------|
 | 1.x (including `1.0.0` pre-releases) | ✅ | Fixes ship in the next patch or pre-release. |
-| 0.x | ❌ | Legacy experimental wrapper; please [upgrade](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/). |
+| 0.x | ❌ | Legacy experimental wrapper; please [upgrade](https://pyflaui.dev/latest/upgrade-guide/). |
 
 Python **3.11–3.15** on Windows is supported, matching `requires-python` in `pyproject.toml`.
 
@@ -16770,7 +16787,7 @@ with you.
 
 ---
 
-<!-- Page: Contributing / Guide | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/ -->
+<!-- Page: Contributing / Guide | Source: https://pyflaui.dev/latest/contributing/ -->
 
 # Contributing
 
@@ -16840,7 +16857,7 @@ and see the [Security Policy](security.md).
 
 ---
 
-<!-- Page: Contributing / Development Workflow | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/development/ -->
+<!-- Page: Contributing / Development Workflow | Source: https://pyflaui.dev/latest/contributing/development/ -->
 
 # Development workflow
 
@@ -17234,7 +17251,7 @@ Windows/OS specifics, and the current list of test skips/xfails) see
 
 ---
 
-<!-- Page: Contributing / Testing | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/testing/ -->
+<!-- Page: Contributing / Testing | Source: https://pyflaui.dev/latest/contributing/testing/ -->
 
 # Testing (pytest matrix)
 
@@ -17566,7 +17583,7 @@ Tracked-failure tests are tagged with `pytest-bug` markers linked to GitHub issu
 
 ---
 
-<!-- Page: Contributing / Porting C# Tests | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/contributing/porting-tests/ -->
+<!-- Page: Contributing / Porting C# Tests | Source: https://pyflaui.dev/latest/contributing/porting-tests/ -->
 
 # Porting C# tests
 
@@ -17717,7 +17734,7 @@ in both the WinForms and WPF applications.
 
 ---
 
-<!-- Page: Contributing / Bug Tracking | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/bug-tracking/ -->
+<!-- Page: Contributing / Bug Tracking | Source: https://pyflaui.dev/latest/bug-tracking/ -->
 
 # Bug Tracking with pytest-bug
 
@@ -17997,7 +18014,7 @@ bug_pass_word = "BUG-PASS"
 
 ---
 
-<!-- Page: Contributing / Agentic Guidelines | Source: https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/agentic-guidelines/ -->
+<!-- Page: Contributing / Agentic Guidelines | Source: https://pyflaui.dev/latest/agentic-guidelines/ -->
 
 # Agentic Guidelines
 

@@ -1,6 +1,6 @@
 # Event Handlers
 
-Register UI Automation event handlers from Python. The `register_*` methods on [`AutomationElement`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_element/index.md>) and [`AutomationBase`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_base/index.md>) return an `EventRegistration` handle that keeps the callback alive and can unregister it (also usable as a context manager).
+Register UI Automation event handlers from Python. The `register_*` methods on [`AutomationElement`](<https://pyflaui.dev/dev/api/automation_element/index.md>) and [`AutomationBase`](<https://pyflaui.dev/dev/api/automation_base/index.md>) return an `EventRegistration` handle that keeps the callback alive and can unregister it (also usable as a context manager).
 
 ```
 def on_invoked(element, event_id):

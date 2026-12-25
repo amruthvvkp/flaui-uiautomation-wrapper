@@ -1,6 +1,6 @@
 # Debug
 
-Element dumps and XPath locators, ported from `FlaUI.Core.Debug`. The same calls are available on every element as [`AutomationElement.details`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_element/index.md>) and `AutomationElement.get_xpath_to_element`. See [Utilities → Debugging elements](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/utilities/index.md#debugging-elements>) for a walkthrough.
+Element dumps and XPath locators, ported from `FlaUI.Core.Debug`. The same calls are available on every element as [`AutomationElement.details`](<https://pyflaui.dev/dev/api/automation_element/index.md>) and `AutomationElement.get_xpath_to_element`. See [Utilities → Debugging elements](<https://pyflaui.dev/dev/utilities/index.md#debugging-elements>) for a walkthrough.
 
 ## flaui.core.debug
 

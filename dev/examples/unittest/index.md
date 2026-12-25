@@ -10,7 +10,7 @@ uv run python -m unittest discover -s examples/unittest -v
 
 ## The suite
 
-`setUpClass` launches the application once for the class and `tearDownClass` disposes it, the `unittest` equivalent of the session fixture in the [pytest example](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/pytest/index.md>). Tests that change shared state undo it with `addCleanup`. The C\# tab shows the same suite in NUnit, the framework FlaUI's own UI tests use.
+`setUpClass` launches the application once for the class and `tearDownClass` disposes it, the `unittest` equivalent of the session fixture in the [pytest example](<https://pyflaui.dev/dev/examples/pytest/index.md>). Tests that change shared state undo it with `addCleanup`. The C\# tab shows the same suite in NUnit, the framework FlaUI's own UI tests use.
 
 ```
 """Example ``unittest`` suite driving the bundled WPF test application with FlaUI for Python.

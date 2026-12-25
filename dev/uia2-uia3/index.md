@@ -4,7 +4,7 @@ FlaUI targets two Windows UI Automation client stacks: **UIA2** (`System.Windows
 
 ## Choosing a stack
 
-Use the same entry point as today: construct [`flaui.modules.automation.Automation`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation/index.md>) with `UIAutomationTypes` from `flaui.lib.enums`.
+Use the same entry point as today: construct [`flaui.modules.automation.Automation`](<https://pyflaui.dev/dev/api/automation/index.md>) with `UIAutomationTypes` from `flaui.lib.enums`.
 
 ```
 from flaui.lib.enums import UIAutomationTypes
@@ -23,16 +23,16 @@ Phase 1 adds Python types that mirror `FlaUI.Core.AutomationBase` and the concre
 
 | Attribute | Purpose |
 | --- | --- |
-| `automation.automation_base` | Preferred typed API: [`AutomationBase`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_base/index.md>) subclass (`UIA2Automation` or `UIA3Automation` from `flaui.uia2` / `flaui.uia3`). |
+| `automation.automation_base` | Preferred typed API: [`AutomationBase`](<https://pyflaui.dev/dev/api/automation_base/index.md>) subclass (`UIA2Automation` or `UIA3Automation` from `flaui.uia2` / `flaui.uia3`). |
 | `automation.cs_automation` | Raw C\# instance for interop, libraries, and code that expects `FlaUI.UIA2.UIA2Automation` / `FlaUI.UIA3.UIA3Automation` (backward compatible). |
 
-[`AutomationElement.automation`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_element/index.md>) returns the same Python facade via `wrap_cs_automation`, so element trees and high-level `Automation` stay consistent.
+[`AutomationElement.automation`](<https://pyflaui.dev/dev/api/automation_element/index.md>) returns the same Python facade via `wrap_cs_automation`, so element trees and high-level `Automation` stay consistent.
 
 ## Process and mixing stacks
 
-Upstream guidance: **do not mix UIA2 and UIA3 in one process** in unsupported ways. A single [`Automation`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation/index.md>) instance uses one stack; use separate OS processes if you truly need both stacks at once.
+Upstream guidance: **do not mix UIA2 and UIA3 in one process** in unsupported ways. A single [`Automation`](<https://pyflaui.dev/dev/api/automation/index.md>) instance uses one stack; use separate OS processes if you truly need both stacks at once.
 
 ## Further reading
 
-- API: [`AutomationBase`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_base/index.md>), [`Automation`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation/index.md>)
+- API: [`AutomationBase`](<https://pyflaui.dev/dev/api/automation_base/index.md>), [`Automation`](<https://pyflaui.dev/dev/api/automation/index.md>)
 - Tracking issue for this work: [GitHub \#107](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/107>)

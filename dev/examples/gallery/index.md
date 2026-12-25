@@ -12,7 +12,7 @@ Complete, runnable automations of real applications. Each one is a plain Python 
 >
 > **Want a test suite instead of a script?**
 >
-> The [framework examples](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/index.md>) drive the same bundled app with pytest, unittest, behave and Testplan. The [Element Cookbook](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/element-cookbook/index.md>) has one recipe per control.
+> The [framework examples](<https://pyflaui.dev/dev/examples/index.md>) drive the same bundled app with pytest, unittest, behave and Testplan. The [Element Cookbook](<https://pyflaui.dev/dev/examples/element-cookbook/index.md>) has one recipe per control.
 
 ## Bundled WPF / WinForms test app
 

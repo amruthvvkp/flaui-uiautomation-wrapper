@@ -12,7 +12,7 @@ Control-by-control recipes against the bundled WPF test application. Each recipe
 > uv run pytest examples/pytest/test_element_cookbook.py -v
 > ```
 
-All recipes assume a `window` (the main `Window`) and a condition factory `cf`. The [pytest example](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/pytest/index.md>) shows how to get both. In C\#, `cf` is the lambda parameter of `FindFirstDescendant(cf => …)`.
+All recipes assume a `window` (the main `Window`) and a condition factory `cf`. The [pytest example](<https://pyflaui.dev/dev/examples/pytest/index.md>) shows how to get both. In C\#, `cf` is the lambda parameter of `FindFirstDescendant(cf => …)`.
 
 ## Interactive controls
 
@@ -204,4 +204,4 @@ var titleBar = window.TitleBar;    // .MinimizeButton / .MaximizeButton / .Resto
 >
 > **Title bar buttons**
 >
-> FlaUI finds the title bar buttons by their AutomationIds. Standard Win32 and Store windows expose them; the WPF test app's title bar does not. The [Calculator gallery](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/gallery/index.md#calculator>) script is an example where they work.
+> FlaUI finds the title bar buttons by their AutomationIds. Standard Win32 and Store windows expose them; the WPF test app's title bar does not. The [Calculator gallery](<https://pyflaui.dev/dev/examples/gallery/index.md#calculator>) script is an example where they work.

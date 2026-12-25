@@ -273,7 +273,7 @@ The journeys send real mouse and keyboard input, so they need an interactive, un
 
 The WinForms tree depends on what the process did before. When only UIA3 has been used, the controls of a tab page are in a `Pane` next to an empty `TabItem`. Once UIA2 has been used, its client-side proxies put them inside the `TabItem`. The WinForms element maps handle both (`tab_page` in `tests/test_utilities/elements/winforms_application/common.py`). In new tests, find controls by id or name from the page, not by their position in the tree. A few tests skip in a UIA3-only process, because WinForms sliders and scroll bars offer less there.
 
-Pytest's `faulthandler` plugin is switched off for the whole suite (`-p no:faulthandler` in `pyproject.toml`). Journeys kill app processes, so the UIA client keeps raising `RPC_S_SERVER_UNAVAILABLE` errors that Windows handles, during later tests as well. See [Troubleshooting](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/index.md#pytest-dies-with-fatal-python-error-aborted>).
+Pytest's `faulthandler` plugin is switched off for the whole suite (`-p no:faulthandler` in `pyproject.toml`). Journeys kill app processes, so the UIA client keeps raising `RPC_S_SERVER_UNAVAILABLE` errors that Windows handles, during later tests as well. See [Troubleshooting](<https://pyflaui.dev/dev/troubleshooting/index.md#pytest-dies-with-fatal-python-error-aborted>).
 
 ### Journeys covered
 
@@ -305,4 +305,4 @@ Neither test app opens a modal dialog, and `File > Exit` has no handler in eithe
 
 ## Known bug markers
 
-Tracked-failure tests are tagged with `pytest-bug` markers linked to GitHub issues. See [Bug tracking](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/bug-tracking/index.md>) for the full guide and the current list of marked issues.
+Tracked-failure tests are tagged with `pytest-bug` markers linked to GitHub issues. See [Bug tracking](<https://pyflaui.dev/dev/bug-tracking/index.md>) for the full guide and the current list of marked issues.

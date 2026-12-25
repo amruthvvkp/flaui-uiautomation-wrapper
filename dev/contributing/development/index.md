@@ -1,6 +1,6 @@
 # Development workflow
 
-This page collects the day-to-day commands and conventions for working on the wrapper. For testing specifics see [Testing](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/testing/index.md>) and [Porting C\# tests](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/porting-tests/index.md>).
+This page collects the day-to-day commands and conventions for working on the wrapper. For testing specifics see [Testing](<https://pyflaui.dev/dev/contributing/testing/index.md>) and [Porting C\# tests](<https://pyflaui.dev/dev/contributing/porting-tests/index.md>).
 
 ## UV package manager
 
@@ -103,7 +103,7 @@ uv run python scripts/benchmark_agent.py --sections cold --cold-runs 20
 
 `-n` sets the timed runs for snapshot, capture and scaling (default 10), `--cold-runs` the fresh processes per combination (default 10), and `--cycles` the find-plus-toggle cycles (default 500).
 
-All four scripts need an interactive desktop, because they launch the apps and click controls, so they are not run in CI. The v1 gate is wrapper overhead under 5 ms mean per operation, and `benchmark.py` exits 1 when any operation misses it. Absolute timings are printed for reference only: they come from Windows UIA and the app under test. Current numbers are on the [Performance](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/performance/index.md>) page.
+All four scripts need an interactive desktop, because they launch the apps and click controls, so they are not run in CI. The v1 gate is wrapper overhead under 5 ms mean per operation, and `benchmark.py` exits 1 when any operation misses it. Absolute timings are printed for reference only: they come from Windows UIA and the app under test. Current numbers are on the [Performance](<https://pyflaui.dev/dev/performance/index.md>) page.
 
 ## Exception handling
 
@@ -234,7 +234,7 @@ The Azure smoke legs install a uv-managed CPython (`uv python install`), so a ne
 | Azure | `windows-2025` | Windows Server 2025 | Hosted smoke on 3.11 and 3.15 |
 | Contributors | local machines | Windows 10 / 11 | Full suite locally (`uv run pytest`) |
 
-Each Azure smoke leg logs the exact OS caption and build number in its *Install and show Python* step. Windows 11-specific behavior (the Store Notepad and the new Paint) is handled by the markers listed in [Troubleshooting](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/index.md#known-pytest-skipsxfails-manual-list>).
+Each Azure smoke leg logs the exact OS caption and build number in its *Install and show Python* step. Windows 11-specific behavior (the Store Notepad and the new Paint) is handled by the markers listed in [Troubleshooting](<https://pyflaui.dev/dev/troubleshooting/index.md#known-pytest-skipsxfails-manual-list>).
 
 ### Clean wheel install smoke
 
@@ -269,9 +269,9 @@ Azure caches both the UV runtime/download cache and the project virtualenv with 
 
 Azure also builds package distributions to check the build. It does not upload or deploy anything.
 
-GitHub Actions publishes to PyPI and TestPyPI with Trusted Publishing and attestations (see [Release plan](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#how-releases-are-automated>)).
+GitHub Actions publishes to PyPI and TestPyPI with Trusted Publishing and attestations (see [Release plan](<https://pyflaui.dev/dev/release-plan/index.md#how-releases-are-automated>)).
 
-The docs are published by the GitHub Actions workflow `.github/workflows/docs.yml`, which deploys versioned docs to the `gh-pages` branch with mike (`dev`/`latest` on every push to `master`, `MAJOR.MINOR`/`stable` when a stable release is published, manual runs for backfills). See [Release plan → Automated deployment](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/index.md#automated-deployment-ci>).
+The docs are published by the GitHub Actions workflow `.github/workflows/docs.yml`, which deploys versioned docs to the `gh-pages` branch with mike (`dev`/`latest` on every push to `master`, `MAJOR.MINOR`/`stable` when a stable release is published, manual runs for backfills). See [Release plan → Automated deployment](<https://pyflaui.dev/dev/release-plan/index.md#automated-deployment-ci>).
 
 ## Documentation
 
@@ -289,7 +289,7 @@ uv run zensical serve -f zensical.toml          # local preview
 
 Regenerate `docs/_includes/flaui_versions.md` with `scripts/extract_versions.py` whenever `flaui/bin/Version.md` changes.
 
-`scripts/build_llms_txt.py` writes `docs/llms.txt` (a link index) and `docs/llms-full.txt` (the whole site as one Markdown file, with snippets expanded and the API reference rendered from docstrings). Both are gitignored and land at the site root. Links point at `latest/` unless you pass `--base-url` (or set `FLAUI_DOCS_BASE_URL`). See [Use with AI agents](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/ai-agents/index.md#llmstxt>).
+`scripts/build_llms_txt.py` writes `docs/llms.txt` (a link index) and `docs/llms-full.txt` (the whole site as one Markdown file, with snippets expanded and the API reference rendered from docstrings). Both are gitignored and land at the site root. Links point at `latest/` unless you pass `--base-url` (or set `FLAUI_DOCS_BASE_URL`). See [Use with AI agents](<https://pyflaui.dev/dev/ai-agents/index.md#llmstxt>).
 
 Zensical plugins configured in `zensical.toml` add the rest at build time:
 
@@ -301,4 +301,4 @@ Zensical plugins configured in `zensical.toml` add the rest at build time:
 
 ## Troubleshooting
 
-For common runtime issues (PythonNet bridge errors, element-not-found, timing/sync, DLL loading, Windows/OS specifics, and the current list of test skips/xfails) see [Troubleshooting](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/index.md>).
+For common runtime issues (PythonNet bridge errors, element-not-found, timing/sync, DLL loading, Windows/OS specifics, and the current list of test skips/xfails) see [Troubleshooting](<https://pyflaui.dev/dev/troubleshooting/index.md>).

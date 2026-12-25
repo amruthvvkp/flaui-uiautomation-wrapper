@@ -45,7 +45,7 @@ Three things stand out:
 
 ## Element name maps cost nothing extra
 
-A [name map](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md#build-a-name-map-for-your-elements>) runs its lookup every time you read a property. To see what that costs, the Simple Controls `TextBox` was found four ways:
+A [name map](<https://pyflaui.dev/dev/test-design/index.md#build-a-name-map-for-your-elements>) runs its lookup every time you read a property. To see what that costs, the Simple Controls `TextBox` was found four ways:
 
 - with a direct `window.find_first_descendant(...)`;
 - through the documented map in `examples/pytest/app_map.py`;
@@ -61,7 +61,7 @@ The table shows each map's average time minus the direct find:
 | Test-suite map vs direct | −12 | −0.4 | −9 | \+0.0 |
 | Creating one map page class | 0.17 | 0.15 | 0.15 | 0.15 |
 
-- **The map classes are nearly free.** A `BaseModel` page class takes under 0.01 ms to create. The test-suite map's classes take about 0.15 ms, because they are built on `BaseSettings` and re-read environment variables. That is one more reason to use [`BaseModel` for maps](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md#how-this-project-does-it>).
+- **The map classes are nearly free.** A `BaseModel` page class takes under 0.01 ms to create. The test-suite map's classes take about 0.15 ms, because they are built on `BaseSettings` and re-read environment variables. That is one more reason to use [`BaseModel` for maps](<https://pyflaui.dev/dev/test-design/index.md#how-this-project-does-it>).
 - **A narrow search can make a map faster than a direct find.** The test-suite map first finds the tab, then searches only that tab's direct children. On WinForms this beat a whole-window search by 9–12 ms.
 - **The cost to watch is waiting, not the lookup.** If a map switches to a tab and then waits for the UI to settle (`post_wait=True`), that wait adds 100 ms or more on every access to a tab that isn't already open.
 
@@ -235,7 +235,7 @@ No cycle failed on any combination. A cycle on WinForms takes as long as the Win
 - **Prefer patterns to mouse input** when the test is not about the mouse itself: `invoke()`, `toggle()`, `select()`, `is_checked = True`, or setting `text`.
 - **Use AutomationId when it exists.** It is the most stable locator, and the most stable locator saves more time on retries and reruns than any speed difference between locators.
 - **Wait on conditions, not fixed sleeps.** `Retry` and `expect(...)` return as soon as the condition holds. A `post_wait` or `time.sleep` always takes its full time.
-- **Try both automation types on WinForms.** UIA2 and UIA3 were within noise of each other here, but legacy apps vary. See [UIA2 vs UIA3](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/uia2-uia3/index.md>).
+- **Try both automation types on WinForms.** UIA2 and UIA3 were within noise of each other here, but legacy apps vary. See [UIA2 vs UIA3](<https://pyflaui.dev/dev/uia2-uia3/index.md>).
 
 ## Measure it yourself
 

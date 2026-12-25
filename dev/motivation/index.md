@@ -29,7 +29,7 @@ Several libraries can automate Windows UIs from Python. They differ in the techn
 
 - **You want the full FlaUI surface, not a subset.** Unlike RobotFlaUI (Robot Framework + XPath only), this wrapper exposes the complete FlaUI C\# API in idiomatic Python.
 - **You value type safety.** Every element, pattern, and coordinate type is backed by Pydantic, so you get autocompletion and validation before calls ever cross the interop boundary.
-- **You are not tied to one test runner.** Use it with pytest, unittest, Robot Framework, Behave, or your own harness — see the [Examples](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/pytest/index.md>).
+- **You are not tied to one test runner.** Use it with pytest, unittest, Robot Framework, Behave, or your own harness — see the [Examples](<https://pyflaui.dev/dev/examples/pytest/index.md>).
 - **You are migrating from C\#.** The 1:1 mapping (and side-by-side C\# snippets throughout these docs) makes porting existing FlaUI test suites straightforward.
 
 When another tool may be the better fit: choose **pywinauto** if you need pure-Python with no .NET runtime and want Win32 (non-UIA) support; choose **uiautomation** for a minimal dependency footprint; choose **WinAppDriver/Appium** if you are standardizing on the WebDriver protocol across platforms.

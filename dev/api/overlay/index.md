@@ -1,6 +1,6 @@
 # Overlay
 
-Visual-debugging overlays, ported from `FlaUI.Core.Overlay`. Each [`AutomationBase`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_base/index.md>) exposes an `OverlayManager` via `overlay_manager`; it draws a colored border around a screen rectangle for a short duration (the same mechanism used by `AutomationElement.draw_highlight`).
+Visual-debugging overlays, ported from `FlaUI.Core.Overlay`. Each [`AutomationBase`](<https://pyflaui.dev/dev/api/automation_base/index.md>) exposes an `OverlayManager` via `overlay_manager`; it draws a colored border around a screen rectangle for a short duration (the same mechanism used by `AutomationElement.draw_highlight`).
 
 ## flaui.core.overlay.OverlayManager
 

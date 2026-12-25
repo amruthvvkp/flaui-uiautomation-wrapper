@@ -10,13 +10,13 @@ FlaUI for Python is a clean, typed foundation for **building agent tools** on to
 >
 > **An enabling foundation, not a shipped feature**
 >
-> This library does **not** ship an MCP server or any built-in agent control. It is the *substrate* you would build one on. A reference MCP server / agent-tool example is tracked as a post-v1 item on the [Roadmap](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/roadmap/index.md#postv1-ecosystem-playwright-grade-polish-milestone>).
+> This library does **not** ship an MCP server or any built-in agent control. It is the *substrate* you would build one on. A reference MCP server / agent-tool example is tracked as a post-v1 item on the [Roadmap](<https://pyflaui.dev/dev/roadmap/index.md#postv1-ecosystem-playwright-grade-polish-milestone>).
 
 > [!TIP]
 >
 > **Agent skills and llms.txt**
 >
-> To teach an agent how to *use* FlaUI, install the `flaui` plugin for Claude Code or Codex, or point the agent at `llms.txt`. See [Use with AI agents](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/ai-agents/index.md>).
+> To teach an agent how to *use* FlaUI, install the `flaui` plugin for Claude Code or Codex, or point the agent at `llms.txt`. See [Use with AI agents](<https://pyflaui.dev/dev/ai-agents/index.md>).
 
 > [!WARNING]
 >

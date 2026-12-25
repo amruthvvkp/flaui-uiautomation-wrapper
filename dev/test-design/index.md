@@ -159,7 +159,7 @@ _ = app.complex.tree  # switching tabs can rebuild the Simple Controls subtree..
 second = app.simple.name_box  # ...but the property simply finds the box again
 ```
 
-A stored element points at one specific UI Automation node. That node goes stale when the app rebuilds that part of its UI: after switching tabs, closing a dialog, re-rendering a list, or restarting the app. Reading a stale element raises a COM error or `ElementNotFound`. A fresh lookup costs a few milliseconds ([measured](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/performance/index.md#element-name-maps-cost-nothing-extra>)), which is a good trade for never hitting a stale reference. The objects that are safe to keep are the ones that live as long as the app does: the `Automation`, the `Application`, and the main `Window`.
+A stored element points at one specific UI Automation node. That node goes stale when the app rebuilds that part of its UI: after switching tabs, closing a dialog, re-rendering a list, or restarting the app. Reading a stale element raises a COM error or `ElementNotFound`. A fresh lookup costs a few milliseconds ([measured](<https://pyflaui.dev/dev/performance/index.md#element-name-maps-cost-nothing-extra>)), which is a good trade for never hitting a stale reference. The objects that are safe to keep are the ones that live as long as the app does: the `Automation`, the `Application`, and the main `Window`.
 
 ### Tips for the map itself
 
@@ -196,7 +196,7 @@ boxes = window.find_all_descendants(cf.by_control_type(ControlType.CheckBox))
 topmost = min(boxes, key=lambda box: box.bounding_rectangle.top)
 ```
 
-[`by_class_name` and `by_framework_id`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/condition_factory/index.md>) and [XPath](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/index.md#xpath>) are worth a try too. If the tree looks wrong, try the other backend: [UIA2 and UIA3](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/uia2-uia3/index.md>) often expose different things for the same window.
+[`by_class_name` and `by_framework_id`](<https://pyflaui.dev/dev/api/condition_factory/index.md>) and [XPath](<https://pyflaui.dev/dev/advanced/index.md#xpath>) are worth a try too. If the tree looks wrong, try the other backend: [UIA2 and UIA3](<https://pyflaui.dev/dev/uia2-uia3/index.md>) often expose different things for the same window.
 
 ### 2\. Click relative to an element you can find
 
@@ -311,7 +311,7 @@ settings = ExampleSettings()  # created once at import; tests import this instan
 
 **Tips:**
 
-- **Always set an `env_prefix`.** Without one, a field called `path` would read your `PATH` variable. FlaUI's own settings use `FLAUI_` for the same reason (see [Configuration](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#environment-variables>)).
+- **Always set an `env_prefix`.** Without one, a field called `path` would read your `PATH` variable. FlaUI's own settings use `FLAUI_` for the same reason (see [Configuration](<https://pyflaui.dev/dev/configuration/index.md#environment-variables>)).
 - **Use pydantic's types to validate for you:** `FilePath` / `DirectoryPath` (must exist), enums (`UIAutomationTypes`), `Field(ge=...)` for ranges, and `SecretStr` for passwords, so they don't show up in logs or tracebacks.
 - **Create the settings object once** and import it everywhere, as with `settings = ExampleSettings()`. In tests, build a fresh `ExampleSettings()` with `monkeypatch.setenv(...)` to try other values.
 - **Don't commit `.env`.** Commit a `.env.example` that lists the variables instead.
@@ -423,7 +423,7 @@ def before_all(context) -> None:
 
 Use `before_feature` / `before_scenario` for narrower scopes, and reset UI state in `after_scenario`.
 
-Launch in the suite's `setup(self, env)` and clean up in `teardown(self, env)`. See the [Testplan example](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/testplan/index.md>). For isolation between groups of tests, put each group in its own `MultiTest`, with its own app.
+Launch in the suite's `setup(self, env)` and clean up in `teardown(self, env)`. See the [Testplan example](<https://pyflaui.dev/dev/examples/testplan/index.md>). For isolation between groups of tests, put each group in its own `MultiTest`, with its own app.
 
 ### Capture evidence on failure
 
@@ -474,13 +474,13 @@ def after_step(context, step) -> None:
             image.to_file(str(artifacts / f"{name}.png"))
 ```
 
-Upload the `artifacts/` folder from CI (it's git-ignored). With [C\# logging](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#c-logging>) turned on, `caplog` and the pytest report add a text timeline next to the image.
+Upload the `artifacts/` folder from CI (it's git-ignored). With [C\# logging](<https://pyflaui.dev/dev/configuration/index.md#c-logging>) turned on, `caplog` and the pytest report add a text timeline next to the image.
 
 ## More tips
 
 - **Prefer patterns to real input.** `invoke()`, `toggle()` and `text = ...` work through UI Automation patterns: they are fast, they work while the window is in the background, and nothing else on the desktop can interfere. Use the mouse and keyboard only when the app needs real input events.
 - **Never `sleep()` to wait for the UI.** Use `post_wait=` on input, `Retry.while_false(...)` for a condition, or `expect(element).to_...()` for an assertion that waits. Each of these returns as soon as the UI is ready, and each fails with a clear message when it isn't.
 - **Assert on enums, not strings.** `assert checkbox.toggle_state == ToggleState.On` keeps working when the UI language changes, and typos show up as errors.
-- **Mark platform limitations instead of deleting tests.** The project uses `skip_if_matrix`, `platform_limitation` and `pytest-bug` markers so a known problem stays visible. See [Bug tracking](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/bug-tracking/index.md>).
+- **Mark platform limitations instead of deleting tests.** The project uses `skip_if_matrix`, `platform_limitation` and `pytest-bug` markers so a known problem stays visible. See [Bug tracking](<https://pyflaui.dev/dev/bug-tracking/index.md>).
 - **Kill leftovers before the run.** A crashed or interrupted run can leave copies of the app running, and the next run may then attach to the wrong one. `tests/test_utilities/base.py` has a `force_close_test_application_process()` helper that ends stray test-app processes with `psutil`. Call something like it at the start of your session fixture.
-- **Running several copies or workers?** See [Multiple instances](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/multi-instance/index.md>).
+- **Running several copies or workers?** See [Multiple instances](<https://pyflaui.dev/dev/multi-instance/index.md>).

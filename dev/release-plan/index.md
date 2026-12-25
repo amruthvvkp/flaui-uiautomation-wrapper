@@ -1,6 +1,6 @@
 # Releases
 
-This page explains how FlaUI for Python is released, how to try a **beta**, and how the documentation is **versioned** so the docs you read match the package you installed. For what is done and what comes next, see the [Roadmap](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/roadmap/index.md>).
+This page explains how FlaUI for Python is released, how to try a **beta**, and how the documentation is **versioned** so the docs you read match the package you installed. For what is done and what comes next, see the [Roadmap](<https://pyflaui.dev/dev/roadmap/index.md>).
 
 | Channel | How to install | What you get |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ This page explains how FlaUI for Python is released, how to try a **beta**, and 
 >
 > **Coming from 0.x?**
 >
-> 1.0 is a ground-up rewrite, so **0.x and 1.x are not API-compatible**. See the [Upgrade guide](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/upgrade-guide/index.md>) before migrating.
+> 1.0 is a ground-up rewrite, so **0.x and 1.x are not API-compatible**. See the [Upgrade guide](<https://pyflaui.dev/dev/upgrade-guide/index.md>) before migrating.
 
 ## Testing a beta release
 
@@ -71,7 +71,7 @@ Each GitHub release links back to its PyPI version and the docs site (see `.gith
 
 ## Changelog page
 
-The [Changelog](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/changelog/index.md>) is generated at **docs build time** by `scripts/build_changelog.py`, which fetches published GitHub Releases (betas and stable) and renders their notes into a single page. It is gitignored and refreshes on every docs build, so it always matches GitHub Releases without manual upkeep. The fetch is build-safe: if the GitHub API is unreachable (offline local builds, rate limits) a small fallback page is written instead so the strict build never fails.
+The [Changelog](<https://pyflaui.dev/dev/changelog/index.md>) is generated at **docs build time** by `scripts/build_changelog.py`, which fetches published GitHub Releases (betas and stable) and renders their notes into a single page. It is gitignored and refreshes on every docs build, so it always matches GitHub Releases without manual upkeep. The fetch is build-safe: if the GitHub API is unreachable (offline local builds, rate limits) a small fallback page is written instead so the strict build never fails.
 
 ## Documentation versioning
 
@@ -134,7 +134,7 @@ The GitHub Actions workflow [`docs.yml`](<https://github.com/amruthvvkp/flaui-ui
 
 Betas are tagged on every merge to `master`, so they never get a docs version of their own; `dev` already tracks `master`. Use the manual run to backfill an older version: pick the tag in "Use workflow from", then enter the version and alias.
 
-Runs are serialised by a `concurrency` group so two runs never push `gh-pages` at once. mike only touches version directories, `versions.json` and the root `index.html` redirect, so root-level files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
+Runs are serialised by a `concurrency` group so two runs never push `gh-pages` at once. mike only touches version directories, `versions.json` and the root `index.html` redirect, so root-level files such as `llms.txt`, `llms-full.txt` and `CNAME` survive deploys. `CNAME` holds the custom domain, `pyflaui.dev`, which is set in **Settings → Pages**. Links to the old `amruthvvkp.github.io/flaui-uiautomation-wrapper` address redirect to it.
 
 > [!WARNING]
 >

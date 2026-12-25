@@ -59,7 +59,7 @@ Codex, and other agents that read the Agent Skills format, also load skill folde
 
 ## Upgrade an existing suite
 
-The upgrade guide has a [prompt for Claude Code, Codex and other agents](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/upgrade-guide/index.md#upgrade-a-test-suite-with-an-ai-agent>) that moves a whole test suite from 0.x or a 1.0 beta to 1.x.
+The upgrade guide has a [prompt for Claude Code, Codex and other agents](<https://pyflaui.dev/dev/upgrade-guide/index.md#upgrade-a-test-suite-with-an-ai-agent>) that moves a whole test suite from 0.x or a 1.0 beta to 1.x.
 
 ## llms.txt
 
@@ -67,10 +67,10 @@ The docs site publishes the [llms.txt](<https://llmstxt.org/>) files at its root
 
 | File | What it holds |
 | --- | --- |
-| [`llms.txt`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms.txt>) | An index: a summary, key facts, and one line per docs page. |
-| [`llms-full.txt`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt>) | All the docs in one Markdown file. Snippets are expanded from `examples/`, and the API reference is rendered from the docstrings. |
+| [`llms.txt`](<https://pyflaui.dev/llms.txt>) | An index: a summary, key facts, and one line per docs page. |
+| [`llms-full.txt`](<https://pyflaui.dev/llms-full.txt>) | All the docs in one Markdown file. Snippets are expanded from `examples/`, and the API reference is rendered from the docstrings. |
 
-Each published docs version has its own copy at its own root, for example `https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt`. The links inside each copy point at that version.
+Each published docs version has its own copy at its own root, for example `https://pyflaui.dev/latest/llms.txt`. The links inside each copy point at that version.
 
 Every page also has a Markdown copy: add `index.md` to its URL, or press **Copy as Markdown** at the top of the page. The links in `llms.txt` go to these copies.
 
@@ -80,10 +80,10 @@ Give `llms.txt` to an agent that can fetch pages on demand. Give `llms-full.txt`
 
 The library makes a good base for agent tools. Elements, patterns and input are plain Python calls with pydantic types, so wrapping `find`, `click`, `type` and pattern actions as [MCP](<https://modelcontextprotocol.io/>) tools, or any other tool interface, takes little code. An agent can then drive any Windows application.
 
-A first-party MCP server is planned. Its progress is tracked in [\#143](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/143>) and on the [Roadmap](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/roadmap/index.md>).
+A first-party MCP server is planned. Its progress is tracked in [\#143](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/143>) and on the [Roadmap](<https://pyflaui.dev/dev/roadmap/index.md>).
 
 > [!WARNING]
 >
 > **Responsible use**
 >
-> An agent that clicks and types into live applications can do real damage. Only automate applications and machines you are allowed to control. Scope tools to a known window or process rather than the whole desktop, and keep a person in the loop for anything that cannot be undone. See the [Agentic Guidelines](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/agentic-guidelines/index.md#use-with-ai-agents-and-mcp>).
+> An agent that clicks and types into live applications can do real damage. Only automate applications and machines you are allowed to control. Scope tools to a known window or process rather than the whole desktop, and keep a person in the loop for anything that cannot be undone. See the [Agentic Guidelines](<https://pyflaui.dev/dev/agentic-guidelines/index.md#use-with-ai-agents-and-mcp>).

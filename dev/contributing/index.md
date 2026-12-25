@@ -4,10 +4,10 @@ Welcome! Follow these steps to keep parity with FlaUI C\# and maintain quality.
 
 ## In this section
 
-- [Development Workflow](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/development/index.md>) — UV commands, code quality, pre-commit, exception handling, CI/CD, docs build.
-- [Testing](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/testing/index.md>) — the UIA2/UIA3 × WinForms/WPF pytest matrix, fixtures, `post_wait`, assertions.
-- [Porting C\# Tests](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/porting-tests/index.md>) — step-by-step process for porting from `FlaUI.Core.UITests`.
-- [Bug Tracking](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/bug-tracking/index.md>) — `pytest-bug` markers and the current list of known issues.
+- [Development Workflow](<https://pyflaui.dev/dev/contributing/development/index.md>) — UV commands, code quality, pre-commit, exception handling, CI/CD, docs build.
+- [Testing](<https://pyflaui.dev/dev/contributing/testing/index.md>) — the UIA2/UIA3 × WinForms/WPF pytest matrix, fixtures, `post_wait`, assertions.
+- [Porting C\# Tests](<https://pyflaui.dev/dev/contributing/porting-tests/index.md>) — step-by-step process for porting from `FlaUI.Core.UITests`.
+- [Bug Tracking](<https://pyflaui.dev/dev/bug-tracking/index.md>) — `pytest-bug` markers and the current list of known issues.
 
 ## Getting started
 
@@ -30,7 +30,7 @@ Welcome! Follow these steps to keep parity with FlaUI C\# and maintain quality.
 - Use `pytest.mark.xfail` for tracked failures (see Troubleshooting for current list).
 - Port C\# tests from `FlaUI.Core.UITests` and mirror logic.
 
-See [Testing](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/testing/index.md>) for the full fixture walkthrough, `post_wait`, and assertions, and [Porting C\# Tests](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/porting-tests/index.md>) for the step-by-step port process.
+See [Testing](<https://pyflaui.dev/dev/contributing/testing/index.md>) for the full fixture walkthrough, `post_wait`, and assertions, and [Porting C\# Tests](<https://pyflaui.dev/dev/contributing/porting-tests/index.md>) for the step-by-step port process.
 
 ## Code quality
 
@@ -39,7 +39,7 @@ See [Testing](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contr
 - Static analysis: `ty`, Pylint (score 9.5+), Bandit and Vulture, all configured in `pyproject.toml`
 - Python 3.11+ typing (modern `|` unions / `match`/`case` allowed; existing `typing` imports are fine too)
 
-See [Development Workflow](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/development/index.md>) for full command reference, pre-commit hooks, and CI/CD.
+See [Development Workflow](<https://pyflaui.dev/dev/contributing/development/index.md>) for full command reference, pre-commit hooks, and CI/CD.
 
 ## Packaging & dependencies
 
@@ -63,7 +63,7 @@ See [Development Workflow](<https://amruthvvkp.github.io/flaui-uiautomation-wrap
 
 ## Security issues
 
-Do **not** open a public issue or PR for a vulnerability. Report it privately through [GitHub Security Advisories](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/security/advisories/new>) and see the [Security Policy](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/security/index.md>).
+Do **not** open a public issue or PR for a vulnerability. Report it privately through [GitHub Security Advisories](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/security/advisories/new>) and see the [Security Policy](<https://pyflaui.dev/dev/security/index.md>).
 
 ## Useful references
 

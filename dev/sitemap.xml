@@ -1,267 +1,267 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/</loc>
+        <loc>https://pyflaui.dev/dev/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/</loc>
+        <loc>https://pyflaui.dev/dev/advanced/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/agentic-guidelines/</loc>
+        <loc>https://pyflaui.dev/dev/agentic-guidelines/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/ai-agents/</loc>
+        <loc>https://pyflaui.dev/dev/ai-agents/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/</loc>
+        <loc>https://pyflaui.dev/dev/api/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/application/</loc>
+        <loc>https://pyflaui.dev/dev/api/application/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation/</loc>
+        <loc>https://pyflaui.dev/dev/api/automation/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_base/</loc>
+        <loc>https://pyflaui.dev/dev/api/automation_base/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_element/</loc>
+        <loc>https://pyflaui.dev/dev/api/automation_element/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/cache_request/</loc>
+        <loc>https://pyflaui.dev/dev/api/cache_request/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/capturing/</loc>
+        <loc>https://pyflaui.dev/dev/api/capturing/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/collections/</loc>
+        <loc>https://pyflaui.dev/dev/api/collections/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/condition_factory/</loc>
+        <loc>https://pyflaui.dev/dev/api/condition_factory/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/debug/</loc>
+        <loc>https://pyflaui.dev/dev/api/debug/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/definitions/</loc>
+        <loc>https://pyflaui.dev/dev/api/definitions/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/drawing/</loc>
+        <loc>https://pyflaui.dev/dev/api/drawing/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/button/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/button/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/calendar/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/calendar/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/checkbox/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/checkbox/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/combobox/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/combobox/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/combobox_item/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/combobox_item/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/datagridview/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/datagridview/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/datetimepicker/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/datetimepicker/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/grid/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/grid/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/label/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/label/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/listbox/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/listbox/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/listbox_item/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/listbox_item/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/menu/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/menu/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/menu_item/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/menu_item/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/progressbar/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/progressbar/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/radiobutton/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/radiobutton/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/scrollbar/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/scrollbar/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/slider/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/slider/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/spinner/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/spinner/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/tab/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/tab/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/tab_item/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/tab_item/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/textbox/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/textbox/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/thumb/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/thumb/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/titlebar/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/titlebar/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/togglebutton/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/togglebutton/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/tree/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/tree/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/tree_item/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/tree_item/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/window/</loc>
+        <loc>https://pyflaui.dev/dev/api/elements/window/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/event_handlers/</loc>
+        <loc>https://pyflaui.dev/dev/api/event_handlers/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/exceptions/</loc>
+        <loc>https://pyflaui.dev/dev/api/exceptions/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/expectations/</loc>
+        <loc>https://pyflaui.dev/dev/api/expectations/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/identifiers/</loc>
+        <loc>https://pyflaui.dev/dev/api/identifiers/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/keyboard/</loc>
+        <loc>https://pyflaui.dev/dev/api/keyboard/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/logging/</loc>
+        <loc>https://pyflaui.dev/dev/api/logging/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/mouse/</loc>
+        <loc>https://pyflaui.dev/dev/api/mouse/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/overlay/</loc>
+        <loc>https://pyflaui.dev/dev/api/overlay/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/patterns/</loc>
+        <loc>https://pyflaui.dev/dev/api/patterns/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/retry/</loc>
+        <loc>https://pyflaui.dev/dev/api/retry/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/tools/</loc>
+        <loc>https://pyflaui.dev/dev/api/tools/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/wait/</loc>
+        <loc>https://pyflaui.dev/dev/api/wait/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/xpath_navigator/</loc>
+        <loc>https://pyflaui.dev/dev/api/xpath_navigator/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/basics/</loc>
+        <loc>https://pyflaui.dev/dev/basics/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/bug-tracking/</loc>
+        <loc>https://pyflaui.dev/dev/bug-tracking/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/changelog/</loc>
+        <loc>https://pyflaui.dev/dev/changelog/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/ci-cd/</loc>
+        <loc>https://pyflaui.dev/dev/ci-cd/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/concepts/</loc>
+        <loc>https://pyflaui.dev/dev/concepts/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/</loc>
+        <loc>https://pyflaui.dev/dev/configuration/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/</loc>
+        <loc>https://pyflaui.dev/dev/contributing/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/code-review-v1/</loc>
+        <loc>https://pyflaui.dev/dev/contributing/code-review-v1/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/development/</loc>
+        <loc>https://pyflaui.dev/dev/contributing/development/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/porting-tests/</loc>
+        <loc>https://pyflaui.dev/dev/contributing/porting-tests/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/testing/</loc>
+        <loc>https://pyflaui.dev/dev/contributing/testing/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/</loc>
+        <loc>https://pyflaui.dev/dev/examples/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/behave/</loc>
+        <loc>https://pyflaui.dev/dev/examples/behave/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/element-cookbook/</loc>
+        <loc>https://pyflaui.dev/dev/examples/element-cookbook/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/gallery/</loc>
+        <loc>https://pyflaui.dev/dev/examples/gallery/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/pytest/</loc>
+        <loc>https://pyflaui.dev/dev/examples/pytest/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/robot-framework/</loc>
+        <loc>https://pyflaui.dev/dev/examples/robot-framework/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/testplan/</loc>
+        <loc>https://pyflaui.dev/dev/examples/testplan/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/unittest/</loc>
+        <loc>https://pyflaui.dev/dev/examples/unittest/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/motivation/</loc>
+        <loc>https://pyflaui.dev/dev/motivation/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/multi-instance/</loc>
+        <loc>https://pyflaui.dev/dev/multi-instance/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/parity/</loc>
+        <loc>https://pyflaui.dev/dev/parity/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/performance/</loc>
+        <loc>https://pyflaui.dev/dev/performance/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/pythonic-api/</loc>
+        <loc>https://pyflaui.dev/dev/pythonic-api/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/release-plan/</loc>
+        <loc>https://pyflaui.dev/dev/release-plan/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/roadmap/</loc>
+        <loc>https://pyflaui.dev/dev/roadmap/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/security/</loc>
+        <loc>https://pyflaui.dev/dev/security/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/</loc>
+        <loc>https://pyflaui.dev/dev/test-design/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/</loc>
+        <loc>https://pyflaui.dev/dev/troubleshooting/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/uia2-uia3/</loc>
+        <loc>https://pyflaui.dev/dev/uia2-uia3/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/upgrade-guide/</loc>
+        <loc>https://pyflaui.dev/dev/upgrade-guide/</loc>
       </url>
       <url>
-        <loc>https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/utilities/</loc>
+        <loc>https://pyflaui.dev/dev/utilities/</loc>
       </url>
 </urlset>

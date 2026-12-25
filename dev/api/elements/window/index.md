@@ -5,7 +5,7 @@
 > **Usage notes**
 >
 > - **Bring the window to the front before mouse input.** Clicks land on whatever is on top at that point. When several app windows overlap (for example a test matrix), call `set_foreground()` first.
-> - **A stray popup can become the main window.** If a context menu or drop-down is left open, `get_main_window()` may return it instead of your form. See [Menu](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/menu/index.md>).
+> - **A stray popup can become the main window.** If a context menu or drop-down is left open, `get_main_window()` may return it instead of your form. See [Menu](<https://pyflaui.dev/dev/api/elements/menu/index.md>).
 
 ## flaui.core.automation\_elements.Window
 

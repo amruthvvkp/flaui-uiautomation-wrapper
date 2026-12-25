@@ -63,8 +63,8 @@ A living view of where **FlaUI for Python** is, what is shipped, what is in flig
 
 ### Phase 7 — Docs & Zensical ([milestone](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/14>))
 
-- [x] [Comprehensive production docs (\#86)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/86>): Python / C\# content tabs throughout, [C\# migration guide](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/upgrade-guide/index.md#migrating-from-flaui-c>)
-- [x] [Worked testing examples (\#69)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/69>): [Example Gallery](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/gallery/index.md>) and [Element Cookbook](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/element-cookbook/index.md>), all runnable
+- [x] [Comprehensive production docs (\#86)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/86>): Python / C\# content tabs throughout, [C\# migration guide](<https://pyflaui.dev/dev/upgrade-guide/index.md#migrating-from-flaui-c>)
+- [x] [Worked testing examples (\#69)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/69>): [Example Gallery](<https://pyflaui.dev/dev/examples/gallery/index.md>) and [Element Cookbook](<https://pyflaui.dev/dev/examples/element-cookbook/index.md>), all runnable
 - [x] [pytest sample suites (\#50)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/50>)
 - [x] [TestPlan sample suites (\#49)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/49>)
 - [x] [Behave sample suites (\#48)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/48>)
@@ -83,8 +83,8 @@ A living view of where **FlaUI for Python** is, what is shipped, what is in flig
 ### Phase 8 — Polish & v1.0 ([milestone](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/15>))
 
 - [x] [Polish and production readiness (\#85)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/85>): code review fixes, benchmarks, integration suite, Python/Windows matrix, static analysis, packaging, MIT license
-- [x] C\# parity gaps: Definitions enums, condition combinators, `FlaUI.Core.Debug`, capture settings and overlays, small Core gaps ([\#157](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157>), [\#158](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158>), [\#159](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159>), [\#160](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160>), [\#161](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161>)). See the [C\# Parity Map](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/parity/index.md>)
-- [x] Agent skills, Claude Code and Codex plugins, `llms.txt` ([Use with AI agents](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/ai-agents/index.md>))
+- [x] C\# parity gaps: Definitions enums, condition combinators, `FlaUI.Core.Debug`, capture settings and overlays, small Core gaps ([\#157](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/157>), [\#158](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/158>), [\#159](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/159>), [\#160](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/160>), [\#161](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/161>)). See the [C\# Parity Map](<https://pyflaui.dev/dev/parity/index.md>)
+- [x] Agent skills, Claude Code and Codex plugins, `llms.txt` ([Use with AI agents](<https://pyflaui.dev/dev/ai-agents/index.md>))
 - [x] Versioned docs and PyPI releases with provenance
 - [x] Release automation ([\#57](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/57>), [\#65](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/65>), [\#66](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/66>))
 
@@ -98,7 +98,7 @@ A living view of where **FlaUI for Python** is, what is shipped, what is in flig
 - [ ] [Lazy, re-resolving Locator API (\#140)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/140>)
 - [ ] [`pytest-flaui` plugin — fixtures, backend matrix, capture-on-failure (\#141)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/141>)
 - [ ] [`flaui-recorder` — record-and-generate scripts, inspired by FlaUIRecorder & Playwright codegen (\#142)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/142>)
-- [ ] [`flaui-mcp` — MCP server for agent-driven desktop automation (\#143)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/143>) (see [Use with AI agents](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/agentic-guidelines/index.md#use-with-ai-agents-and-mcp>))
+- [ ] [`flaui-mcp` — MCP server for agent-driven desktop automation (\#143)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/143>) (see [Use with AI agents](<https://pyflaui.dev/dev/agentic-guidelines/index.md#use-with-ai-agents-and-mcp>))
 
   - [ ] [Element-map (name mapping) schema in core (\#144)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/144>)
   - [ ] [MCP `control` profile — general desktop automation (\#145)](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/145>)

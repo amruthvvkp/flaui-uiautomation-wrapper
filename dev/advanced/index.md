@@ -12,11 +12,11 @@ XPath, combined conditions, tree walking, caching, retries, fluent assertions an
 > uv run pytest examples/pytest/test_advanced.py -v
 > ```
 >
-> The snippets assume `window`, `cf` (`automation.cf`) and `automation`, as in the [pytest example](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/pytest/index.md>).
+> The snippets assume `window`, `cf` (`automation.cf`) and `automation`, as in the [pytest example](<https://pyflaui.dev/dev/examples/pytest/index.md>).
 
 ## Element methods by type
 
-Each page in the [API Reference](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/index.md>) lists every method, including inherited ones. The highlights:
+Each page in the [API Reference](<https://pyflaui.dev/dev/api/index.md>) lists every method, including inherited ones. The highlights:
 
 - **Button**: `invoke`, `click`, `right_click`, `double_click`
 - **CheckBox**: `toggle`, `toggle_state`, `is_checked`
@@ -139,11 +139,11 @@ var found = window.FindAllDescendants(anyOf);
 var buttons = window.FindAllDescendants(buttonCondition);
 ```
 
-Other factory methods: `by_name`, `by_text`, `by_class_name`, `by_help_text`, `by_value`, `by_framework_id`, `by_framework_type`, `by_process_id`, `by_localized_control_type`. See the [Condition Factory reference](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/condition_factory/index.md>).
+Other factory methods: `by_name`, `by_text`, `by_class_name`, `by_help_text`, `by_value`, `by_framework_id`, `by_framework_type`, `by_process_id`, `by_localized_control_type`. See the [Condition Factory reference](<https://pyflaui.dev/dev/api/condition_factory/index.md>).
 
 ### Filtering results in Python
 
-`find_all_*` returns an `AutomationElementCollection`. It is a `list` with a few extra helpers (see [Pythonic API](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/pythonic-api/index.md#element-collections>)):
+`find_all_*` returns an `AutomationElementCollection`. It is a `list` with a few extra helpers (see [Pythonic API](<https://pyflaui.dev/dev/pythonic-api/index.md#element-collections>)):
 
 ```
 buttons = window.find_all_descendants(cf.by_control_type(ControlType.Button))
@@ -297,7 +297,7 @@ Thread.Sleep(250);
 
 ## Exception translation
 
-Every method that crosses into C\# is decorated with `@handle_csharp_exceptions`, which turns .NET exceptions into the [Python exception hierarchy](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/exceptions/index.md>). For example, a missing element raises `ElementNotFound`, and an unsupported pattern raises `PatternNotSupportedException`. Catch those, not `System.Exception`. If you add a new wrapper method, give it the same decorator.
+Every method that crosses into C\# is decorated with `@handle_csharp_exceptions`, which turns .NET exceptions into the [Python exception hierarchy](<https://pyflaui.dev/dev/api/exceptions/index.md>). For example, a missing element raises `ElementNotFound`, and an unsupported pattern raises `PatternNotSupportedException`. Catch those, not `System.Exception`. If you add a new wrapper method, give it the same decorator.
 
 ## Page objects
 

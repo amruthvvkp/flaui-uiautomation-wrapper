@@ -82,7 +82,7 @@ Get-ChildItem $bin
 
 Restore the files with `python -m pip install --force-reinstall --no-deps flaui-uiautomation-wrapper`, and ask your security team to allow-list the folder so it does not happen again.
 
-**Overridden.** If `FLAUI_BIN_HOME` is set, the DLLs load from that folder instead, and the bridge logs a warning saying so. Unset it unless you are testing another FlaUI build (see [Environment variables](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#environment-variables>)).
+**Overridden.** If `FLAUI_BIN_HOME` is set, the DLLs load from that folder instead, and the bridge logs a warning saying so. Unset it unless you are testing another FlaUI build (see [Environment variables](<https://pyflaui.dev/dev/configuration/index.md#environment-variables>)).
 
 ### Corporate proxies and offline installs
 
@@ -114,7 +114,7 @@ Open an [issue](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues
 - Verify `automation_id` spelling (use Accessibility Insights or FlaUIInspect).
 - Use `Retry.while_` for slow-loading UI.
 - Prefer `condition_factory.by_automation_id` over XPath when possible.
-- Log `element.details()` for a nearby element to see its real properties and patterns, and `element.get_xpath_to_element(desktop)` to get a locator for one you found another way. See [Debugging elements](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/utilities/index.md#debugging-elements>).
+- Log `element.details()` for a nearby element to see its real properties and patterns, and `element.get_xpath_to_element(desktop)` to get a locator for one you found another way. See [Debugging elements](<https://pyflaui.dev/dev/utilities/index.md#debugging-elements>).
 
 ## Timing and sync
 
@@ -147,16 +147,16 @@ These come from Windows, .NET or the UI frameworks themselves, not from FlaUI or
 
 | Control | Where | What happens | Workaround |
 | --- | --- | --- | --- |
-| [ComboBox](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/combobox/index.md>) | WinForms, UIA2 and UIA3 | `items` is empty, `select(index)` raises `ElementNotFound`, `expand()` does nothing ([\#75](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/75>)) | None through UI Automation; WPF works |
-| [ComboBox](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/combobox/index.md>) | WPF | The drop-down closes when its window loses focus | `set_foreground()` before `expand()` |
-| [ListBox](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/listbox/index.md>) | WinForms single-select | Can't return to "no selection" | Select the item you need instead of clearing |
-| [Tree](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/tree/index.md>) | WPF | Child items appear only after the parent expands ([\#76](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/76>)) | Wait for the children before indexing |
-| [Menu](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/menu/index.md>) | WinForms | Checkable menu items don't support Toggle ([\#78](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/78>)) | Use WPF, or read the state another way |
-| [Menu](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/menu/index.md>) | UIA3 + WinForms | Context menus are unreliable ([\#79](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/79>)) | Use UIA2 |
-| [Menu](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/menu/index.md>) / [Window](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/window/index.md>) | All | An open context menu can become the app's "main window" ([\#82](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/82>)) | Press Escape to close it |
-| [Slider](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/slider/index.md>) | UIA3 + WinForms | `value` is a percentage (0–100), not the slider's own range | Check `is_only_value` before setting `value` |
-| [Spinner](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/elements/spinner/index.md>) | WinForms, some Windows 11 builds | `NumericUpDown` is missing from the tree ([\#74](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/74>)) | None; WPF works |
-| [AutomationElement](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_element/index.md>) | UIA2 | `find_*_with_options` is not implemented ([\#80](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/80>)) | Use UIA3 |
+| [ComboBox](<https://pyflaui.dev/dev/api/elements/combobox/index.md>) | WinForms, UIA2 and UIA3 | `items` is empty, `select(index)` raises `ElementNotFound`, `expand()` does nothing ([\#75](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/75>)) | None through UI Automation; WPF works |
+| [ComboBox](<https://pyflaui.dev/dev/api/elements/combobox/index.md>) | WPF | The drop-down closes when its window loses focus | `set_foreground()` before `expand()` |
+| [ListBox](<https://pyflaui.dev/dev/api/elements/listbox/index.md>) | WinForms single-select | Can't return to "no selection" | Select the item you need instead of clearing |
+| [Tree](<https://pyflaui.dev/dev/api/elements/tree/index.md>) | WPF | Child items appear only after the parent expands ([\#76](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/76>)) | Wait for the children before indexing |
+| [Menu](<https://pyflaui.dev/dev/api/elements/menu/index.md>) | WinForms | Checkable menu items don't support Toggle ([\#78](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/78>)) | Use WPF, or read the state another way |
+| [Menu](<https://pyflaui.dev/dev/api/elements/menu/index.md>) | UIA3 + WinForms | Context menus are unreliable ([\#79](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/79>)) | Use UIA2 |
+| [Menu](<https://pyflaui.dev/dev/api/elements/menu/index.md>) / [Window](<https://pyflaui.dev/dev/api/elements/window/index.md>) | All | An open context menu can become the app's "main window" ([\#82](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/82>)) | Press Escape to close it |
+| [Slider](<https://pyflaui.dev/dev/api/elements/slider/index.md>) | UIA3 + WinForms | `value` is a percentage (0–100), not the slider's own range | Check `is_only_value` before setting `value` |
+| [Spinner](<https://pyflaui.dev/dev/api/elements/spinner/index.md>) | WinForms, some Windows 11 builds | `NumericUpDown` is missing from the tree ([\#74](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/74>)) | None; WPF works |
+| [AutomationElement](<https://pyflaui.dev/dev/api/automation_element/index.md>) | UIA2 | `find_*_with_options` is not implemented ([\#80](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues/80>)) | Use UIA3 |
 
 ## Known pytest skips/xfails (manual list)
 
@@ -170,12 +170,12 @@ These come from Windows, .NET or the UI frameworks themselves, not from FlaUI or
 
 ## Seeing what FlaUI is doing
 
-- Turn on FlaUI's C\# messages with `FLAUI_LOG_CSHARP=1` (or `enable_csharp_logging()`), and show them live in pytest with `-o log_cli=true --log-cli-level=DEBUG`. See [Configuration & logging](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#logging>).
-- If `get_main_window` gives up too early on a slow machine, raise the wait with `Automation(timeout=...)` or `FLAUI_MAIN_WINDOW_TIMEOUT` (milliseconds). See [Timeouts](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#timeouts>).
+- Turn on FlaUI's C\# messages with `FLAUI_LOG_CSHARP=1` (or `enable_csharp_logging()`), and show them live in pytest with `-o log_cli=true --log-cli-level=DEBUG`. See [Configuration & logging](<https://pyflaui.dev/dev/configuration/index.md#logging>).
+- If `get_main_window` gives up too early on a slow machine, raise the wait with `Automation(timeout=...)` or `FLAUI_MAIN_WINDOW_TIMEOUT` (milliseconds). See [Timeouts](<https://pyflaui.dev/dev/configuration/index.md#timeouts>).
 
 ## Slow tests
 
-- Narrow searches to a container and prefer patterns (`invoke()`, `toggle()`) to mouse clicks. See [Performance](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/performance/index.md>) for measured costs.
+- Narrow searches to a container and prefer patterns (`invoke()`, `toggle()`) to mouse clicks. See [Performance](<https://pyflaui.dev/dev/performance/index.md>) for measured costs.
 
 ## Pytest dies with "Fatal Python error: Aborted"
 

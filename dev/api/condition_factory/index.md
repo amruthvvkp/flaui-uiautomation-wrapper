@@ -352,7 +352,7 @@ Returns:
 
 ## Conditions
 
-Every condition supports `&`, `|` and `~` (or `and_()`, `or_()`, `not_()`). See [Combining conditions](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/index.md#combining-conditions>).
+Every condition supports `&`, `|` and `~` (or `and_()`, `or_()`, `not_()`). See [Combining conditions](<https://pyflaui.dev/dev/advanced/index.md#combining-conditions>).
 
 ## flaui.core.condition\_factory.ConditionBase
 

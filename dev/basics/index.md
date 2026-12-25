@@ -54,7 +54,7 @@ automation = Automation(UIAutomationTypes.UIA3)  # or UIAutomationTypes.UIA2
 var automation = new UIA3Automation(); // or new UIA2Automation()
 ```
 
-See [UIA2 vs UIA3](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/uia2-uia3/index.md>) for the details.
+See [UIA2 vs UIA3](<https://pyflaui.dev/dev/uia2-uia3/index.md>) for the details.
 
 ## 2\) Launch or attach
 
@@ -84,7 +84,7 @@ Console.WriteLine($"Launched: {window.Title}");
 
 ### Attaching to an existing app
 
-Attach when the app is already running, for example while debugging locally. `attach_or_launch()` attaches if a matching process exists and launches one otherwise. With several copies running, attach by PID instead. See [Multiple instances](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/multi-instance/index.md>).
+Attach when the app is already running, for example while debugging locally. `attach_or_launch()` attaches if a matching process exists and launches one otherwise. With several copies running, attach by PID instead. See [Multiple instances](<https://pyflaui.dev/dev/multi-instance/index.md>).
 
 ```
 automation.application.attach("notepad.exe")  # process name or PID
@@ -155,7 +155,7 @@ Console.WriteLine($"Checkbox is on: {cb.ToggleState == ToggleState.On}");
 cb.Toggle(); // put it back
 ```
 
-The [Element Cookbook](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/element-cookbook/index.md>) has a runnable recipe for every common control.
+The [Element Cookbook](<https://pyflaui.dev/dev/examples/element-cookbook/index.md>) has a runnable recipe for every common control.
 
 ### Programmatic vs mouse
 
@@ -199,8 +199,8 @@ Thread.Sleep(200);
 
 You've covered the basics: initialize → launch → find → interact.
 
-- **[Example Gallery](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/gallery/index.md>)**: complete scripts for Calculator, Notepad, and the bundled apps.
-- **[Advanced](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/index.md>)**: XPath, combined conditions, tree walking, caching, and retries.
-- **[Utilities](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/utilities/index.md>)**: waiting, keyboard and mouse, screenshots, and the other helpers ported from C\#.
-- **[Test design tips](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md>)**: element name maps, settings, and where to start the app.
-- **[Troubleshooting](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/index.md>)**: what to check when elements aren't found or tests are flaky.
+- **[Example Gallery](<https://pyflaui.dev/dev/examples/gallery/index.md>)**: complete scripts for Calculator, Notepad, and the bundled apps.
+- **[Advanced](<https://pyflaui.dev/dev/advanced/index.md>)**: XPath, combined conditions, tree walking, caching, and retries.
+- **[Utilities](<https://pyflaui.dev/dev/utilities/index.md>)**: waiting, keyboard and mouse, screenshots, and the other helpers ported from C\#.
+- **[Test design tips](<https://pyflaui.dev/dev/test-design/index.md>)**: element name maps, settings, and where to start the app.
+- **[Troubleshooting](<https://pyflaui.dev/dev/troubleshooting/index.md>)**: what to check when elements aren't found or tests are flaky.

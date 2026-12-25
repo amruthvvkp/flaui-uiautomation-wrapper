@@ -54,6 +54,6 @@ expect(field).to_have_value("42")
 expect(spinner).not_.to_be_visible(timeout=2000)  # negate any matcher with .not_
 ```
 
-Available matchers: `to_be_visible`, `to_be_enabled`, `to_be_offscreen`, `to_be_checked`, `to_have_name`, `to_have_text`, `to_have_value` — each with an optional `timeout` (milliseconds) and a `.not_` negation. Polling is built on the existing [`Retry`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/retry/index.md>) helper, so timeouts and intervals behave consistently with the rest of the library (`expect(el, timeout=5000, interval=100)`).
+Available matchers: `to_be_visible`, `to_be_enabled`, `to_be_offscreen`, `to_be_checked`, `to_have_name`, `to_have_text`, `to_have_value` — each with an optional `timeout` (milliseconds) and a `.not_` negation. Polling is built on the existing [`Retry`](<https://pyflaui.dev/dev/api/retry/index.md>) helper, so timeouts and intervals behave consistently with the rest of the library (`expect(el, timeout=5000, interval=100)`).
 
 `to_be_visible` also checks that Windows is showing the control's own window, when it has one. Prefer it to reading `is_offscreen` yourself: with UIA3, a WinForms control on an unselected tab can keep reporting `is_offscreen` as `False`.

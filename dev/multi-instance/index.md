@@ -71,7 +71,7 @@ window = automation.automation_base.from_handle(app.main_window_handle).as_windo
 var window = automation.FromHandle(app.MainWindowHandle).AsWindow();
 ```
 
-`app.get_main_window(automation)` returns the same window and also waits for it to appear (see [Timeouts](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md#timeouts>)).
+`app.get_main_window(automation)` returns the same window and also waits for it to appear (see [Timeouts](<https://pyflaui.dev/dev/configuration/index.md#timeouts>)).
 
 ### By process id
 
@@ -149,7 +149,7 @@ Some apps never start a second process. Calculator and the Windows 11 Notepad, f
 
 - Launching "again" gives you a new **window**, not a new process. Use `get_all_top_level_windows(automation)` on the one `Application`, or `window.modal_windows` for dialogs.
 - Tell the windows apart by title, or by a control inside them, rather than by process id.
-- See the [Notepad gallery script](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/gallery/index.md#notepad>) for finding a Store app's window when the process you launched exits straight away.
+- See the [Notepad gallery script](<https://pyflaui.dev/dev/examples/gallery/index.md#notepad>) for finding a Store app's window when the process you launched exits straight away.
 
 ## Cleaning up
 

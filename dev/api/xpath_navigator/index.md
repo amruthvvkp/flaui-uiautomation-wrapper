@@ -1,6 +1,6 @@
 # XPath Navigator
 
-Wraps the C\# `AutomationElementXPathNavigator` for manual XPath-based navigation of the UI Automation tree. For most use cases prefer [`find_first_by_x_path`](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/api/automation_element/index.md>) / `find_all_by_x_path`; obtain a navigator with `element.get_x_path_navigator()`.
+Wraps the C\# `AutomationElementXPathNavigator` for manual XPath-based navigation of the UI Automation tree. For most use cases prefer [`find_first_by_x_path`](<https://pyflaui.dev/dev/api/automation_element/index.md>) / `find_all_by_x_path`; obtain a navigator with `element.get_x_path_navigator()`.
 
 ## flaui.core.xpath\_navigator.AutomationElementXPathNavigator
 

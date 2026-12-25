@@ -185,16 +185,16 @@ The same fixtures also drive the recipes the docs include:
 
 | File | Docs page |
 | --- | --- |
-| `test_element_cookbook.py` | [Element Cookbook](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/examples/element-cookbook/index.md>): one test per control |
-| `test_advanced.py` | [Advanced](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/index.md>): XPath, conditions, caching, retry, `expect`, `post_wait` |
-| `test_configuration.py` | [Configuration & logging](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md>): C\# logging, timeouts, mouse speed |
-| `test_multi_instance.py` | [Multiple instances](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/multi-instance/index.md>): several copies of one app |
-| `test_coordinates.py` | [Test design tips](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md#when-an-element-cant-be-found>): clicking relative to an element you can find |
-| `test_utilities.py` | [Utilities](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/utilities/index.md>): Wait, keyboard, mouse, drawing, capture, highlight, tools |
-| `test_name_mapping.py`, `app_map.py`, `app_settings.py` | [Test design tips](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md>): element name maps and pydantic settings |
+| `test_element_cookbook.py` | [Element Cookbook](<https://pyflaui.dev/dev/examples/element-cookbook/index.md>): one test per control |
+| `test_advanced.py` | [Advanced](<https://pyflaui.dev/dev/advanced/index.md>): XPath, conditions, caching, retry, `expect`, `post_wait` |
+| `test_configuration.py` | [Configuration & logging](<https://pyflaui.dev/dev/configuration/index.md>): C\# logging, timeouts, mouse speed |
+| `test_multi_instance.py` | [Multiple instances](<https://pyflaui.dev/dev/multi-instance/index.md>): several copies of one app |
+| `test_coordinates.py` | [Test design tips](<https://pyflaui.dev/dev/test-design/index.md#when-an-element-cant-be-found>): clicking relative to an element you can find |
+| `test_utilities.py` | [Utilities](<https://pyflaui.dev/dev/utilities/index.md>): Wait, keyboard, mouse, drawing, capture, highlight, tools |
+| `test_name_mapping.py`, `app_map.py`, `app_settings.py` | [Test design tips](<https://pyflaui.dev/dev/test-design/index.md>): element name maps and pydantic settings |
 
 > [!TIP]
 >
 > **Keep skips/xfails in fixtures, not tests**
 >
-> The project's own suite (`tests/conftest.py`) launches all four combinations (UIA2/UIA3 × WinForms/WPF) and guards platform limitations in fixtures. See [Testing](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/contributing/testing/index.md>) for the matrix conventions.
+> The project's own suite (`tests/conftest.py`) launches all four combinations (UIA2/UIA3 × WinForms/WPF) and guards platform limitations in fixtures. See [Testing](<https://pyflaui.dev/dev/contributing/testing/index.md>) for the matrix conventions.
