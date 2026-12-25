@@ -177,6 +177,10 @@ def collect_python_classes() -> Dict[str, PyClass]:
 
 # C# names that Python deliberately spells differently, or that have no meaning in Python.
 MEMBERS_ELSEWHERE = {
+    ("UIA2Automation", "WrapNativeElement"),  # raw COM objects
+    ("UIA3Automation", "WrapNativeElement"),
+    ("UIA3Automation", "NativeAutomation"),
+    *(("UIA3Automation", f"NativeAutomation{version}") for version in range(2, 7)),
     ("ConditionBase", "And"),  # and_() and the & operator
     ("ConditionBase", "Or"),  # or_() and the | operator
     ("ConditionBase", "Not"),  # not_() and the ~ operator
@@ -194,35 +198,249 @@ MEMBERS_ELSEWHERE = {
 }
 
 # Members every C# pattern class carries for FlaUI's own use.
-PATTERN_PLUMBING = {"Automation", "EventIds", "FrameworkAutomationElement", "NativePattern", "PropertyIds"}
-
-# Types that need no Python class of their own, and what to use instead.
-BY_DESIGN = {
-    "ActionDisposable": "use a `with` block",
-    "AutomationElementExtensions": "methods on `AutomationElement`",
-    "Com": "COM error handling inside FlaUI",
-    "ConvertibleIdentifierBase": "base of `PropertyId` and `TextAttributeId`",
-    "Debug": "`flaui.core.debug`",
-    "ExpandCollapseAutomationElement": "`expand()` / `collapse()` on the elements that support them",
-    "ExtensionMethods": "methods on `Point`, `Rectangle` and the elements",
-    "FrameworkAutomationElementBase": "`AutomationElement` and its `properties`",
-    "IEventLibrary": "the `register_*` methods",
-    "IPatternLibrary": "`element.patterns`",
-    "IPropertyLibrary": "`element.properties`",
-    "MenuItems": "a Python `list` of `MenuItem`",
-    "OperatingSystem": "Python's `platform` and `sys.getwindowsversion()`",
-    "NullOverlayManager": "`OverlayManager`",
-    "OverlayRectangleForm": "`OverlayManager`",
-    "WinFormsOverlayManager": "`OverlayManager`",
-    "RetryResult`1": "`Retry` returns the value itself",
-    "RetrySettings": "keyword arguments of `Retry`",
-    "StringFormatter": "Python f-strings",
+PATTERN_PLUMBING = {
+    "Automation",
+    "EventIds",
+    "ExtendedNativePattern",
+    "FrameworkAutomationElement",
+    "NativePattern",
+    "PropertyIds",
 }
-BY_DESIGN_FOLDERS = {
-    "WindowsAPI": "Win32 plumbing inside FlaUI",
-    "Logging": "Python `logging`; see `enable_csharp_logging`",
-    "EventHandlers": "base class; `register_*` returns an `EventRegistration`",
-    "Infrastructure": "internal contract between FlaUI's own classes",
+
+_PATTERN_TYPE = re.compile(r"Pattern(Base`1)?$")
+_ID_TABLE = re.compile(r"^(?:I(?=[A-Z]))?(?P<pattern>\w+?)Pattern(?P<kind>PropertyIds|EventIds|EventIdIds)$")
+
+
+@dataclass(frozen=True)
+class Alternative:
+    """Why a C# type has no complete Python class, and what to use instead."""
+
+    why: str
+    use: str
+
+
+_WIN32_STRUCT = "Data layout for calls to Windows that FlaUI makes itself."
+_WIN32_CALLS = "Declarations of Windows functions that FlaUI calls itself."
+_EVENT_HANDLER = "Base class that turns a native callback into a C# one. Python passes a plain function instead."
+_LOGGER = "One of FlaUI's log targets. Python's `logging` already provides handlers."
+_CSHARP_LOG = "`flaui.core.logging.enable_csharp_logging`, then any `logging` handler"
+
+# Types in FlaUI.Core that need no Python class of their own.
+BY_DESIGN: Dict[str, Alternative] = {
+    # Core
+    "ActionDisposable": Alternative("Runs an action at the end of a C# `using` block.", "a `with` block"),
+    "Debug": Alternative(
+        "Static helpers. In Python they are module functions.",
+        "`flaui.core.debug.details`, `flaui.core.debug.get_xpath_to_element`",
+    ),
+    "FrameworkAutomationElementBase": Alternative(
+        "The backend half of an element. The element classes already expose what it offers.",
+        "`element.properties`, `element.patterns`",
+    ),
+    "IEventLibrary": Alternative(
+        "Lists the event ids of a backend. Handed out as the C# object.", "`automation_base.event_library`"
+    ),
+    "IPatternLibrary": Alternative(
+        "Lists the pattern ids of a backend. Handed out as the C# object.",
+        "`element.patterns`, or `automation_base.pattern_library` for the ids",
+    ),
+    "IPropertyLibrary": Alternative(
+        "Lists the property ids of a backend. Handed out as the C# object.",
+        "`element.properties`, or `automation_base.property_library` for the ids",
+    ),
+    # Tools
+    "Com": Alternative(
+        "Wraps COM calls and turns their error codes into exceptions, inside FlaUI.",
+        "the exceptions in `flaui.lib.exceptions`",
+    ),
+    "ExtensionMethods": Alternative(
+        "C# adds methods to existing types this way. In Python they are normal methods.",
+        "`flaui.lib.system.drawing.Point.distance`, `flaui.lib.system.drawing.Rectangle.center`",
+    ),
+    "OperatingSystem": Alternative("Windows version checks. Python has its own.", "`sys.getwindowsversion()`"),
+    "RetryResult`1": Alternative(
+        "Carries a value plus timing details. Python returns the value itself.",
+        "the return value of `flaui.core.tools.Retry.while_` and its siblings",
+    ),
+    "RetrySettings": Alternative(
+        "An options object. Python uses keyword arguments.",
+        "`timeout=`, `interval=`, `throw_on_timeout=` on `flaui.core.tools.Retry.while_`",
+    ),
+    "StringFormatter": Alternative("Formats sizes as text for FlaUI's video overlay.", "f-strings"),
+    # Infrastructure
+    "IPattern": Alternative("Empty marker shared by all patterns.", "`flaui.core.patterns.pattern_base.PatternBase`"),
+    "IAutomationElementEventIds": Alternative(
+        "Id table for events that belong to every element.", "`automation_base.event_library`"
+    ),
+    "IAutomationElementEventSubscriber": Alternative(
+        "Contract for registering events. The methods are on the element.",
+        "`element.register_automation_event` and the other `register_*` methods",
+    ),
+    "IAutomationElementEventUnsubscriber": Alternative(
+        "Contract for removing event handlers. Registering returns a handle that does it.",
+        "`flaui.core.event_handlers.EventRegistration.unregister`",
+    ),
+    "IAutomationElementFinder": Alternative(
+        "Contract for searching. The methods are on the element.",
+        "`element.find_first`, `element.find_all`",
+    ),
+    "IAutomationElementPatternAvailabilityPropertyIds": Alternative(
+        "Id table for \"is this pattern available\".", "`is_supported` on any pattern, e.g. `element.patterns.toggle`"
+    ),
+    "IAutomationElementPropertyIds": Alternative(
+        "Id table for properties that belong to every element.",
+        "`element.properties`, or `automation_base.property_library` for the ids",
+    ),
+    # Overlay
+    "NullOverlayManager": Alternative(
+        "Draws nothing. FlaUI's stand-in when overlays are off.", "don't call `element.draw_highlight`"
+    ),
+    "OverlayRectangleForm": Alternative(
+        "The window that forms one edge of a highlight.", "`flaui.core.overlay.OverlayManager.show`"
+    ),
+    "WinFormsOverlayManager": Alternative(
+        "The C# implementation behind the Python class.", "`flaui.core.overlay.OverlayManager`"
+    ),
+    # Logging
+    "ILogger": Alternative("FlaUI's logging contract.", _CSHARP_LOG),
+    "Logger": Alternative("Holds FlaUI's current log target.", _CSHARP_LOG),
+    "LoggerBase": Alternative("Base class of FlaUI's log targets.", _CSHARP_LOG),
+    "LogLevel": Alternative("FlaUI's log levels. Python has its own.", "`logging.DEBUG`, `logging.INFO`, ..."),
+    "ConsoleLogger": Alternative(_LOGGER, _CSHARP_LOG),
+    "DebugLogger": Alternative(_LOGGER, _CSHARP_LOG),
+    "TraceLogger": Alternative(_LOGGER, _CSHARP_LOG),
+    "EventLogger": Alternative("Raises an event per message. The Python bridge is built on it.", _CSHARP_LOG),
+    "NullLogger": Alternative("Discards messages.", "`flaui.core.logging.disable_csharp_logging`"),
+    # Identifiers, elements and pattern elements
+    "ConvertibleIdentifierBase": Alternative(
+        "Shared base that converts native values, inside FlaUI.",
+        "`flaui.core.identifiers.PropertyId`, `flaui.core.identifiers.TextAttributeId`",
+    ),
+    "AutomationElementExtensions": Alternative(
+        "C# adds methods to elements this way. In Python they are normal methods.",
+        "`element.as_button` and the other `as_*` methods, `element.draw_highlight`",
+    ),
+    "MenuItems": Alternative(
+        "A list with lookup by name.",
+        "`flaui.core.automation_elements.Menu.items` (a `list`), "
+        "`flaui.core.automation_elements.Menu.get_item_by_name`",
+    ),
+    "ExpandCollapseAutomationElement": Alternative(
+        "Base class that adds expanding. Python puts the methods on the elements that support it.",
+        "`flaui.core.automation_elements.ComboBox.expand`, or `element.patterns.expand_collapse`",
+    ),
+    # Event handlers
+    "ActiveTextPositionChangedEventHandlerBase": Alternative(
+        _EVENT_HANDLER, "`element.register_active_text_position_changed_event`"
+    ),
+    "AutomationEventHandlerBase": Alternative(_EVENT_HANDLER, "`element.register_automation_event`"),
+    "ElementEventHandlerBase": Alternative(_EVENT_HANDLER, "the `register_*` methods on the element"),
+    "EventHandlerBase": Alternative(_EVENT_HANDLER, "`flaui.core.event_handlers.EventRegistration`"),
+    "FocusChangedEventHandlerBase": Alternative(_EVENT_HANDLER, "`automation_base.register_focus_changed_event`"),
+    "NotificationEventHandlerBase": Alternative(_EVENT_HANDLER, "`element.register_notification_event`"),
+    "PropertyChangedEventHandlerBase": Alternative(_EVENT_HANDLER, "`element.register_property_changed_event`"),
+    "StructureChangedEventHandlerBase": Alternative(_EVENT_HANDLER, "`element.register_structure_changed_event`"),
+    "TextEditTextChangedEventHandlerBase": Alternative(
+        _EVENT_HANDLER, "`element.register_text_edit_text_changed_event_handler`"
+    ),
+    # Win32
+    "INPUT": Alternative(_WIN32_STRUCT, "`flaui.core.input.Mouse`, `flaui.core.input.Keyboard`"),
+    "INPUTUNION": Alternative(_WIN32_STRUCT, "`flaui.core.input.Mouse`, `flaui.core.input.Keyboard`"),
+    "HARDWAREINPUT": Alternative(_WIN32_STRUCT, "`flaui.core.input.Mouse`, `flaui.core.input.Keyboard`"),
+    "MOUSEINPUT": Alternative(_WIN32_STRUCT, "`flaui.core.input.Mouse`"),
+    "KEYBDINPUT": Alternative(_WIN32_STRUCT, "`flaui.core.input.Keyboard`"),
+    "POINTER_INFO": Alternative(_WIN32_STRUCT, "`flaui.core.input.Touch`"),
+    "POINTER_TOUCH_INFO": Alternative(_WIN32_STRUCT, "`flaui.core.input.Touch`"),
+    "CURSORINFO": Alternative(_WIN32_STRUCT, "`flaui.core.input.Mouse.position`"),
+    "ICONINFO": Alternative(_WIN32_STRUCT, "`flaui.core.capturing.MouseOverlay`"),
+    "POINT": Alternative(_WIN32_STRUCT, "`flaui.lib.system.drawing.Point`"),
+    "RECT": Alternative(_WIN32_STRUCT, "`flaui.lib.system.drawing.Rectangle`"),
+    "COLORREF": Alternative(_WIN32_STRUCT, "`flaui.lib.system.drawing.Color`"),
+    "MonitorInfo": Alternative(_WIN32_STRUCT, "`flaui.core.capturing.Capture.screen`"),
+    "SYSTEMTIME": Alternative(_WIN32_STRUCT, "`flaui.core.automation_elements.DateTimePicker.selected_date`"),
+    "Delegates": Alternative("Callback signatures for Windows functions.", "plain Python functions"),
+    "Gdi32": Alternative(_WIN32_CALLS, "`flaui.core.capturing.Capture`, or `ctypes.windll.gdi32`"),
+    "Kernel32": Alternative(_WIN32_CALLS, "`ctypes.windll.kernel32`"),
+    "Oleacc": Alternative(_WIN32_CALLS, "`flaui.core.tools.AccessibilityTextResolver`"),
+    "User32": Alternative(_WIN32_CALLS, "`flaui.core.input.Mouse`, `flaui.core.input.Keyboard`, or `ctypes.windll.user32`"),
+    "WindowsApiTools": Alternative("Helpers for the Windows calls above.", "`ctypes`"),
+}
+
+# Real gaps: no Python class, or members left out. The C# object still works.
+GAPS: Dict[str, Alternative] = {
+    "ITextAttributeLibrary": Alternative(
+        "Handed out as the C# object, so there is no autocompletion for the attribute names.",
+        "`automation_base.text_attribute_library`, with `flaui.core.text_range.TextRange.get_attribute_value`",
+    ),
+    "ITextRange2": Alternative(
+        "Adds one method, `ShowContextMenu`. Not wrapped yet; UIA3 only.",
+        "`text_range.raw_text_range.AsTextRange2().ShowContextMenu()`",
+    ),
+    "ITextRange3": Alternative(
+        "Adds cached and bulk reads, which only save time. Not wrapped yet; UIA3 only.",
+        "`flaui.core.text_range.TextRange.get_attribute_value`, `flaui.core.text_range.TextRange.get_children`",
+    ),
+    "ITreeWalker": Alternative(
+        "Handed out as the C# object, so results are raw C# elements. Not wrapped yet.",
+        "`element.parent`, `element.find_all_children`, or `automation.tree_walker`",
+    ),
+    "ITreeWalkerFactory": Alternative(
+        "Creates the tree walkers above. Handed out as the C# object.", "`automation_base.tree_walker_factory`"
+    ),
+    "ScrollPatternConstants": Alternative(
+        "One constant, `NoScroll`, meaning \"leave this direction alone\". Not wrapped yet.",
+        "pass `-1` to `flaui.core.patterns.scroll_pattern.ScrollPattern.set_scroll_percent`",
+    ),
+    "LegacyIAccessible": Alternative(
+        "Everything is wrapped except `GetIAccessible`, which returns a raw COM object.",
+        "`element.patterns.legacy_i_accessible`, or for the COM object "
+        "`element.raw_element.Patterns.LegacyIAccessible.Pattern.GetIAccessible()`",
+    ),
+}
+
+# Backend types that are not named after a FlaUI.Core counterpart.
+BACKEND: Dict[str, Alternative] = {
+    "AutomationElementConverter": Alternative(
+        "Converts elements between FlaUI and Windows, inside the backend.", "done for you by every `find_*` method"
+    ),
+    "ConditionConverter": Alternative(
+        "Converts search conditions for Windows, inside the backend.",
+        "`flaui.core.condition_factory.ConditionFactory`",
+    ),
+    "ControlTypeConverter": Alternative(
+        "Converts control types from Windows, inside the backend.", "`element.control_type`"
+    ),
+    "AnnotationTypeConverter": Alternative(
+        "Converts annotation types from Windows, inside the backend.", "`element.patterns.annotation`"
+    ),
+    "LandmarkTypeConverter": Alternative(
+        "Converts landmark types from Windows, inside the backend.", "`element.properties`"
+    ),
+    "StyleTypeConverter": Alternative(
+        "Converts style types from Windows, inside the backend.", "`element.patterns.styles`"
+    ),
+    "TextRangeConverter": Alternative(
+        "Converts text ranges between FlaUI and Windows, inside the backend.", "`flaui.core.text_range.TextRange`"
+    ),
+    "ValueConverter": Alternative(
+        "Converts property values from Windows, inside the backend.", "`element.properties`"
+    ),
+    "CacheRequestExtensions": Alternative(
+        "Converts cache requests for Windows, inside the backend.", "`flaui.core.cache_request.CacheRequest`"
+    ),
+    "PointExtensions": Alternative(
+        "Converts points for Windows, inside the backend.", "`flaui.lib.system.drawing.Point`"
+    ),
+    "RectangleExtensions": Alternative(
+        "Converts rectangles from Windows, inside the backend.", "`flaui.lib.system.drawing.Rectangle`"
+    ),
+    "AutomationObjectIds": Alternative(
+        "The backend's list of property, pattern and event ids.",
+        "`automation_base.property_library`, `automation_base.event_library`",
+    ),
+    "TextAttributes": Alternative(
+        "The backend's list of text attribute ids.", "`automation_base.text_attribute_library`"
+    ),
 }
 
 
@@ -241,19 +459,46 @@ def python_names(cs: CsType) -> List[str]:
     return names
 
 
-def reason_not_needed(cs: CsType) -> Optional[str]:
-    """Return why a C# type has no Python class on purpose.
+def alternative_for(cs: CsType) -> Optional[Alternative]:
+    """Return why a C# type is not fully wrapped and what to use instead.
 
     :param cs: The C# type.
-    :return: What to use instead, or ``None`` when the type is a gap.
+    :return: The explanation, or ``None`` when nobody has written one yet.
     """
-    if cs.assembly != "FlaUI.Core":
-        return "backend internals; choose the backend with `UIAutomationTypes`"
-    if cs.name.endswith("PropertyIds"):
-        return "id table; read the values from the pattern or `element.properties`"
-    if cs.name.endswith("EventIds"):
-        return "id table; used by the `register_*` methods"
-    return BY_DESIGN.get(cs.name) or BY_DESIGN_FOLDERS.get(cs.folder)
+    if table := _ID_TABLE.match(cs.name):
+        pattern = table["pattern"]
+        if table["kind"] == "PropertyIds":
+            return Alternative(
+                f"Id table for the {pattern} pattern. Python reads the values directly.",
+                f"`element.patterns.{to_snake_case(pattern)}`, or "
+                f"`automation_base.property_library.{pattern}` for the ids",
+            )
+        return Alternative(
+            f"Id table for the {pattern} pattern's events.",
+            f"`element.register_automation_event` with an id from `automation_base.event_library.{pattern}`",
+        )
+    if "LegacyIAccessiblePattern" in cs.name:
+        return GAPS["LegacyIAccessible"]
+    if cs.assembly == "FlaUI.Core":
+        return BY_DESIGN.get(cs.name) or GAPS.get(cs.name)
+    if cs.name in BACKEND:
+        return BACKEND[cs.name]
+    backend, base = cs.assembly.removeprefix("FlaUI."), cs.name[len("UIA2") :]
+    core = next((known[name] for known in (BY_DESIGN, GAPS) for name in (f"I{base}", f"{base}Base") if name in known), None)
+    if base == "TextRange":
+        core = Alternative("", "`flaui.core.text_range.TextRange`")
+    if core is None:
+        return None
+    return Alternative(f"The {backend} version of FlaUI.Core's `{_core_name(base)}`. It runs behind the Python API.", core.use)
+
+
+def _core_name(base: str) -> str:
+    """Return the FlaUI.Core type that a backend type implements.
+
+    :param base: The backend type's name without its ``UIA2`` or ``UIA3`` prefix.
+    :return: The interface or base class name.
+    """
+    return f"{base}Base" if f"{base}Base" in BY_DESIGN else f"I{base}"
 
 
 def classify(cs: CsType, py_classes: Dict[str, PyClass]) -> tuple[str, Optional[PyClass], List[str]]:
@@ -266,7 +511,8 @@ def classify(cs: CsType, py_classes: Dict[str, PyClass]) -> tuple[str, Optional[
     """
     py = next((py_classes[name] for name in python_names(cs) if name in py_classes), None)
     if py is None:
-        return ("by_design" if reason_not_needed(cs) else "missing"), None, sorted(cs.members)
+        gap = cs.assembly == "FlaUI.Core" and (cs.name in GAPS or alternative_for(cs) is None)
+        return ("missing" if gap else "by_design"), None, sorted(cs.members)
     if cs.kind == "enum" or not cs.members:
         return "covered", py, []
     missing = sorted(
@@ -275,10 +521,8 @@ def classify(cs: CsType, py_classes: Dict[str, PyClass]) -> tuple[str, Optional[
         if to_snake_case(m) not in py.members
         and m not in py.members
         and (cs.name, m) not in MEMBERS_ELSEWHERE
-        and not (cs.name.endswith(("Pattern", "PatternBase`1")) and m in PATTERN_PLUMBING)
+        and not (_PATTERN_TYPE.search(cs.name) and m in PATTERN_PLUMBING)
     )
-    if missing and cs.assembly != "FlaUI.Core":
-        return "by_design", None, missing
     return ("covered" if not missing else "partial"), py, missing
 
 
@@ -308,8 +552,8 @@ def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> st
         "## How to read this",
         "",
         "This page lists **every public type** in the three assemblies. Many of them are public only because",
-        "FlaUI's own assemblies need to reach them, so a Python class would add nothing. Those are marked ⚪,",
-        "and the notes say what to use instead:",
+        "FlaUI's own assemblies need to reach them, so a Python class would add nothing. Those are marked ⚪.",
+        "Every row that isn't ✅ says why, and what to use instead. The most common reasons:",
         "",
         "- **One pattern, several C# types.** C# splits the Toggle pattern into `ITogglePattern`,",
         "  `TogglePatternBase<T>`, `ITogglePatternPropertyIds` and one implementation per backend. Python has a",
@@ -317,6 +561,9 @@ def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> st
         "- **`FlaUI.UIA2` / `FlaUI.UIA3`** are the two backends behind that API. They still run, through C#;",
         "  you choose one with `UIAutomationTypes`.",
         "- **Win32, COM and logging helpers** are used inside FlaUI, or have a standard Python counterpart.",
+        "",
+        "In the last column, `element` is any `AutomationElement`, `text_range` is any `TextRange`, `automation` is",
+        "your `Automation` object and `automation_base` is `automation.automation_base`.",
         "",
         "🟡 and ❌ are the real gaps. Even those can be reached through the C# object, for example",
         "`element.raw_element`. `CustomNavigation` (GH-121) is not listed, because it exists only in raw COM.",
@@ -347,20 +594,17 @@ def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> st
         for folder in sorted(folders):
             out.append(f"### {folder}")
             out.append("")
-            out.append("| Type | Kind | Status | Notes |")
+            out.append("| C# type | Status | Why it isn't fully ported | Use in Python |")
             out.append("| --- | --- | --- | --- |")
-            for cs, status, _py, missing in sorted(folders[folder], key=lambda r: r[0].name):
-                if status == "missing":
-                    note = "no Python class"
-                elif status == "by_design":
-                    note = reason_not_needed(cs) or ""
-                elif status == "partial":
-                    shown = ", ".join(f"`{m}`" for m in missing[:6])
-                    extra = f" (+{len(missing) - 6} more)" if len(missing) > 6 else ""
-                    note = f"unwrapped: {shown}{extra}"
+            for cs, status, py, missing in sorted(folders[folder], key=lambda r: r[0].name):
+                if status == "covered":
+                    why, use = "", f"`{py.module}.{py.name}`"
                 else:
-                    note = ""
-                out.append(f"| {cs.name} | {cs.kind} | {icon[status]} | {note} |")
+                    found = alternative_for(cs) or Alternative("Not explained yet.", "the C# object")
+                    why, use = found.why, found.use
+                    if status == "partial" and not all(m in why for m in missing):
+                        why += " Left out: " + ", ".join(f"`{m}`" for m in missing) + "."
+                out.append(f"| `{cs.name.split('`')[0]}` | {icon[status]} | {why} | {use} |")
             out.append("")
     return "\n".join(out)
 
