@@ -2,6 +2,38 @@
 
 Release notes are sourced live from [GitHub Releases](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases>) at documentation build time.
 
+## [v1.0.0b27](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b27>) — 2026-12-25 · pre-release
+
+## Changelog
+
+- build(license): switch to MIT and add third-party notices @amruthvvkp (\#191)
+
+See details of [all code changes](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b26...v1.0.0>) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0/
+- 📚 **Docs:** https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+- 🧪 Pre-releases are opt-in: `pip install --pre flaui-uiautomation-wrapper` (or pin `==1.0.0`)
+
+---
+
+## [v1.0.0b26](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b26>) — 2026-12-25 · pre-release
+
+## Changelog
+
+- fix: launch without waiting for a window, and WinForms tests on UIA3 alone @amruthvvkp (\#194)
+
+See details of [all code changes](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b25...v1.0.0>) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0/
+- 📚 **Docs:** https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+- 🧪 Pre-releases are opt-in: `pip install --pre flaui-uiautomation-wrapper` (or pin `==1.0.0`)
+
+---
+
 ## [v1.0.0b25](<https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b25>) — 2026-12-25 · pre-release
 
 ## Changelog
