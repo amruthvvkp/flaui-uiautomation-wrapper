@@ -1,94 +1,114 @@
 # FlaUI for Python
 
-> Complete Windows UI Automation for Python with 1:1 FlaUI parity
+> Complete Windows UI Automation for Python with 1:1 FlaUI parity. A PythonNet port of the C# FlaUI library for Windows UI Automation (UIA2 and UIA3), typed with pydantic, for test automation and AI computer-use agents.
 
-## Documentation
+Key facts:
 
-- [Advanced](<https://pyflaui.dev/1.0/advanced/index.md>)
-- [Agentic Guidelines](<https://pyflaui.dev/1.0/agentic-guidelines/index.md>)
-- [Use with AI agents](<https://pyflaui.dev/1.0/ai-agents/index.md>)
-- [Application](<https://pyflaui.dev/1.0/api/application/index.md>)
-- [Automation](<https://pyflaui.dev/1.0/api/automation/index.md>)
-- [AutomationBase (UIA facades)](<https://pyflaui.dev/1.0/api/automation_base/index.md>)
-- [Automation Element](<https://pyflaui.dev/1.0/api/automation_element/index.md>)
-- [Cache Request](<https://pyflaui.dev/1.0/api/cache_request/index.md>)
-- [Capturing & Video](<https://pyflaui.dev/1.0/api/capturing/index.md>)
-- [Collections](<https://pyflaui.dev/1.0/api/collections/index.md>)
-- [Condition Factory](<https://pyflaui.dev/1.0/api/condition_factory/index.md>)
-- [Debug](<https://pyflaui.dev/1.0/api/debug/index.md>)
-- [Definitions (enums)](<https://pyflaui.dev/1.0/api/definitions/index.md>)
-- [Drawing](<https://pyflaui.dev/1.0/api/drawing/index.md>)
-- [Button](<https://pyflaui.dev/1.0/api/elements/button/index.md>)
-- [Calendar](<https://pyflaui.dev/1.0/api/elements/calendar/index.md>)
-- [CheckBox](<https://pyflaui.dev/1.0/api/elements/checkbox/index.md>)
-- [ComboBox](<https://pyflaui.dev/1.0/api/elements/combobox/index.md>)
-- [ComboBoxItem](<https://pyflaui.dev/1.0/api/elements/combobox_item/index.md>)
-- [DataGridView](<https://pyflaui.dev/1.0/api/elements/datagridview/index.md>)
-- [DateTimePicker](<https://pyflaui.dev/1.0/api/elements/datetimepicker/index.md>)
-- [Grid](<https://pyflaui.dev/1.0/api/elements/grid/index.md>)
-- [Label](<https://pyflaui.dev/1.0/api/elements/label/index.md>)
-- [ListBox](<https://pyflaui.dev/1.0/api/elements/listbox/index.md>)
-- [ListBoxItem](<https://pyflaui.dev/1.0/api/elements/listbox_item/index.md>)
-- [Menu](<https://pyflaui.dev/1.0/api/elements/menu/index.md>)
-- [MenuItem](<https://pyflaui.dev/1.0/api/elements/menu_item/index.md>)
-- [ProgressBar](<https://pyflaui.dev/1.0/api/elements/progressbar/index.md>)
-- [RadioButton](<https://pyflaui.dev/1.0/api/elements/radiobutton/index.md>)
-- [ScrollBar](<https://pyflaui.dev/1.0/api/elements/scrollbar/index.md>)
-- [Slider](<https://pyflaui.dev/1.0/api/elements/slider/index.md>)
-- [Spinner](<https://pyflaui.dev/1.0/api/elements/spinner/index.md>)
-- [Tab](<https://pyflaui.dev/1.0/api/elements/tab/index.md>)
-- [TabItem](<https://pyflaui.dev/1.0/api/elements/tab_item/index.md>)
-- [TextBox](<https://pyflaui.dev/1.0/api/elements/textbox/index.md>)
-- [Thumb](<https://pyflaui.dev/1.0/api/elements/thumb/index.md>)
-- [TitleBar](<https://pyflaui.dev/1.0/api/elements/titlebar/index.md>)
-- [ToggleButton](<https://pyflaui.dev/1.0/api/elements/togglebutton/index.md>)
-- [Tree](<https://pyflaui.dev/1.0/api/elements/tree/index.md>)
-- [TreeItem](<https://pyflaui.dev/1.0/api/elements/tree_item/index.md>)
-- [Window](<https://pyflaui.dev/1.0/api/elements/window/index.md>)
-- [Event Handlers](<https://pyflaui.dev/1.0/api/event_handlers/index.md>)
-- [Exceptions](<https://pyflaui.dev/1.0/api/exceptions/index.md>)
-- [Expectations](<https://pyflaui.dev/1.0/api/expectations/index.md>)
-- [Identifiers](<https://pyflaui.dev/1.0/api/identifiers/index.md>)
-- [Overview](<https://pyflaui.dev/1.0/api/index.md>)
-- [Keyboard](<https://pyflaui.dev/1.0/api/keyboard/index.md>)
-- [Logging](<https://pyflaui.dev/1.0/api/logging/index.md>)
-- [Mouse](<https://pyflaui.dev/1.0/api/mouse/index.md>)
-- [Overlay](<https://pyflaui.dev/1.0/api/overlay/index.md>)
-- [Patterns](<https://pyflaui.dev/1.0/api/patterns/index.md>)
-- [Retry](<https://pyflaui.dev/1.0/api/retry/index.md>)
-- [Tools & Utilities](<https://pyflaui.dev/1.0/api/tools/index.md>)
-- [Wait](<https://pyflaui.dev/1.0/api/wait/index.md>)
-- [XPath Navigator](<https://pyflaui.dev/1.0/api/xpath_navigator/index.md>)
-- [Basics](<https://pyflaui.dev/1.0/basics/index.md>)
-- [Bug Tracking](<https://pyflaui.dev/1.0/bug-tracking/index.md>)
-- [Changelog](<https://pyflaui.dev/1.0/changelog/index.md>)
-- [Running on CI/CD](<https://pyflaui.dev/1.0/ci-cd/index.md>)
-- [Concepts](<https://pyflaui.dev/1.0/concepts/index.md>)
-- [Configuration & logging](<https://pyflaui.dev/1.0/configuration/index.md>)
-- [Guide](<https://pyflaui.dev/1.0/contributing/index.md>)
-- [v1 code review audit (GH-85)](<https://pyflaui.dev/1.0/contributing/code-review-v1/index.md>)
-- [Development Workflow](<https://pyflaui.dev/1.0/contributing/development/index.md>)
-- [Porting C\# Tests](<https://pyflaui.dev/1.0/contributing/porting-tests/index.md>)
-- [Testing](<https://pyflaui.dev/1.0/contributing/testing/index.md>)
-- [Behave](<https://pyflaui.dev/1.0/examples/behave/index.md>)
-- [Element Cookbook](<https://pyflaui.dev/1.0/examples/element-cookbook/index.md>)
-- [Gallery](<https://pyflaui.dev/1.0/examples/gallery/index.md>)
-- [Overview](<https://pyflaui.dev/1.0/examples/index.md>)
-- [Pytest](<https://pyflaui.dev/1.0/examples/pytest/index.md>)
-- [Robot Framework](<https://pyflaui.dev/1.0/examples/robot-framework/index.md>)
-- [TestPlan](<https://pyflaui.dev/1.0/examples/testplan/index.md>)
-- [Unittest](<https://pyflaui.dev/1.0/examples/unittest/index.md>)
-- [Home](<https://pyflaui.dev/1.0/index.md>)
-- [Motivation](<https://pyflaui.dev/1.0/motivation/index.md>)
-- [Multiple instances](<https://pyflaui.dev/1.0/multi-instance/index.md>)
-- [C\# Parity Map](<https://pyflaui.dev/1.0/parity/index.md>)
-- [Performance](<https://pyflaui.dev/1.0/performance/index.md>)
-- [Pythonic API](<https://pyflaui.dev/1.0/pythonic-api/index.md>)
-- [Releases](<https://pyflaui.dev/1.0/release-plan/index.md>)
-- [Roadmap](<https://pyflaui.dev/1.0/roadmap/index.md>)
-- [Security Policy](<https://pyflaui.dev/1.0/security/index.md>)
-- [Test design tips](<https://pyflaui.dev/1.0/test-design/index.md>)
-- [Troubleshooting](<https://pyflaui.dev/1.0/troubleshooting/index.md>)
-- [UIA2 vs UIA3](<https://pyflaui.dev/1.0/uia2-uia3/index.md>)
-- [Upgrade Guide](<https://pyflaui.dev/1.0/upgrade-guide/index.md>)
-- [Utilities](<https://pyflaui.dev/1.0/utilities/index.md>)
+- Install with `pip install flaui-uiautomation-wrapper`. Windows only, 64-bit CPython 3.11-3.15, .NET Framework 4.8.
+- Call `flaui.lib.pythonnet_bridge.setup_pythonnet_bridge()` before importing any other `flaui` module or C# type.
+- The API mirrors FlaUI C# in snake_case: `FindFirstDescendant` is `find_first_descendant`.
+- FlaUI timeouts are in milliseconds; `post_wait` floats are seconds.
+- Agent skills and a Claude Code / Codex plugin live in the repository: https://github.com/amruthvvkp/flaui-uiautomation-wrapper (see https://pyflaui.dev/stable/ai-agents/).
+- The full documentation in one file: https://pyflaui.dev/stable/llms-full.txt
+
+## Home
+
+- [Home](https://pyflaui.dev/stable/index.md): Automate any Windows application — WinForms, WPF, Win32, or Store apps — from Python with a clean, fully typed API that maps 1:1 to the battle-tested FlaUI...
+
+## Guide
+
+- [Basics](https://pyflaui.dev/stable/basics/index.md): A quick walkthrough: initialize, launch or attach, find, and interact with Windows UI elements.
+- [UIA2 vs UIA3](https://pyflaui.dev/stable/uia2-uia3/index.md): FlaUI targets two Windows UI Automation client stacks: UIA2 (System.Windows.Automation) and UIA3 (IUIAutomation via COM).
+- [Advanced](https://pyflaui.dev/stable/advanced/index.md): XPath, combined conditions, tree walking, caching, retries, fluent assertions and input timing.
+- [Utilities](https://pyflaui.dev/stable/utilities/index.md): FlaUI ships a set of helpers alongside the element API: waiting and retrying, keyboard and mouse input, the System.Drawing value types, screenshots,...
+- [Test design tips](https://pyflaui.dev/stable/test-design/index.md): Patterns that keep a UI automation suite readable, fast and dependable as it grows.
+- [Pythonic API](https://pyflaui.dev/stable/pythonic-api/index.md): Beyond the 1:1 FlaUI surface, the wrapper adds a few ergonomic, Python-native conveniences so tests read naturally and clean up after themselves.
+- [Configuration & logging](https://pyflaui.dev/stable/configuration/index.md): This page covers everything you can configure in FlaUI for Python: logging (both the library's own Python messages and the C# messages from FlaUI itself),...
+- [Multiple instances](https://pyflaui.dev/stable/multi-instance/index.md): This page covers driving several copies of the same application at once, attaching to one specific copy that's already running, and telling apart windows...
+- [Concepts](https://pyflaui.dev/stable/concepts/index.md): Understand the platforms, patterns, and limitations before scaling your suites.
+- [Performance](https://pyflaui.dev/stable/performance/index.md): FlaUI for Python is a thin layer over FlaUI C#, and the numbers below show that.
+- [Running on CI/CD](https://pyflaui.dev/stable/ci-cd/index.md): Desktop UI automation is different from web or unit testing: it drives real windows on a real Windows desktop.
+- [Use with AI agents](https://pyflaui.dev/stable/ai-agents/index.md): FlaUI for Python ships three things for AI coding agents and computer-use agents:
+- [Troubleshooting](https://pyflaui.dev/stable/troubleshooting/index.md): Common issues, fixes, and known test skips/xfails.
+
+## API Reference
+
+- [Overview](https://pyflaui.dev/stable/api/index.md): Auto-generated with mkdocstrings from the FlaUI Python wrapper.
+- [Automation](https://pyflaui.dev/stable/api/automation/index.md): UIAutomation constructed wrapper for FlaUI usage.
+- [AutomationBase (UIA facades)](https://pyflaui.dev/stable/api/automation_base/index.md): Delegates to a C# FlaUI.Core.AutomationBase instance (UIA2 or UIA3).
+- [Application](https://pyflaui.dev/stable/api/application/index.md): Wrapper for an application which should be automated
+- [Condition Factory](https://pyflaui.dev/stable/api/condition_factory/index.md): Every condition supports &, | and ~ (or and(), or(), not_()).
+- [Automation Element](https://pyflaui.dev/stable/api/automation_element/index.md): UI element which can be used in automation
+- [Identifiers](https://pyflaui.dev/stable/api/identifiers/index.md): Thin Python wrappers around the C# FlaUI.Core.Identifiers types.
+- [Definitions (enums)](https://pyflaui.dev/stable/api/definitions/index.md): Python ports of the C# FlaUI.Core.Definitions enums (ControlType, ToggleState, TreeScope, OrientationType, HeadingLevel, LiveSetting, ...).
+- [Patterns](https://pyflaui.dev/stable/api/patterns/index.md): Python wrappers around the C# FlaUI.Core.Patterns types.
+- [XPath Navigator](https://pyflaui.dev/stable/api/xpath_navigator/index.md): Wraps the C# AutomationElementXPathNavigator for manual XPath-based navigation of the UI Automation tree.
+- [Event Handlers](https://pyflaui.dev/stable/api/event_handlers/index.md): Register UI Automation event handlers from Python.
+- [Capturing & Video](https://pyflaui.dev/stable/api/capturing/index.md): Screen/element capture and video recording, ported from FlaUI.Core.Capturing.
+- [Overlay](https://pyflaui.dev/stable/api/overlay/index.md): Visual-debugging overlays, ported from FlaUI.Core.Overlay.
+- [Debug](https://pyflaui.dev/stable/api/debug/index.md): Element dumps and XPath locators, ported from FlaUI.Core.Debug.
+- [Logging](https://pyflaui.dev/stable/api/logging/index.md): Route FlaUI's C# logging into Python's standard logging for unified telemetry.
+- [Mouse](https://pyflaui.dev/stable/api/mouse/index.md): Mouse class to simulate mouse input, wrapper over Mouse class in FlaUI.Core.Input namespace
+- [Keyboard](https://pyflaui.dev/stable/api/keyboard/index.md): Simulates Key input, wrapper over Keyboard class in FlaUI.Core.Input namespace
+- [Wait](https://pyflaui.dev/stable/api/wait/index.md): Various helper tools used in various places, wrapper over Wait class in FlaUI.Core.Input namespace
+- [Retry](https://pyflaui.dev/stable/api/retry/index.md): Polling helpers modelled on C# FlaUI.Core.Tools.Retry.
+- [Expectations](https://pyflaui.dev/stable/api/expectations/index.md): Create a fluent, auto-waiting assertion for element.
+- [Tools & Utilities](https://pyflaui.dev/stable/api/tools/index.md): Utility helpers ported from FlaUI.Core.Tools.
+- [Cache Request](https://pyflaui.dev/stable/api/cache_request/index.md): Python wrapper for FlaUI.Core.CacheRequest.
+- [Drawing](https://pyflaui.dev/stable/api/drawing/index.md): This module provides a wrapper class for System.Drawing namespace objects.
+- [Collections](https://pyflaui.dev/stable/api/collections/index.md): This module contains collections which can effective handle data transition between C# and Python.
+- [Exceptions](https://pyflaui.dev/stable/api/exceptions/index.md): This module contains the set of custom FlaUI's exceptions.
+- [Button](https://pyflaui.dev/stable/api/elements/button/index.md): Class to interact with a button element
+- [Calendar](https://pyflaui.dev/stable/api/elements/calendar/index.md): Class to interact with a calendar element.
+- [CheckBox](https://pyflaui.dev/stable/api/elements/checkbox/index.md): Class to interact with a checkbox element
+- [ComboBox](https://pyflaui.dev/stable/api/elements/combobox/index.md): Class to interact with a combobox element
+- [ComboBoxItem](https://pyflaui.dev/stable/api/elements/combobox_item/index.md): Class to interact with a combobox item element.
+- [DataGridView](https://pyflaui.dev/stable/api/elements/datagridview/index.md): Class to interact with a WinForms DataGridView
+- [DateTimePicker](https://pyflaui.dev/stable/api/elements/datetimepicker/index.md): Class to interact with a DateTimePicker element
+- [Grid](https://pyflaui.dev/stable/api/elements/grid/index.md): Element for grids and tables
+- [Label](https://pyflaui.dev/stable/api/elements/label/index.md): Class to interact with a label element
+- [ListBox](https://pyflaui.dev/stable/api/elements/listbox/index.md): Class to interact with a list box element
+- [ListBoxItem](https://pyflaui.dev/stable/api/elements/listbox_item/index.md): Class to interact with a list box item element
+- [Menu](https://pyflaui.dev/stable/api/elements/menu/index.md): Class to interact with a menu or menubar element
+- [MenuItem](https://pyflaui.dev/stable/api/elements/menu_item/index.md): Class to interact with a menu item element.
+- [ProgressBar](https://pyflaui.dev/stable/api/elements/progressbar/index.md): Class to interact with a progressbar element
+- [RadioButton](https://pyflaui.dev/stable/api/elements/radiobutton/index.md): Class to interact with a radiobutton element
+- [ScrollBar](https://pyflaui.dev/stable/api/elements/scrollbar/index.md): Horizontal and vertical scroll-bar elements.
+- [Slider](https://pyflaui.dev/stable/api/elements/slider/index.md): Class to interact with a slider element
+- [Spinner](https://pyflaui.dev/stable/api/elements/spinner/index.md): Class to interact with a WinForms spinner element
+- [Tab](https://pyflaui.dev/stable/api/elements/tab/index.md): Class to interact with a tab element.
+- [TabItem](https://pyflaui.dev/stable/api/elements/tab_item/index.md): Class to interact with a tabitem element.
+- [TextBox](https://pyflaui.dev/stable/api/elements/textbox/index.md): Class to interact with a textbox element.
+- [Thumb](https://pyflaui.dev/stable/api/elements/thumb/index.md): Class to interact with a thumb element.
+- [TitleBar](https://pyflaui.dev/stable/api/elements/titlebar/index.md): Class to interact with a titlebar element.
+- [ToggleButton](https://pyflaui.dev/stable/api/elements/togglebutton/index.md): Class to interact with a toggle button element.
+- [Tree](https://pyflaui.dev/stable/api/elements/tree/index.md): Class to interact with a tree element.
+- [TreeItem](https://pyflaui.dev/stable/api/elements/tree_item/index.md): Class to interact with a treeitem element.
+- [Window](https://pyflaui.dev/stable/api/elements/window/index.md): Class to interact with a window element.
+
+## Examples
+
+- [Overview](https://pyflaui.dev/stable/examples/index.md): Everything in this section is backed by runnable code in the repository under examples/.
+- [Gallery](https://pyflaui.dev/stable/examples/gallery/index.md): Complete, runnable automations of real applications.
+- [Pytest](https://pyflaui.dev/stable/examples/pytest/index.md): A complete, runnable pytest suite lives in the repository at examples/pytest/.
+- [Unittest](https://pyflaui.dev/stable/examples/unittest/index.md): A complete, runnable unittest suite lives in the repository at examples/unittest/.
+- [Robot Framework](https://pyflaui.dev/stable/examples/robot-framework/index.md): Notes:
+- [Behave](https://pyflaui.dev/stable/examples/behave/index.md): A complete, runnable behave suite lives in the repository at examples/behave/.
+- [TestPlan](https://pyflaui.dev/stable/examples/testplan/index.md): A complete, runnable Testplan suite lives in the repository at examples/testplan/.
+- [Element Cookbook](https://pyflaui.dev/stable/examples/element-cookbook/index.md): Control-by-control recipes against the bundled WPF test application.
+
+## Optional
+
+- [Project: Motivation](https://pyflaui.dev/stable/motivation/index.md): While RobotFlaUI provided some UI automation capabilities for Python, it was limited to Robot Framework and XPath-based element finding.
+- [Project: Roadmap](https://pyflaui.dev/stable/roadmap/index.md): A living view of where FlaUI for Python is, what is shipped, what is in flight, and what is parked for after v1.0.
+- [Project: C# Parity Map](https://pyflaui.dev/stable/parity/index.md): Generated by reflecting over the bundled FlaUI DLLs and diffing against the flaui Python package.
+- [Project: Releases](https://pyflaui.dev/stable/release-plan/index.md): This page explains how FlaUI for Python is released, how to try a beta, and how the documentation is versioned so the docs you read match the package you...
+- [Project: Changelog](https://pyflaui.dev/stable/changelog/index.md): Release notes are sourced live from GitHub Releases at documentation build time.
+- [Project: Upgrade Guide](https://pyflaui.dev/stable/upgrade-guide/index.md): This guide covers the ways people arrive at FlaUI for Python 1.x:
+- [Project: Security Policy](https://pyflaui.dev/stable/security/index.md)
+- [Contributing: Guide](https://pyflaui.dev/stable/contributing/index.md): Welcome!
+- [Contributing: Development Workflow](https://pyflaui.dev/stable/contributing/development/index.md): This page collects the day-to-day commands and conventions for working on the wrapper.
+- [Contributing: Testing](https://pyflaui.dev/stable/contributing/testing/index.md): This project's UI tests run across a 4-combination matrix:
+- [Contributing: Porting C# Tests](https://pyflaui.dev/stable/contributing/porting-tests/index.md): This wrapper mirrors FlaUI's C# test suite.
+- [Contributing: Bug Tracking](https://pyflaui.dev/stable/bug-tracking/index.md): This project now uses pytest-bug to track known issues and limitations linked to GitHub issues.
+- [Contributing: Agentic Guidelines](https://pyflaui.dev/stable/agentic-guidelines/index.md): Copy-paste snippets for LLMs (Claude/GPT/Gemini) so generated code follows project rules.
