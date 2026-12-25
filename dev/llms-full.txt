@@ -2948,8 +2948,9 @@ uv run --group bench python scripts/benchmark_agent.py --json agent.json  # agen
 ```
 
 `benchmark_agent.py` runs without the `bench` group too. It then skips the pywinauto and comtypes
-rows, and skips the Pillow rows if Pillow is not installed. `--sections` runs only some workloads,
-for example `--sections snapshot capture`. The script exits 1 if any reliability cycle fails.
+rows. Pillow is not a project dependency, so add `--with pillow` after `uv run` to include the Pillow
+rows. `--sections` runs only some workloads, for example `--sections snapshot capture`. The script
+exits 1 if any reliability cycle fails.
 
 `benchmark.py` exits 1 if the wrapper adds 5 ms or more to any operation, so you can use it to
 check a change for performance regressions. `benchmark_name_map.py` and `benchmark_pywinauto.py`
@@ -3177,6 +3178,9 @@ The docs site publishes the [llms.txt](https://llmstxt.org/) files at its root:
 Each published docs version has its own copy at its own root, for example
 `https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt`. The links inside each
 copy point at that version.
+
+Every page also has a Markdown copy: add `index.md` to its URL, or press **Copy as Markdown** at the
+top of the page. The links in `llms.txt` go to these copies.
 
 Give `llms.txt` to an agent that can fetch pages on demand. Give `llms-full.txt` to a tool that wants
 everything in one context, such as a chat upload, a RAG index or an IDE docs source. The files are
@@ -15601,6 +15605,21 @@ files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
 
 Release notes are sourced live from [GitHub Releases](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases) at documentation build time.
 
+## [v1.0.0b25](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b25) — 2026-12-25 · pre-release
+
+## Changelog
+- docs: upgrade Zensical to 0.1.8, redirect old links, remove unused Pillow (GH-85) @amruthvvkp (#193)
+
+See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b24...v1.0.0) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0/
+- 📚 **Docs:** https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+- 🧪 Pre-releases are opt-in: `pip install --pre flaui-uiautomation-wrapper` (or pin `==1.0.0`)
+
+---
+
 ## [v1.0.0b24](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b24) — 2026-12-24 · pre-release
 
 ## Changelog
@@ -16363,7 +16382,7 @@ Security fixes are released for the **1.x** line only.
 | Version | Supported | Notes |
 |---------|-----------|-------|
 | 1.x (including `1.0.0` pre-releases) | ✅ | Fixes ship in the next patch or pre-release. |
-| 0.x | ❌ | Legacy experimental wrapper; please [upgrade](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/upgrade-guide/). |
+| 0.x | ❌ | Legacy experimental wrapper; please [upgrade](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/). |
 
 Python **3.11–3.15** on Windows is supported, matching `requires-python` in `pyproject.toml`.
 
@@ -16905,6 +16924,18 @@ Regenerate `docs/_includes/flaui_versions.md` with `scripts/extract_versions.py`
 site as one Markdown file, with snippets expanded and the API reference rendered from docstrings).
 Both are gitignored and land at the site root. Links point at `latest/` unless you pass `--base-url`
 (or set `FLAUI_DOCS_BASE_URL`). See [Use with AI agents](../ai-agents.md#llmstxt).
+
+Zensical plugins configured in `zensical.toml` add the rest at build time:
+
+- **`social` and `meta-descriptions`**: preview cards and descriptions for shared links. Both use the
+  first paragraph of a page, so start each page with a sentence that says what it covers.
+- **`git-revision-date-localized`**: the "last update" date. It needs full Git history.
+- **`privacy`**: downloads the fonts and Mermaid so the site serves them itself. The first build needs
+  internet access; later builds use `.cache/`.
+- **`llmstxt`**: a Markdown copy of every page. It also writes its own `llms.txt` into `site/`, which
+  the publishing workflow replaces with ours.
+- **`mkdocstrings`**: links standard library and Pydantic types to their docs, and lists where each
+  class is used.
 
 ## Troubleshooting
 

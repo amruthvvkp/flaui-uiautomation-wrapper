@@ -1,7 +1,7 @@
 /* Custom styling for FlaUI Python Wrapper docs */
 
 /* Stylized, minimalistic font for the site title (top-left header) */
-@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap");
+@import url("../assets/external/fonts.googleapis.com/css2.b7faa83a.css");
 
 .md-header__title {
   font-family: "Quicksand", var(--md-text-font-family, sans-serif);
@@ -104,4 +104,9 @@ table th {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* The changelog is generated at build time, so it has no source file to edit or view on GitHub */
+.md-content__button[href$="/docs/changelog.md"] {
+  display: none;
 }
