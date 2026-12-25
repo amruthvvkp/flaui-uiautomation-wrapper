@@ -105,3 +105,8 @@ table th {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+/* The changelog is generated at build time, so it has no source file to edit or view on GitHub */
+.md-content__button[href$="/docs/changelog.md"] {
+  display: none;
+}

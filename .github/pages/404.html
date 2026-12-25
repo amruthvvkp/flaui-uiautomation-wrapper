@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  Root 404 page of the docs site. docs.yml copies it to the root of `gh-pages` on every push to master.
+  Before the docs were versioned, pages had no version in their URL (`/upgrade-guide/`). This sends such
+  links to the same page in the default version (`/latest/upgrade-guide/`, or `/stable/...` once it exists).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found - FlaUI for Python</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.6 system-ui, sans-serif; max-width: 36rem; margin: 20vh auto 0; padding: 0 1.5rem; }
+  </style>
+</head>
+<body>
+  <main id="message" hidden>
+    <h1>Page not found</h1>
+    <p>This page does not exist, or it moved. Try the <a id="home" href="/flaui-uiautomation-wrapper/">documentation home page</a>.</p>
+  </main>
+  <noscript>
+    <h1>Page not found</h1>
+    <p>Try the <a href="/flaui-uiautomation-wrapper/">documentation home page</a>.</p>
+  </noscript>
+  <script>
+    (async function () {
+      const project = "/flaui-uiautomation-wrapper/";
+      // On a custom domain the site sits at the root instead of under the project name.
+      const base = location.pathname.startsWith(project) ? project : "/";
+      const page = location.pathname.slice(base.length);
+      document.getElementById("home").href = base;
+      try {
+        const versions = await (await fetch(base + "versions.json")).json();
+        const names = versions.flatMap((v) => [v.version, ...v.aliases]);
+        // A link that already names a version is a real 404, so never redirect it.
+        if (page && !names.includes(page.split("/")[0])) {
+          const target = base + (names.includes("stable") ? "stable/" : "latest/") + page;
+          if ((await fetch(target, { method: "HEAD" })).ok) {
+            location.replace(target + location.search + location.hash);
+            return;
+          }
+        }
+      } catch (error) {
+        console.error(error);
+      }
+      document.getElementById("message").hidden = false;
+    })();
+  </script>
+</body>
+</html>

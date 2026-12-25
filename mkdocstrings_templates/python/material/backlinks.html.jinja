@@ -1,0 +1,7 @@
+{#- Fold the "Returned by" / "Used by" lists, so they don't push a class's own members down the page. -#}
+{% if config.backlinks and backlinks %}
+<details class="doc-backlinks-fold">
+  <summary>Where this is used</summary>
+  {% include "_base/backlinks.html.jinja" %}
+</details>
+{% endif %}

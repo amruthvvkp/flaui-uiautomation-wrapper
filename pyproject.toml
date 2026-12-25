@@ -68,7 +68,6 @@ dev = [
   "bandit>=1.9.4",
   "interrogate>=1.7.0",
   "isort>=9.0.2",
-  "pillow>=10.4.0",
   "pre-commit>=4.7.0",
   "pylint>=4.1.4",
   "ruff>=0.17.6",
@@ -79,7 +78,7 @@ dev = [
 docs = [
   "mkdocstrings-python>=1.18.2",
   "pymdown-extensions>=10.20.1",
-  "zensical>=0.0.46",
+  "zensical>=0.1.8",
 ]
 unit-test = [
   "allure-pytest>=2.16.2",
