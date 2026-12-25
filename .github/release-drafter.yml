@@ -10,7 +10,7 @@ template: |
   ---
 
   - 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/$RESOLVED_VERSION/
-  - 📚 **Docs:** https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+  - 📚 **Docs:** https://pyflaui.dev/
   - ⬇️ **Install:** `pip install flaui-uiautomation-wrapper==$RESOLVED_VERSION`
 
 categories:

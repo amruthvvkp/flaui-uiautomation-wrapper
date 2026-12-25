@@ -40,5 +40,5 @@ uv pip install testplan    # for examples/testplan
 
 Always call `setup_pythonnet_bridge()` **before** importing or using any C#-backed FlaUI type. Each
 suite does this at import time in its setup module (`conftest.py`, `environment.py`, or the script
-entry point). See the [project docs](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/) for
+entry point). See the [project docs](https://pyflaui.dev/) for
 the full API reference.

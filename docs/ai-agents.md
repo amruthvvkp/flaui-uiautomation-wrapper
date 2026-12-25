@@ -85,11 +85,11 @@ The docs site publishes the [llms.txt](https://llmstxt.org/) files at its root:
 
 | File | What it holds |
 |------|---------------|
-| [`llms.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms.txt) | An index: a summary, key facts, and one line per docs page. |
-| [`llms-full.txt`](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/llms-full.txt) | All the docs in one Markdown file. Snippets are expanded from `examples/`, and the API reference is rendered from the docstrings. |
+| [`llms.txt`](https://pyflaui.dev/llms.txt) | An index: a summary, key facts, and one line per docs page. |
+| [`llms-full.txt`](https://pyflaui.dev/llms-full.txt) | All the docs in one Markdown file. Snippets are expanded from `examples/`, and the API reference is rendered from the docstrings. |
 
 Each published docs version has its own copy at its own root, for example
-`https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/llms.txt`. The links inside each
+`https://pyflaui.dev/latest/llms.txt`. The links inside each
 copy point at that version.
 
 Every page also has a Markdown copy: add `index.md` to its URL, or press **Copy as Markdown** at the

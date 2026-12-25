@@ -11,7 +11,7 @@ Security fixes are released for the **1.x** line only.
 | Version | Supported | Notes |
 |---------|-----------|-------|
 | 1.x (including `1.0.0` pre-releases) | ✅ | Fixes ship in the next patch or pre-release. |
-| 0.x | ❌ | Legacy experimental wrapper; please [upgrade](https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/upgrade-guide/). |
+| 0.x | ❌ | Legacy experimental wrapper; please [upgrade](https://pyflaui.dev/latest/upgrade-guide/). |
 
 Python **3.11–3.15** on Windows is supported, matching `requires-python` in `pyproject.toml`.
 

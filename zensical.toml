@@ -6,7 +6,7 @@ site_name = "FlaUI for Python"
 site_description = "Complete Windows UI Automation for Python with 1:1 FlaUI parity"
 # Trailing slash is recommended when using versioned docs (mike publishes each
 # version as a subdirectory, e.g. /latest/, /stable/, /0.2/).
-site_url = "https://amruthvvkp.github.io/flaui-uiautomation-wrapper/"
+site_url = "https://pyflaui.dev/"
 repo_url = "https://github.com/amruthvvkp/flaui-uiautomation-wrapper"
 repo_name = "amruthvvkp/flaui-uiautomation-wrapper"
 edit_uri = "edit/master/docs/"
