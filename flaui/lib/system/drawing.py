@@ -602,6 +602,42 @@ class Color:
         return ColorData(raw_value=CSColor.FromName(name))
 
 
+def _single_value(value: Any, raw_value: Any) -> Any:
+    """Return the one value a wrapper is built from.
+
+    :param value: The positional value.
+    :param raw_value: The ``raw_value`` keyword.
+    :raises ValueError: When both are given.
+    :return: ``value``, unwrapped when it is one of this module's wrappers.
+    """
+    if raw_value is not None:
+        raise ValueError("Pass either one value or raw_value, not both")
+    return value
+
+
+def _unwrap(value: Any, wrapper: type) -> Any:
+    """Return the C# value when ``value`` is an instance of ``wrapper``, otherwise ``value`` itself."""
+    return value.raw_value if isinstance(value, wrapper) else value
+
+
+def _from_parts(name: str, raw_value: Any, **parts: Optional[float]) -> Any:
+    """Combine constructor parts such as ``x`` and ``y`` into one value, or fall back to ``raw_value``.
+
+    :param name: Class name for the error message.
+    :param raw_value: The value to use when no part is given.
+    :param parts: The parts by name, in order.
+    :raises ValueError: When only some parts are given, or parts are combined with ``raw_value``.
+    :return: A tuple of the parts, or ``raw_value``.
+    """
+    if all(part is None for part in parts.values()):
+        return raw_value
+    if raw_value is not None:
+        raise ValueError(f"Pass either raw_value or {', '.join(parts)}, not both")
+    if any(part is None for part in parts.values()):
+        raise ValueError(f"{name} needs {', '.join(parts)}")
+    return tuple(parts.values())
+
+
 class Point(BaseModel):
     """Represents a Point object, works with underlying C# System.Drawing.Point object.
 
@@ -611,21 +647,26 @@ class Point(BaseModel):
 
     raw_value: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]
 
-    def __init__(self, raw_value: Any = None, *, x: Optional[float] = None, y: Optional[float] = None) -> None:
-        """Create a point from ``x`` and ``y``, or from a value to convert.
+    def __init__(self, x: Any = None, y: Optional[float] = None, *, raw_value: Any = None) -> None:
+        """Create a point: ``Point(10, 20)``.
 
-        :param raw_value: An ``(x, y)`` tuple, a C# ``Point``, a :class:`Size` or a packed ``int``.
+        A single positional value is converted instead: an ``(x, y)`` tuple, a C# ``Point``, a :class:`Size` or
+        another :class:`Point`.
+
         :param x: The x-coordinate; floats are rounded. Needs ``y``.
         :param y: The y-coordinate; floats are rounded. Needs ``x``.
-        :raises ValueError: When only one of ``x`` and ``y`` is given, or they are combined with ``raw_value``.
+        :param raw_value: The value to convert, by keyword. Also accepts a packed ``int``.
+        :raises ValueError: When only one coordinate is given, or coordinates are combined with ``raw_value``.
         """
-        if x is not None or y is not None:
-            if raw_value is not None:
-                raise ValueError("Pass either raw_value or x and y, not both")
-            if x is None or y is None:
-                raise ValueError("Point needs both x and y")
-            raw_value = (x, y)
-        super().__init__(raw_value=raw_value)
+        if y is None and x is not None and not isinstance(x, (int, float)):
+            x, raw_value = None, _single_value(x, raw_value)
+        super().__init__(raw_value=_from_parts("Point", _unwrap(raw_value, Point), x=x, y=y))
+
+    def __repr__(self) -> str:
+        """Return the call that recreates this value."""
+        return f"Point({self.x}, {self.y})"
+
+    __str__ = __repr__
 
     @field_validator("raw_value")
     @classmethod
@@ -812,6 +853,27 @@ class Size(BaseModel):
 
     raw_value: Union[Tuple[int, int], Tuple[float, float], Point, CSSize]
 
+    def __init__(self, width: Any = None, height: Optional[float] = None, *, raw_value: Any = None) -> None:
+        """Create a size: ``Size(30, 40)``.
+
+        A single positional value is converted instead: a ``(width, height)`` tuple, a C# ``Size``, a
+        :class:`Point` or another :class:`Size`.
+
+        :param width: The width; floats are rounded. Needs ``height``.
+        :param height: The height; floats are rounded. Needs ``width``.
+        :param raw_value: The value to convert, by keyword.
+        :raises ValueError: When only one part is given, or parts are combined with ``raw_value``.
+        """
+        if height is None and width is not None and not isinstance(width, (int, float)):
+            width, raw_value = None, _single_value(width, raw_value)
+        super().__init__(raw_value=_from_parts("Size", _unwrap(raw_value, Size), width=width, height=height))
+
+    def __repr__(self) -> str:
+        """Return the call that recreates this value."""
+        return f"Size({self.width}, {self.height})"
+
+    __str__ = __repr__
+
     @field_validator("raw_value")
     @classmethod
     def parse_cs_object(cls, v: Union[Tuple[int, int], Tuple[float, float], Point, CSSize]) -> CSSize:
@@ -959,6 +1021,42 @@ class Rectangle(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
     raw_value: Union[List[int], Tuple[Point, Size], CSRectangle]
+
+    def __init__(
+        self,
+        x: Any = None,
+        y: Any = None,
+        width: Optional[float] = None,
+        height: Optional[float] = None,
+        *,
+        raw_value: Any = None,
+    ) -> None:
+        """Create a rectangle: ``Rectangle(10, 20, 30, 40)`` or ``Rectangle(Point(10, 20), Size(30, 40))``.
+
+        A single positional value is converted instead: an ``[x, y, width, height]`` list, a C# ``Rectangle`` or
+        another :class:`Rectangle`.
+
+        :param x: The left edge; floats are rounded. Needs ``y``, ``width`` and ``height``.
+        :param y: The top edge; floats are rounded.
+        :param width: The width; floats are rounded.
+        :param height: The height; floats are rounded.
+        :param raw_value: The value to convert, by keyword.
+        :raises ValueError: When only some parts are given, or parts are combined with ``raw_value``.
+        """
+        if isinstance(x, Point) and isinstance(y, Size) and width is None and height is None:
+            x, y, raw_value = None, None, _single_value((x, y), raw_value)
+        elif y is None and width is None and height is None and x is not None and not isinstance(x, (int, float)):
+            x, raw_value = None, _single_value(x, raw_value)
+        value = _from_parts("Rectangle", raw_value, x=x, y=y, width=width, height=height)
+        if value is not raw_value:
+            value = [round(part) for part in value]
+        super().__init__(raw_value=_unwrap(value, Rectangle))
+
+    def __repr__(self) -> str:
+        """Return the call that recreates this value."""
+        return f"Rectangle({self.x}, {self.y}, {self.width}, {self.height})"
+
+    __str__ = __repr__
 
     @field_validator("raw_value")
     @classmethod

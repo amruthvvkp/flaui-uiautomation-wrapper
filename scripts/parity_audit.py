@@ -11,8 +11,8 @@ bundled binaries change::
 
 C#-to-Python member matching uses the project's naming convention (PascalCase ->
 snake_case). A type counts as *covered* when a Python class of the same name exists,
-*partial* when some of its public members are missing, and *missing* when no Python class
-maps to it. The result is a planning aid, not a strict gate -- intentional omissions (e.g.
+*partial* when some of its public members are missing, *by design* when it needs no Python class
+(``BY_DESIGN``), and *missing* otherwise. The result is a planning aid, not a strict gate -- intentional omissions (e.g.
 ``CustomNavigation``, GH-121) are expected and annotated in the generated doc.
 """
 
@@ -57,6 +57,7 @@ IGNORED_MEMBERS = {
     "GetType",
     "Finalize",
     "MemberwiseClone",
+    "GetObjectData",  # .NET serialization
 }
 
 _CAMEL_BOUNDARY_1 = re.compile(r"(.)([A-Z][a-z]+)")
@@ -169,8 +170,90 @@ def collect_python_classes() -> Dict[str, PyClass]:
                 for name, _ in inspect.getmembers(obj)
                 if not name.startswith("_")
             }
+            members |= set(getattr(obj, "model_fields", {}))  # pydantic fields are not class attributes
             classes[obj.__name__] = PyClass(name=obj.__name__, module=obj.__module__, members=members)
     return classes
+
+
+# C# names that Python deliberately spells differently, or that have no meaning in Python.
+MEMBERS_ELSEWHERE = {
+    ("ConditionBase", "And"),  # and_() and the & operator
+    ("ConditionBase", "Or"),  # or_() and the | operator
+    ("ConditionBase", "Not"),  # not_() and the ~ operator
+    ("InvokeAutomationElement", "InvokePattern"),  # element.patterns.invoke
+    ("ToggleAutomationElement", "TogglePattern"),  # element.patterns.toggle
+    ("PropertyId", "SetConverter"),  # value conversion inside FlaUI
+    ("TextAttributeId", "SetConverter"),
+    ("AutomationElementXPathNavigator", "BaseURI"),  # XML plumbing required by the .NET base class
+    ("AutomationElementXPathNavigator", "MoveToFirstNamespace"),
+    ("AutomationElementXPathNavigator", "MoveToId"),
+    ("AutomationElementXPathNavigator", "MoveToNextNamespace"),
+    ("AutomationElementXPathNavigator", "NameTable"),
+    ("AutomationElementXPathNavigator", "NamespaceURI"),
+    ("AutomationElementXPathNavigator", "Prefix"),
+}
+
+# Members every C# pattern class carries for FlaUI's own use.
+PATTERN_PLUMBING = {"Automation", "EventIds", "FrameworkAutomationElement", "NativePattern", "PropertyIds"}
+
+# Types that need no Python class of their own, and what to use instead.
+BY_DESIGN = {
+    "ActionDisposable": "use a `with` block",
+    "AutomationElementExtensions": "methods on `AutomationElement`",
+    "Com": "COM error handling inside FlaUI",
+    "ConvertibleIdentifierBase": "base of `PropertyId` and `TextAttributeId`",
+    "Debug": "`flaui.core.debug`",
+    "ExpandCollapseAutomationElement": "`expand()` / `collapse()` on the elements that support them",
+    "ExtensionMethods": "methods on `Point`, `Rectangle` and the elements",
+    "FrameworkAutomationElementBase": "`AutomationElement` and its `properties`",
+    "IEventLibrary": "the `register_*` methods",
+    "IPatternLibrary": "`element.patterns`",
+    "IPropertyLibrary": "`element.properties`",
+    "MenuItems": "a Python `list` of `MenuItem`",
+    "OperatingSystem": "Python's `platform` and `sys.getwindowsversion()`",
+    "NullOverlayManager": "`OverlayManager`",
+    "OverlayRectangleForm": "`OverlayManager`",
+    "WinFormsOverlayManager": "`OverlayManager`",
+    "RetryResult`1": "`Retry` returns the value itself",
+    "RetrySettings": "keyword arguments of `Retry`",
+    "StringFormatter": "Python f-strings",
+}
+BY_DESIGN_FOLDERS = {
+    "WindowsAPI": "Win32 plumbing inside FlaUI",
+    "Logging": "Python `logging`; see `enable_csharp_logging`",
+    "EventHandlers": "base class; `register_*` returns an `EventRegistration`",
+    "Infrastructure": "internal contract between FlaUI's own classes",
+}
+
+
+def python_names(cs: CsType) -> List[str]:
+    """Return the Python class names that could represent a C# type, best match first.
+
+    :param cs: The C# type.
+    :return: The name without its generic suffix, then without an interface ``I`` or a pattern ``Base``.
+    """
+    name = re.sub(r"`\d+$", "", cs.name)
+    names = [name]
+    if cs.kind == "interface" and re.match(r"I[A-Z]", name):
+        names.append(name[1:])
+    if name.endswith("PatternBase"):
+        names.append(name.removesuffix("Base"))
+    return names
+
+
+def reason_not_needed(cs: CsType) -> Optional[str]:
+    """Return why a C# type has no Python class on purpose.
+
+    :param cs: The C# type.
+    :return: What to use instead, or ``None`` when the type is a gap.
+    """
+    if cs.assembly != "FlaUI.Core":
+        return "backend internals; choose the backend with `UIAutomationTypes`"
+    if cs.name.endswith("PropertyIds"):
+        return "id table; read the values from the pattern or `element.properties`"
+    if cs.name.endswith("EventIds"):
+        return "id table; used by the `register_*` methods"
+    return BY_DESIGN.get(cs.name) or BY_DESIGN_FOLDERS.get(cs.folder)
 
 
 def classify(cs: CsType, py_classes: Dict[str, PyClass]) -> tuple[str, Optional[PyClass], List[str]]:
@@ -179,16 +262,24 @@ def classify(cs: CsType, py_classes: Dict[str, PyClass]) -> tuple[str, Optional[
     :param cs: The C# type under audit.
     :param py_classes: Index of Python classes by name.
     :return: ``(status, matched_py_class, missing_members)`` where status is one of
-        ``"covered"``, ``"partial"``, or ``"missing"``.
+        ``"covered"``, ``"partial"``, ``"by_design"`` or ``"missing"``.
     """
-    py = py_classes.get(cs.name)
+    py = next((py_classes[name] for name in python_names(cs) if name in py_classes), None)
     if py is None:
-        return "missing", None, sorted(cs.members)
+        return ("by_design" if reason_not_needed(cs) else "missing"), None, sorted(cs.members)
     if cs.kind == "enum" or not cs.members:
         return "covered", py, []
-    missing = sorted(m for m in cs.members if to_snake_case(m) not in py.members and m not in py.members)
-    status = "covered" if not missing else "partial"
-    return status, py, missing
+    missing = sorted(
+        m
+        for m in cs.members
+        if to_snake_case(m) not in py.members
+        and m not in py.members
+        and (cs.name, m) not in MEMBERS_ELSEWHERE
+        and not (cs.name.endswith(("Pattern", "PatternBase`1")) and m in PATTERN_PLUMBING)
+    )
+    if missing and cs.assembly != "FlaUI.Core":
+        return "by_design", None, missing
+    return ("covered" if not missing else "partial"), py, missing
 
 
 def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> str:
@@ -199,7 +290,7 @@ def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> st
     :return: Markdown document text.
     """
     rows = [(cs, *classify(cs, py_classes)) for cs in cs_types]
-    totals = {"covered": 0, "partial": 0, "missing": 0}
+    totals = {"covered": 0, "partial": 0, "by_design": 0, "missing": 0}
     for _, status, _, _ in rows:
         totals[status] += 1
     total = len(rows) or 1
@@ -211,26 +302,24 @@ def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> st
         "Generated by reflecting over the bundled FlaUI DLLs and diffing against the `flaui`",
         "Python package. Re-run with `uv run python scripts/parity_audit.py`.",
         "",
-        "**Status key:** ✅ covered · 🟡 partial (some public members unwrapped) · ❌ missing",
+        "**Status key:** ✅ covered · 🟡 partial (some public members unwrapped) · ⚪ not needed in Python ·",
+        "❌ missing",
         "",
-        "## Scope & how to read this",
+        "## How to read this",
         "",
-        "This map covers **every public type** in the three assemblies, but the wrapper",
-        "deliberately mirrors only the **user-facing FlaUI.Core surface** — automation elements,",
-        "patterns, conditions, input, tools, capturing, overlay, identifiers, and event handlers.",
-        "A large share of the ❌ *missing* count is **out of scope by design**, not a gap:",
+        "This page lists **every public type** in the three assemblies. Many of them are public only because",
+        "FlaUI's own assemblies need to reach them, so a Python class would add nothing. Those are marked ⚪,",
+        "and the notes say what to use instead:",
         "",
-        "- **`FlaUI.UIA2` / `FlaUI.UIA3`** types are framework *adapters*. Python selects a backend",
-        "  via `UIAutomationTypes` and reaches C# through the PythonNet bridge; the adapter classes",
-        "  (converters, COM-interop shims, native-method wrappers) are not re-wrapped 1:1.",
-        "- **Core infrastructure** — internal converters, `*Extensions` helper classes, COM interop,",
-        "  and abstract base plumbing — is consumed indirectly and intentionally unwrapped.",
-        "- Known intentional omission: `CustomNavigation` (GH-121) exists only in raw COM interop.",
+        "- **One pattern, several C# types.** C# splits the Toggle pattern into `ITogglePattern`,",
+        "  `TogglePatternBase<T>`, `ITogglePatternPropertyIds` and one implementation per backend. Python has a",
+        "  single `TogglePattern`, reached with `element.patterns.toggle`.",
+        "- **`FlaUI.UIA2` / `FlaUI.UIA3`** are the two backends behind that API. They still run, through C#;",
+        "  you choose one with `UIAutomationTypes`.",
+        "- **Win32, COM and logging helpers** are used inside FlaUI, or have a standard Python counterpart.",
         "",
-        "Treat 🟡 *partial* / ❌ *missing* rows in the **FlaUI.Core element, pattern, condition,",
-        "input, tool, capturing, overlay, and identifier folders** as the actionable backlog; rows",
-        "elsewhere are usually intentional. 🟡 can also be an API-shape difference (e.g. C# exposes a",
-        "`FooPattern` property where Python exposes a `foo()` method), not a true gap.",
+        "🟡 and ❌ are the real gaps. Even those can be reached through the C# object, for example",
+        "`element.raw_element`. `CustomNavigation` (GH-121) is not listed, because it exists only in raw COM.",
         "",
         "## Summary",
         "",
@@ -238,12 +327,13 @@ def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> st
         "| --- | ---: | ---: |",
         f"| ✅ Covered | {totals['covered']} | {totals['covered'] * 100 // total}% |",
         f"| 🟡 Partial | {totals['partial']} | {totals['partial'] * 100 // total}% |",
+        f"| ⚪ Not needed | {totals['by_design']} | {totals['by_design'] * 100 // total}% |",
         f"| ❌ Missing | {totals['missing']} | {totals['missing'] * 100 // total}% |",
         f"| **Total** | **{total}** | 100% |",
         "",
     ]
 
-    icon = {"covered": "✅", "partial": "🟡", "missing": "❌"}
+    icon = {"covered": "✅", "partial": "🟡", "by_design": "⚪", "missing": "❌"}
     by_asm: Dict[str, Dict[str, list]] = {}
     for cs, status, py, missing in rows:
         by_asm.setdefault(cs.assembly, {}).setdefault(cs.folder, []).append((cs, status, py, missing))
@@ -262,6 +352,8 @@ def build_markdown(cs_types: List[CsType], py_classes: Dict[str, PyClass]) -> st
             for cs, status, _py, missing in sorted(folders[folder], key=lambda r: r[0].name):
                 if status == "missing":
                     note = "no Python class"
+                elif status == "by_design":
+                    note = reason_not_needed(cs) or ""
                 elif status == "partial":
                     shown = ", ".join(f"`{m}`" for m in missing[:6])
                     extra = f" (+{len(missing) - 6} more)" if len(missing) > 6 else ""

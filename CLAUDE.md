@@ -390,12 +390,12 @@ class Point(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
     raw_value: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]
 
-    def __init__(self, raw_value=None, *, x=None, y=None) -> None:
-        """Create a point from x and y, or from a value to convert."""
+    def __init__(self, x=None, y=None, *, raw_value=None) -> None:
+        """Create a point from x and y, or from one value to convert."""
 
 
-Point(x=10, y=20)
-Point(raw_value=(10, 20))
+Point(10, 20)                      # also Size(30, 40) and Rectangle(10, 20, 30, 40)
+Point(raw_value=cs_point)          # inside the library, for values that come from C#
 ```
 
 Benefits: IDE autocomplete, runtime validation before interop, clear Python error messages, and

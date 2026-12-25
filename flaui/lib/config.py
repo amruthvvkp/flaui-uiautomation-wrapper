@@ -9,6 +9,7 @@ created when this module is imported. See the *Configuration & logging* guide fo
 | ``FLAUI_LOG_CSHARP`` | :attr:`Settings.LOG_CSHARP` | ``False`` |
 | ``FLAUI_LOG_CSHARP_LEVEL`` | :attr:`Settings.LOG_CSHARP_LEVEL` | unset |
 | ``FLAUI_MAIN_WINDOW_TIMEOUT`` | :attr:`Settings.MAIN_WINDOW_TIMEOUT` | unset (7 s, or 20 s when ``CI`` is set) |
+| ``FLAUI_DPI_AWARE`` | :attr:`Settings.DPI_AWARE` | ``True`` |
 | ``FLAUI_BIN_HOME`` | :attr:`Settings.BIN_HOME` | the package's bundled ``flaui/bin`` |
 """
 
@@ -37,6 +38,13 @@ class Settings(BaseSettings):
         description=(
             "Directory the PythonNet bridge loads the FlaUI assemblies from (env FLAUI_BIN_HOME). "
             "Override only to test a different FlaUI build; the bundled DLLs are the supported set."
+        ),
+    )
+    DPI_AWARE: bool = Field(
+        default=True,
+        description=(
+            "Make the process DPI aware when the bridge is set up, so coordinates are real pixels on scaled "
+            "displays (env FLAUI_DPI_AWARE)."
         ),
     )
     LOG_CSHARP: bool = Field(

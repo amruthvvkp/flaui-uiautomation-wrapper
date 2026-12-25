@@ -167,7 +167,7 @@ by `Mouse.move_pixels_per_millisecond` (see [Configuration](configuration.md#mou
 
 Screen geometry and colours use the `System.Drawing` types, wrapped as pydantic models.
 `bounding_rectangle` returns a `Rectangle`, `get_clickable_point()` returns a `Point`, and so on.
-Build a point with `Point(x=10, y=20)`, and any of them from Python values with `raw_value=`:
+Build them from plain numbers, in the same order as in C#:
 
 === "Python"
 
