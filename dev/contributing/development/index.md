@@ -140,17 +140,35 @@ Python equivalents of the C\# FlaUI exceptions (in `flaui/lib/exceptions.py`) in
 The project uses a hybrid CI setup:
 
 - Azure Pipelines (`azure-pipelines.yml`) owns linting, documentation, packaging, deployment plumbing, and a hosted Windows smoke suite.
-- AppVeyor (`.appveyor.yml`) is the hosted Windows desktop UI gate. The gate is **trimmed**: the slow full FlaUI UI suite only runs where it gates a merge — pull requests and pushes to `master` (`APPVEYOR_PULL_REQUEST_NUMBER` set, or `APPVEYOR_REPO_BRANCH == master`). Routine feature-branch pushes run the fast `tests/unit` subset only. Paint-specific XPath cases that can abort native UIA/COM on hosted CI are skipped there and remain runnable locally.
+- AppVeyor (`.appveyor.yml`) is the hosted Windows desktop UI gate. The gate is **trimmed**: the slow full FlaUI UI suite only runs on pushes to `master` and on pull requests that change something it covers (see [What runs for a change](<#what-runs-for-a-change>)). Routine feature-branch pushes run the fast `tests/unit` subset only. Paint-specific XPath cases that can abort native UIA/COM on hosted CI are skipped there and remain runnable locally.
 - GitHub Actions workflows are retained as manual-only stubs while CI/CD ownership moves to Azure and AppVeyor.
 
-Azure runs these PR validation jobs in parallel:
+### What runs for a change
+
+On pull requests, `scripts/ci_level.py` reads the changed files and picks a level. The file that needs the most testing decides.
+
+| Level | Changed files | Azure | AppVeyor |
+| --- | --- | --- | --- |
+| `docs` | Docs, examples, agent skills, `scripts/`, `.github/`, links and descriptions in `pyproject.toml` | Linting, docs, package build | Unit tests on 3.12 |
+| `unit` | The above plus `tests/unit/` | The above plus the smoke matrix | Unit tests on every Python |
+| `full` | Everything else: `flaui/`, UI tests, test apps, dependencies, CI files, and any file the script does not know | Everything | Everything |
+
+Pushes to `master` always run everything. To see the level of your branch:
+
+```
+uv run python scripts/ci_level.py --base origin/master
+```
+
+When you add a top-level file or folder that cannot affect the library, add it to `RULES` in that script. Until then it gets the full run.
+
+Azure runs these validation jobs in parallel:
 
 - Ruff and Interrogate checks
 - Strict documentation build
 - Windows hosted smoke tests, a matrix over Python versions and Windows images (see below)
 - Clean wheel install smoke (`wheel_install_smoke`, see below)
 
-AppVeyor runs on `Visual Studio 2026`, one job per supported Python. The full Windows desktop UI suite runs on the `FULL_UI` jobs (Python 3.11, 3.12 and 3.15) for pull requests and `master`. Every other job, and routine feature-branch pushes, run the fast `tests/unit` subset. The gate is selected in `test_script` from `FULL_UI`, `APPVEYOR_PULL_REQUEST_NUMBER` and `APPVEYOR_REPO_BRANCH`. AppVeyor runs jobs one after another, so the full-UI jobs go first and `matrix.fast_finish` stops at the first failure.
+AppVeyor runs on `Visual Studio 2026`, one job per supported Python. The full Windows desktop UI suite runs on the `FULL_UI` jobs (Python 3.11, 3.12 and 3.15) at the `full` level. Every other job, and routine feature-branch pushes, run the fast `tests/unit` subset. The `install` step stores the level in `CI_LEVEL`, and `test_script` combines it with `FULL_UI`. AppVeyor runs jobs one after another, so the full-UI jobs go first and `matrix.fast_finish` stops at the first failure.
 
 ### Stale build cancellation
 
@@ -172,9 +190,8 @@ AppVeyor stale PR cancellation is handled by the project-level **Rolling builds*
 
 ```
 - ps: |
-    # Full UI suite only on the FULL_UI jobs, where it gates a merge; fast unit subset otherwise.
-    $gatesMerge = ($env:APPVEYOR_REPO_BRANCH -eq 'master') -or [bool]$env:APPVEYOR_PULL_REQUEST_NUMBER
-    $runFull = $gatesMerge -and ($env:FULL_UI -eq 'true')
+    # Full UI suite only on the FULL_UI jobs of a full build; fast unit subset otherwise.
+    $runFull = ($env:CI_LEVEL -notin @('docs', 'unit')) -and ($env:FULL_UI -eq 'true')
     if ($runFull) {
       uv run --group unit-test --no-dev --package flaui-uiautomation-wrapper --extra coverage \
         coverage run -m pytest --timeout=45 --timeout-method=thread \
@@ -213,7 +230,7 @@ Azure publishes `test-results.xml` through `PublishTestResults@2`, so pytest smo
 
 ### Python compatibility matrix
 
-Every supported Python (3.11–3.15, 64-bit CPython) runs in CI. To keep turnaround reasonable, only the oldest, newest and 3.12 pay for the slow full UI suite:
+Every supported Python (3.11–3.15, 64-bit CPython) runs in CI when the library changes. To keep turnaround reasonable, only the oldest, newest and 3.12 pay for the slow full UI suite:
 
 | Python | AppVeyor (Visual Studio 2026) | Azure hosted smoke |
 | --- | --- | --- |
