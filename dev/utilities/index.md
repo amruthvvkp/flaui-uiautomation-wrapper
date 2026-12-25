@@ -141,7 +141,7 @@ from flaui.core.input import Mouse
 
 point = text_box.get_clickable_point()  # a screen Point inside the element
 Mouse.move_to(new_position=point)
-print(Mouse.position)  # Point(x=..., y=...)
+print(Mouse.position)  # e.g. Point(640, 360)
 Mouse.click(point, post_wait=True)
 Mouse.scroll(-2)  # negative scrolls down
 ```
@@ -159,7 +159,7 @@ Also available: `right_click`, `double_click`, `drag(start, end)`, `drag_horizon
 
 ## Drawing types
 
-Screen geometry and colours use the `System.Drawing` types, wrapped as pydantic models. `bounding_rectangle` returns a `Rectangle`, `get_clickable_point()` returns a `Point`, and so on. Build a point with `Point(x=10, y=20)`, and any of them from Python values with `raw_value=`:
+Screen geometry and colours use the `System.Drawing` types, wrapped as pydantic models. `bounding_rectangle` returns a `Rectangle`, `get_clickable_point()` returns a `Point`, and so on. Build them from plain numbers, in the same order as in C\#:
 
 ```
 from flaui.lib.system.drawing import Color, Point, Rectangle, Size
@@ -168,10 +168,10 @@ bounds = window.bounding_rectangle  # Rectangle, in screen pixels
 print(bounds.left, bounds.top, bounds.width, bounds.height)
 middle = bounds.center()  # Point
 
-p = Point(raw_value=(10, 20))  # build your own from Python values...
-moved = p + Size(raw_value=(5, 5))  # ...and combine them like the C# operators
-box = Rectangle(raw_value=[0, 0, 100, 50])  # x, y, width, height
-inside = box.contains(Point(raw_value=(10, 10)))
+p = Point(10, 20)  # build your own from Python values...
+moved = p + Size(5, 5)  # ...and combine them like the C# operators
+box = Rectangle(0, 0, 100, 50)  # x, y, width, height
+inside = box.contains(Point(10, 10))
 
 blue = Color.from_name("Blue")  # or Color.Red, Color.from_argb(...)
 ```

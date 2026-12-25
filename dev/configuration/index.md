@@ -213,6 +213,7 @@ FlaUI reads these settings **once, when it is first imported**, so set them befo
 | `FLAUI_LOG_CSHARP` | off | Send C\# FlaUI messages to the `flaui.csharp` logger (`1`, `true`, `yes`). |
 | `FLAUI_LOG_CSHARP_LEVEL` | unset | Level for the `flaui.csharp` logger (`DEBUG`, `INFO`, ...). |
 | `FLAUI_MAIN_WINDOW_TIMEOUT` | unset | How many milliseconds `get_main_window` waits (see [Timeouts](<#timeouts>)). |
+| `FLAUI_DPI_AWARE` | on | Use real pixels for coordinates on scaled displays. Turn it off (`0`) only if your process must stay unaware of display scaling. |
 | `FLAUI_BIN_HOME` | bundled `flaui/bin` | Load the FlaUI DLLs from another folder. Only use this to test a different FlaUI build; the bridge logs a warning when it is set. |
 | `CI` | unset | When set (most CI services set it), the default main-window wait grows from 7 s to 20 s. |
 

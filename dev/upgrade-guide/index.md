@@ -107,6 +107,7 @@ Before 1.0 final, several names that only ever shipped in the 1.0.0bN pre-releas
 | `ColorData.cs_object`, `ColorData(cs_object=...)` | `ColorData.raw_value`, `ColorData(raw_value=...)` |
 | `CacheRequest(_cs_instance=...)`, `CacheRequest(automation)` | `CacheRequest(raw_cache_request=...)`, `CacheRequest()` |
 | `ComboBox.select(index)` raising `SystemException` for a missing index | raises `ElementNotFound` |
+| `Point(5)` (one packed `int`) | `Point(raw_value=5)`; `Point(10, 20)`, `Size(30, 40)` and `Rectangle(10, 20, 30, 40)` now work |
 | `flaui.lib.config.VideoRecordingMode` | Removed (it had no consumer); configure recording in your own test framework. |
 
 Also changed:
@@ -114,6 +115,7 @@ Also changed:
 - `AutomationProperty.to_string` is now a method: write `prop.to_string()`.
 - `Application.launch`, `launch_store_app`, `attach` and `attach_or_launch` return the `Application` instead of `None`. `Application.launch_new(...)` and `Application.attach_to(...)` are classmethod factories that return a new instance.
 - `double_click`, `right_click` and `right_double_click` gained a `post_wait=` argument, like `click`.
+- On displays scaled above 100%, UIA3 coordinates are now always real pixels, as they already were with UIA2. Before, they were scaled down until the first screenshot. Set `FLAUI_DPI_AWARE=0` for the old behaviour.
 - Timeouts are in **milliseconds** except the `Wait` helpers, whose parameters end in `_secs`.
 
 ### Identifiers, enums and TimeSpans now cross the boundary typed

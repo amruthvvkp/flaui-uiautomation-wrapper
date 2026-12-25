@@ -134,6 +134,8 @@ to_be_visible(timeout: int | None = None) -> None
 
 Assert the element is available and on-screen.
 
+A control with its own window must also be shown by Windows: for WinForms controls on an unselected tab, UIA3 can keep reporting `is_offscreen` as `False`.
+
 Parameters:
 
 | Name | Type | Description | Default |

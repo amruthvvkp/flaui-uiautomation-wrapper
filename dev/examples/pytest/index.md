@@ -189,6 +189,7 @@ The same fixtures also drive the recipes the docs include:
 | `test_advanced.py` | [Advanced](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/advanced/index.md>): XPath, conditions, caching, retry, `expect`, `post_wait` |
 | `test_configuration.py` | [Configuration & logging](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/configuration/index.md>): C\# logging, timeouts, mouse speed |
 | `test_multi_instance.py` | [Multiple instances](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/multi-instance/index.md>): several copies of one app |
+| `test_coordinates.py` | [Test design tips](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md#when-an-element-cant-be-found>): clicking relative to an element you can find |
 | `test_utilities.py` | [Utilities](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/utilities/index.md>): Wait, keyboard, mouse, drawing, capture, highlight, tools |
 | `test_name_mapping.py`, `app_map.py`, `app_settings.py` | [Test design tips](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/test-design/index.md>): element name maps and pydantic settings |
 

@@ -346,10 +346,10 @@ Specifies the known system colors
 
 ```
 Point(
-    raw_value: Any = None,
-    *,
-    x: Optional[float] = None,
+    x: Any = None,
     y: Optional[float] = None,
+    *,
+    raw_value: Any = None,
 )
 ```
 
@@ -359,21 +359,23 @@ Represents a Point object, works with underlying C\# System.Drawing.Point object
 
 Note that this doesn't handle PointF object and the methods are currently listed only for Point object.
 
-Create a point from `x` and `y`, or from a value to convert.
+Create a point: `Point(10, 20)`.
+
+A single positional value is converted instead: an `(x, y)` tuple, a C\# `Point`, a :class:`Size` or another :class:`Point`.
 
 Parameters:
 
 | Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| `raw_value` | `Any` | An `(x, y)` tuple, a C\# `Point`, a :class:`Size` or a packed `int`. | `None` |
-| `x` | `Optional[float]` | The x-coordinate; floats are rounded. Needs `y`. | `None` |
+| `x` | `Any` | The x-coordinate; floats are rounded. Needs `y`. | `None` |
 | `y` | `Optional[float]` | The y-coordinate; floats are rounded. Needs `x`. | `None` |
+| `raw_value` | `Any` | The value to convert, by keyword. Also accepts a packed `int`. | `None` |
 
 Raises:
 
 | Type | Description |
 | --- | --- |
-| `ValueError` | When only one of `x` and `y` is given, or they are combined with `raw_value`. |
+| `ValueError` | When only one coordinate is given, or coordinates are combined with `raw_value`. |
 
 #### is\_empty
 
@@ -456,6 +458,14 @@ __ne__(other: object) -> bool
 Compares two Point objects for inequality
 
 Accepts any object (matches BaseModel signature).
+
+#### \_\_repr\_\_
+
+```
+__repr__() -> str
+```
+
+Return the call that recreates this value.
 
 #### \_\_sub\_\_
 
@@ -659,11 +669,42 @@ Returns:
 
 ### Rectangle
 
+```
+Rectangle(
+    x: Any = None,
+    y: Any = None,
+    width: Optional[float] = None,
+    height: Optional[float] = None,
+    *,
+    raw_value: Any = None,
+)
+```
+
 Bases: `BaseModel`
 
 Represents a Rectangle object, works with underlying C\# System.Drawing.Rectangle object.
 
 Note that this doesn't handle RectangleF object and the methods are currently listed only for Rectangle object.
+
+Create a rectangle: `Rectangle(10, 20, 30, 40)` or `Rectangle(Point(10, 20), Size(30, 40))`.
+
+A single positional value is converted instead: an `[x, y, width, height]` list, a C\# `Rectangle` or another :class:`Rectangle`.
+
+Parameters:
+
+| Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| `x` | `Any` | The left edge; floats are rounded. Needs `y`, `width` and `height`. | `None` |
+| `y` | `Any` | The top edge; floats are rounded. | `None` |
+| `width` | `Optional[float]` | The width; floats are rounded. | `None` |
+| `height` | `Optional[float]` | The height; floats are rounded. | `None` |
+| `raw_value` | `Any` | The value to convert, by keyword. | `None` |
+
+Raises:
+
+| Type | Description |
+| --- | --- |
+| `ValueError` | When only some parts are given, or parts are combined with `raw_value`. |
 
 #### bottom
 
@@ -838,6 +879,14 @@ __ne__(other: object) -> bool
 Compares two Rectangle objects for inequality
 
 Accepts any object (matches BaseModel signature).
+
+#### \_\_repr\_\_
+
+```
+__repr__() -> str
+```
+
+Return the call that recreates this value.
 
 #### center
 
@@ -1275,11 +1324,38 @@ Returns:
 
 ### Size
 
+```
+Size(
+    width: Any = None,
+    height: Optional[float] = None,
+    *,
+    raw_value: Any = None,
+)
+```
+
 Bases: `BaseModel`
 
 Represents a Size object, works with underlying C\# System.Drawing.Size object. Stores an ordered pair of integers, which specify a Height and Width.
 
 Note, this does not utilize SizeF object, just works with Size object.
+
+Create a size: `Size(30, 40)`.
+
+A single positional value is converted instead: a `(width, height)` tuple, a C\# `Size`, a :class:`Point` or another :class:`Size`.
+
+Parameters:
+
+| Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| `width` | `Any` | The width; floats are rounded. Needs `height`. | `None` |
+| `height` | `Optional[float]` | The height; floats are rounded. Needs `width`. | `None` |
+| `raw_value` | `Any` | The value to convert, by keyword. | `None` |
+
+Raises:
+
+| Type | Description |
+| --- | --- |
+| `ValueError` | When only one part is given, or parts are combined with `raw_value`. |
 
 #### height
 
@@ -1362,6 +1438,14 @@ __ne__(other: object) -> bool
 Compares two Size objects for inequality
 
 Accepts any object (matches BaseModel signature).
+
+#### \_\_repr\_\_
+
+```
+__repr__() -> str
+```
+
+Return the call that recreates this value.
 
 #### \_\_sub\_\_
 
