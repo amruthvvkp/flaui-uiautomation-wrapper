@@ -271,7 +271,7 @@ uv run --group unit-test pytest -m "not integration"
 
 The journeys send real mouse and keyboard input, so they need an interactive, unlocked desktop. Do not run two UI or integration runs on the same desktop at once: they steal focus from each other and hang.
 
-Run `-k UIA3_WinForms` together with a UIA2 combination (for example `-k "UIA3_WinForms or UIA2_WPF"`). In a process that has only used UIA3, the WinForms tab pages appear as siblings of their `TabItem`s instead of children, so the element maps raise `ElementNotFound`. Once UIA2 has been used in the same process, its client-side proxies change that tree shape. `tests/ui` has the same dependency. Full runs are unaffected because the UIA2 ids run first.
+The WinForms tree depends on what the process did before. When only UIA3 has been used, the controls of a tab page are in a `Pane` next to an empty `TabItem`. Once UIA2 has been used, its client-side proxies put them inside the `TabItem`. The WinForms element maps handle both (`tab_page` in `tests/test_utilities/elements/winforms_application/common.py`). In new tests, find controls by id or name from the page, not by their position in the tree. A few tests skip in a UIA3-only process, because WinForms sliders and scroll bars offer less there.
 
 Pytest's `faulthandler` plugin is switched off for the whole suite (`-p no:faulthandler` in `pyproject.toml`). Journeys kill app processes, so the UIA client keeps raising `RPC_S_SERVER_UNAVAILABLE` errors that Windows handles, during later tests as well. See [Troubleshooting](<https://amruthvvkp.github.io/flaui-uiautomation-wrapper/dev/troubleshooting/index.md#pytest-dies-with-fatal-python-error-aborted>).
 

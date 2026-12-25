@@ -291,11 +291,16 @@ Kills the applications and waits until it is closed.
 
 ```
 launch(
-    executable: str, arguments: Optional[str] = None
+    executable: str,
+    arguments: Optional[str] = None,
+    *,
+    wait_for_main_window: bool = True,
 ) -> "Application"
 ```
 
 Launches the given executable.
+
+By default this waits up to 2 seconds for a main window, and falls back to attach-or-launch when no process id is available, which suits desktop apps. Pass `wait_for_main_window=False` for programs without a window or that exit quickly: the process is started exactly once and the call returns straight away, like C\# `Application.Launch`.
 
 Parameters:
 
@@ -303,6 +308,7 @@ Parameters:
 | --- | --- | --- | --- |
 | `executable` | `str` | The executable to launch. | *required* |
 | `arguments` | `Optional[str]` | Arguments to executable, defaults to None | `None` |
+| `wait_for_main_window` | `bool` | Whether to wait for a main window before returning, defaults to True | `True` |
 
 Returns:
 
@@ -314,7 +320,10 @@ Returns:
 
 ```
 launch_new(
-    executable: str, arguments: Optional[str] = None
+    executable: str,
+    arguments: Optional[str] = None,
+    *,
+    wait_for_main_window: bool = True,
 ) -> "Application"
 ```
 
@@ -326,6 +335,7 @@ Parameters:
 | --- | --- | --- | --- |
 | `executable` | `str` | The executable to launch. | *required* |
 | `arguments` | `Optional[str]` | Arguments to executable, defaults to None | `None` |
+| `wait_for_main_window` | `bool` | Whether to wait for a main window, see :meth:`launch`, defaults to True | `True` |
 
 Returns:
 

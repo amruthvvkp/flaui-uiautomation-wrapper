@@ -283,8 +283,8 @@ See [UIA2 vs UIA3](uia2-uia3.md) for the details.
 ### Launching a new app
 
 Launch a fresh instance when you want a clean state. In Python, the application lives on
-`automation.application`. `launch()` returns nothing, so ask `automation.application` for the main
-window afterwards.
+`automation.application`. `launch()` returns that `Application`, so you can chain
+`get_main_window(automation)` or call it afterwards.
 
 === "Python"
 
@@ -307,6 +307,10 @@ window afterwards.
     var cf = automation.ConditionFactory;
     Console.WriteLine($"Launched: {window.Title}");
     ```
+
+`launch()` waits up to 2 seconds for a main window. For a program that has no window, or that exits
+quickly, pass `wait_for_main_window=False`. It then starts the process once and returns straight away,
+and `process_id` is available immediately.
 
 ### Attaching to an existing app
 
@@ -3847,13 +3851,14 @@ environment variable is set, because CI hosts are slower to show windows).
 ### `launch_new` (method)
 
 ```python
-launch_new(cls, executable: str, arguments: Optional[str] = None) -> 'Application'
+launch_new(cls, executable: str, arguments: Optional[str] = None, wait_for_main_window: bool = True) -> 'Application'
 ```
 
 Launch the given executable in a new :class:`Application` (C# ``Application.Launch``).
 
 :param executable: The executable to launch.
 :param arguments: Arguments to executable, defaults to None
+:param wait_for_main_window: Whether to wait for a main window, see :meth:`launch`, defaults to True
 :return: The new application.
 
 ### `attach_to` (method)
@@ -3870,13 +3875,19 @@ Attach to a process with a new :class:`Application` (C# ``Application.Attach``).
 ### `launch` (method)
 
 ```python
-launch(self, executable: str, arguments: Optional[str] = None) -> 'Application'
+launch(self, executable: str, arguments: Optional[str] = None, wait_for_main_window: bool = True) -> 'Application'
 ```
 
 Launches the given executable.
 
+By default this waits up to 2 seconds for a main window, and falls back to attach-or-launch when no
+process id is available, which suits desktop apps. Pass ``wait_for_main_window=False`` for programs
+without a window or that exit quickly: the process is started exactly once and the call returns
+straight away, like C# ``Application.Launch``.
+
 :param executable: The executable to launch.
 :param arguments: Arguments to executable, defaults to None
+:param wait_for_main_window: Whether to wait for a main window before returning, defaults to True
 :return: This application, so calls can be chained.
 
 ### `launch_store_app` (method)
@@ -17225,12 +17236,12 @@ The journeys send real mouse and keyboard input, so they need an interactive, un
 Do not run two UI or integration runs on the same desktop at once: they steal focus from each other
 and hang.
 
-Run `-k UIA3_WinForms` together with a UIA2 combination (for example
-`-k "UIA3_WinForms or UIA2_WPF"`). In a process that has only used UIA3, the WinForms tab pages
-appear as siblings of their `TabItem`s instead of children, so the element maps raise
-`ElementNotFound`. Once UIA2 has been used in the same process, its client-side proxies change that
-tree shape. `tests/ui` has the same dependency. Full runs are unaffected because the UIA2 ids run
-first.
+The WinForms tree depends on what the process did before. When only UIA3 has been used, the controls of
+a tab page are in a `Pane` next to an empty `TabItem`. Once UIA2 has been used, its client-side proxies
+put them inside the `TabItem`. The WinForms element maps handle both (`tab_page` in
+`tests/test_utilities/elements/winforms_application/common.py`). In new tests, find controls by id or
+name from the page, not by their position in the tree. A few tests skip in a UIA3-only process,
+because WinForms sliders and scroll bars offer less there.
 
 Pytest's `faulthandler` plugin is switched off for the whole suite (`-p no:faulthandler` in
 `pyproject.toml`). Journeys kill app processes, so the UIA client keeps raising
