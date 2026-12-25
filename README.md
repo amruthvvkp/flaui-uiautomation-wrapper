@@ -108,10 +108,9 @@ For Codex, run `codex plugin marketplace add amruthvvkp/flaui-uiautomation-wrapp
 
 ## Roadmap
 
-This project is in active development toward its first major release. Track progress on the
-[v1.0.0 milestone](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/milestone/1) and the
-full [`ROADMAP.md`](ROADMAP.md), which also outlines post-v1 companion tooling (a record-and-generate
-recorder, an MCP server, a `pytest-flaui` plugin, and FlaUI agent skills).
+The [`ROADMAP.md`](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/blob/master/ROADMAP.md) lists what is done and what
+comes after 1.0, including companion tooling: an MCP server, a `pytest-flaui` plugin and a
+record-and-generate recorder.
 
 Have an idea or feature request? Join the
 [GitHub Discussions](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/discussions).

@@ -1,11 +1,12 @@
 name: Publish dev build to TestPyPI
 
-# On every pull request to master, build a unique dev version (1.0.0.dev<run_id>) and upload it to
+# On every pull request to master, build a unique dev version (X.Y.Z.dev<run_id>) and upload it to
 # TestPyPI so reviewers can install the candidate:
 #
 #   pip install -i https://test.pypi.org/simple/ flaui-uiautomation-wrapper
 #
-# Each run mints a unique 1.0.0.dev<run_id>, so uploads never collide (skip-existing guards re-runs).
+# Each run mints a unique X.Y.Z.dev<run_id>, so uploads never collide (skip-existing guards re-runs).
+# The X.Y.Z comes from scripts/next_beta.py.
 #
 # Uploads use Trusted Publishing (OIDC, no API token): TestPyPI must list this repository as a
 # trusted publisher for `publish-testpypi.yml` with environment `testpypi`. PRs from forks can't
@@ -42,7 +43,7 @@ jobs:
       - name: Set dev version and build
         run: |
           set -euo pipefail
-          VERSION="1.0.0.dev${{ github.run_id }}"
+          VERSION="$(python3 scripts/next_beta.py --series).dev${{ github.run_id }}"
           uv version --frozen "$VERSION"
           uv build
           echo "Built dev version ${VERSION}"

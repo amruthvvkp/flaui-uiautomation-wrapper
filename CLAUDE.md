@@ -543,7 +543,7 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   (3.11, 3.12, 3.15) run the full suite, and 3.13/3.14 always run the unit subset. The 3.12 job
   also runs the wheel smoke with the WPF/WinForms apps on UIA2/UIA3.
 - **GitHub Actions** owns publishing: betas on every `master` merge (`release-beta.yml` →
-  `publish-pypi.yml`), PR dev builds to TestPyPI (`publish-testpypi.yml`), stable releases, and the
+  `publish-pypi.yml`; `scripts/next_beta.py` picks the version from `pyproject.toml` and the released tags), PR dev builds to TestPyPI (`publish-testpypi.yml`), stable releases, and the
   versioned docs, plus CodeQL and labeling. `docs.yml` deploys the docs with mike to the `gh-pages`
   branch (push to `master` → `dev`/`latest`; stable release published → `MAJOR.MINOR`/`stable` +
   default; prereleases skipped; `workflow_dispatch` for backfills). Pages Source must be "Deploy from

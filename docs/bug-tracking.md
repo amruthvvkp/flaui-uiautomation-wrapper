@@ -30,7 +30,7 @@ investigation as a genuine wrapper bug; **Env** = environment guard.
 > hardened (retry/wait) and CI-scoped where needed. Suspected wrapper issues stay `xfail` with a
 > `bug` marker until a fix is verified against the full UIA2/UIA3 × WinForms/WPF matrix. The #88
 > coverage gate is enforced on the full suite (AppVeyor PR/master) — see
-> [Road to v1.0](release-plan.md).
+> [Releases](release-plan.md).
 
 ### Marker taxonomy (which marker to use)
 

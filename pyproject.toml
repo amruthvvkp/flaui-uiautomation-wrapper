@@ -31,7 +31,7 @@ keywords = [
   "windows testing",
 ]
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "Operating System :: Microsoft :: Windows",
   "Programming Language :: Python :: 3",

@@ -241,6 +241,9 @@ for each one, and that printing can crash Python. Turn the plugin off:
 addopts = "-p no:faulthandler"
 ```
 
+The same option hides `Windows fatal exception` traces with other codes, such as `0x80040155`, that appear while
+tests still pass. Those are errors Windows raised and handled itself.
+
 You lose the Python stack trace for real native crashes. Remove the option while you debug one.
 
 ## Flakiness tips

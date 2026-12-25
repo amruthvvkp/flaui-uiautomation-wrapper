@@ -1,38 +1,17 @@
-# Road to v1.0
+# Releases
 
-This page explains how FlaUI for Python gets from where it is today to a **stable `v1.0.0`** on
-PyPI, how you can help by testing **beta releases**, and how the documentation is **versioned** so
-the docs you read always match the package you installed.
+This page explains how FlaUI for Python is released, how to try a **beta**, and how the documentation
+is **versioned** so the docs you read match the package you installed. For what is done and what comes
+next, see the [Roadmap](roadmap.md).
 
-For the feature-level checklist see the [Roadmap](roadmap.md); this page is about *releasing*.
+| Channel | How to install | What you get |
+|---------|----------------|--------------|
+| **Stable** (`X.Y.Z`) | `pip install flaui-uiautomation-wrapper` | Reviewed releases, published by hand |
+| **Beta** (`X.Y.ZbN`) | add `--pre` | Every change merged to `master`, published automatically |
 
-## Why a fresh 1.0
-
-The last published release on PyPI is several years old and was a **thin, experimental layer**. The
-current codebase is effectively a ground-up rewrite: Pydantic-backed models, a 1:1 FlaUI surface
-(elements, patterns, events, capturing), UIA2/UIA3 facades, and a typed, Pythonic API. Because of
-that, **0.x and 1.x are not API-compatible** — see the [Upgrade guide](upgrade-guide.md) before
-migrating.
-
-## Release stages
-
-```mermaid
-graph LR
-  A[Complete Phase 0 + Phase 6] --> B[Beta releases on PyPI]
-  B --> C[Community soak & feedback]
-  C --> D[Stable v1.0.0]
-  D --> E[stable docs alias]
-```
-
-1. **Finish the intended scope** — close out [Phase 0 — Stabilize](roadmap.md#in-progress) (green
-   CI + coverage gate) and the [Phase 6 enhancers](roadmap.md#in-progress) (context managers,
-   collections, `expect()`, `py.typed` + `ty`).
-2. **Publish betas to PyPI** — cut `1.0.0bN` pre-releases so users can try the new API on real
-   apps without it becoming the default `pip install`.
-3. **Soak & gather feedback** — triage issues against the [v1.0 milestones](roadmap.md#status-at-a-glance);
-   iterate on betas as needed.
-4. **Promote to stable `v1.0.0`** — once the betas are clean, publish the stable release and make
-   `stable` the default documentation version.
+!!! note "Coming from 0.x?"
+    1.0 is a ground-up rewrite, so **0.x and 1.x are not API-compatible**. See the
+    [Upgrade guide](upgrade-guide.md) before migrating.
 
 ## Testing a beta release
 
@@ -50,15 +29,11 @@ Pre-releases are **not** installed by default. Opt in explicitly:
     pip install --pre --upgrade flaui-uiautomation-wrapper
     ```
 
-Pin an exact beta when you want reproducibility:
-
-```bash
-pip install flaui-uiautomation-wrapper==1.0.0b1
-```
+Pin an exact beta when you want reproducibility, for example `flaui-uiautomation-wrapper==1.0.0b29`.
 
 Please report anything surprising on the
-[issue tracker](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues) — beta feedback is
-the whole point of this stage.
+[issue tracker](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/issues) — that
+is what betas are for.
 
 ## How releases are automated
 
@@ -74,11 +49,16 @@ package at a tag and uploads it); `publish-testpypi.yml` handles pull-request de
 
 | Event | What happens | Where |
 |-------|--------------|-------|
-| **Pull request** | A dev build `1.0.0.dev<run_id>` is published to **TestPyPI** so reviewers can install the candidate. | `.github/workflows/publish-testpypi.yml` |
-| **Merge to `master`** | The `release-beta` workflow mints the next `1.0.0bN`, publishes a GitHub **pre-release** with notes drafted by [release-drafter](https://github.com/release-drafter/release-drafter), pushes tag `v1.0.0bN`, then starts `publish-pypi.yml` to build and upload to **PyPI**. PyPI auto-classifies it as a pre-release (only `--pre` installs it). | `release-beta.yml` → `publish-pypi.yml` |
-| **Stable release (manual)** | You run the **Draft stable release** workflow (Actions → Run workflow → type the version, e.g. `1.0.0`). It creates a **draft** release — *no tag yet*. You review and click **Publish**, which creates tag `v1.0.0` and emits a `release: published` event. | `.github/workflows/release-stable.yml` |
+| **Pull request** | A dev build `X.Y.Z.dev<run_id>` is published to **TestPyPI** so reviewers can install the candidate. | `.github/workflows/publish-testpypi.yml` |
+| **Merge to `master`** | The `release-beta` workflow mints the next `X.Y.ZbN`, publishes a GitHub **pre-release** with notes drafted by [release-drafter](https://github.com/release-drafter/release-drafter), pushes tag `vX.Y.ZbN`, then starts `publish-pypi.yml` to build and upload to **PyPI**. PyPI auto-classifies it as a pre-release (only `--pre` installs it). | `release-beta.yml` → `publish-pypi.yml` |
+| **Stable release (manual)** | You run the **Draft stable release** workflow (Actions → Run workflow → type the version, e.g. `1.0.1`). It creates a **draft** release — *no tag yet*. You review and click **Publish**, which creates the tag and emits a `release: published` event. | `.github/workflows/release-stable.yml` |
 | **Publishing the stable draft** | The `release: published` event runs `publish-pypi.yml`, which ships the **stable** release to PyPI. | `release-stable.yml` → `publish-pypi.yml` |
 | **Manual backfill** | Run `publish-pypi.yml` directly (Actions → Run workflow → enter an existing tag, e.g. `v1.0.0b1`) to build and publish a tag that was created on GitHub but never reached PyPI. | `.github/workflows/publish-pypi.yml` |
+
+`scripts/next_beta.py` picks the beta version. Betas lead up to the version in `pyproject.toml`; once that
+is released they move on to the next patch version (`1.0.0`, then `1.0.1b1`), so a beta is always newer
+than the latest stable release. To start another series, raise the version in `pyproject.toml` and in both
+plugin manifests under `plugins/flaui/`.
 
 Betas are minted and published automatically on merge; the **stable** release is the one human
 checkpoint — nothing stable reaches PyPI until you publish the reviewed draft from GitHub Releases.
@@ -136,8 +116,8 @@ Versions are published as subdirectories of the site, with two moving aliases:
 | `latest` | docs built from `master` (in-development, version `dev`) | `…/latest/` |
 | `stable` | the most recent stable release (version `MAJOR.MINOR`) | `…/stable/` |
 
-Until the first stable release ships, **`latest` is the default** landing version. The first
-stable release sets `stable` as the default so first-time visitors see released docs.
+The first stable release makes `stable` the landing version, so first-time visitors see released docs.
+Until then the site opens on `latest`.
 
 ### Maintainer workflow
 
@@ -157,9 +137,9 @@ uv run zensical build -f zensical.toml
 mike deploy --push --update-aliases dev latest
 
 # On a release, deploy the version and move the `stable` alias
-mike deploy --push --update-aliases 1.0.0 stable
+mike deploy --push --update-aliases 1.0 stable
 
-# At v1.0.0, make `stable` the landing version
+# At the first stable release, make `stable` the landing version
 mike set-default --push stable
 ```
 

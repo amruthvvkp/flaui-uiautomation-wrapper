@@ -46,15 +46,13 @@ drivers to install.
 
 ### Trying a beta
 
-We publish `1.0.0bN` betas on the road to v1.0. Pre-releases are **not** installed by default —
+Every change merged to `master` is published as a beta. Pre-releases are **not** installed by default —
 opt in explicitly:
 
 === "pip"
 
     ```bash
     pip install --pre --upgrade flaui-uiautomation-wrapper
-    # or pin an exact beta for reproducibility
-    pip install flaui-uiautomation-wrapper==1.0.0b1
     ```
 
 === "uv"
@@ -63,7 +61,7 @@ opt in explicitly:
     uv pip install --prerelease=allow flaui-uiautomation-wrapper
     ```
 
-See [Road to v1.0](release-plan.md) for the beta-soak plan and how to give feedback.
+See [Releases](release-plan.md#testing-a-beta-release) for how to pin one and give feedback.
 
 ## Get Started
 
@@ -190,4 +188,4 @@ No lock-in to a single runner. Use FlaUI for Python with **pytest**, **unittest*
 - **[Advanced Concepts](advanced.md)**: Master XPath, ConditionFactory, and Caching.
 - **[API Reference](api/index.md)**: Explore the full method documentation for every control.
 - **[Troubleshooting](troubleshooting.md)**: Resolve common setup and finding issues.
-- **[Road to v1.0](release-plan.md)**: See how the project gets to a stable `v1.0.0`, how to test betas, and how docs are versioned.
+- **[Releases](release-plan.md)**: See how releases are made, how to test betas, and how docs are versioned.
