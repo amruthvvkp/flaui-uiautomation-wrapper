@@ -6,8 +6,8 @@ explains *why* the pattern matters and shows how this project's own test suite u
 !!! success "Every Python snippet on this page runs"
     The snippets come from the runnable suites under
     [`examples/`](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/tree/master/examples):
-    `examples/pytest/app_map.py`, `app_settings.py`, `test_name_mapping.py` and `conftest.py`, plus
-    the unittest and behave suites.
+    `examples/pytest/app_map.py`, `app_settings.py`, `test_name_mapping.py`, `test_coordinates.py` and
+    `conftest.py`, plus the unittest and behave suites.
 
     ```bash
     uv run pytest examples/pytest/test_name_mapping.py -v
@@ -112,6 +112,80 @@ which is the navigation-in-the-map rule in practice.
     `PROCESS_NAME` would quietly override the map's `process_name` field. The example above uses
     a plain `BaseModel` with `arbitrary_types_allowed=True`, which validates the fields without
     reading the environment. Keep `BaseSettings` for real configuration, covered next.
+
+## When an element can't be found
+
+Some applications draw their own controls, or give every control the same empty name and no
+AutomationId. Try these in order, and use coordinates only when the first two don't work.
+
+### 1. Find it without its attributes
+
+An element with no useful name still has a type, a parent and a position. Search inside the nearest
+element you *can* find, then pick by type and order:
+
+```python
+--8<-- "examples/pytest/test_coordinates.py:without_attributes"
+```
+
+[`by_class_name` and `by_framework_id`](api/condition_factory.md) and [XPath](advanced.md#xpath) are worth
+a try too. If the tree looks wrong, try the other backend: [UIA2 and UIA3](uia2-uia3.md) often expose
+different things for the same window.
+
+### 2. Click relative to an element you can find
+
+When the control isn't in the tree at all, measure from its closest neighbour or container. Fractions of
+the size keep working when the window is moved or resized, which fixed screen coordinates don't:
+
+```python
+--8<-- "examples/pytest/test_coordinates.py:point_in"
+```
+
+```python
+--8<-- "examples/pytest/test_coordinates.py:click"
+```
+
+If the container grows but the control keeps its size, such as a button pinned to the right edge, use a
+fixed distance from that edge instead: `Point(box.right - 20, box.center().y)`.
+
+### 3. Work out the numbers
+
+Run the point picker, and move the mouse over the control within three seconds:
+
+```bash
+uv run python examples/scripts/pick_point.py
+```
+
+It prints what UI Automation sees at the mouse, then each parent around it, with the mouse position as a fraction
+of each one's size:
+
+```text
+Point(1066, 390)
+Edit         id='TextBox' name='' across=0.90 down=0.52
+Tab          id='' name='' across=0.90 down=0.13
+Window       id='' name='FlaUI WPF Test App' across=0.89 down=0.21
+```
+
+Choose the closest line with an AutomationId or a stable name, and pass its `across` and `down` values
+to `point_in`. If the first line is the control itself, you can find it after all.
+
+### Keep coordinates dependable
+
+- **Work the point out just before you use it.** Never store one between steps, or in the name map as a
+  constant. Put the calculation in the map, next to the other locators.
+- **Check what is there.** `from_point` returns the element at a point, so a covered or moved window
+  fails with a clear message instead of a click on the wrong thing:
+
+    ```python
+    --8<-- "examples/pytest/test_coordinates.py:check"
+    ```
+
+- **Bring the window to the front first**, with `window.set_foreground()`. A real click lands on
+  whatever is on top.
+- **Coordinates are real pixels**, whatever the display scaling. A button that looks 100 pixels wide is
+  150 on a display set to 150%, which is one more reason to use fractions. Other tools may report
+  scaled-down positions, so take the numbers from the point picker.
+- **Ask for an AutomationId anyway.** It is a small change for the developers, and it replaces all of
+  the above.
 
 ## Keep configuration in pydantic-settings
 

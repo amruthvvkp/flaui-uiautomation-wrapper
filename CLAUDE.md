@@ -301,6 +301,8 @@ def find_all_children(self, condition: Optional[PropertyCondition] = None) -> Li
 - **Holder fields.** `raw_<thing>` is the stored C# reference (`raw_element`, `raw_application`,
   `raw_cache_request`, `raw_condition_factory`, `raw_value`); `cs_object` is a computed "give me the C# value"
   property on `Point`/`Rectangle`/`CaptureSettings`.
+- **Coordinates.** All coordinates are real pixels. `setup_pythonnet_bridge()` makes the process DPI aware to keep it
+  that way on scaled displays (`FLAUI_DPI_AWARE=0` opts out), so never scale them in the wrapper.
 - **Renames.** Rename outright, update every caller, test, doc and example, and record the change in the "Changes since
   the 1.0 betas" table in `docs/upgrade-guide.md`. Add no deprecated aliases for names that only shipped in pre-releases.
 
@@ -390,12 +392,12 @@ class Point(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
     raw_value: Union[int, Tuple[int, int], Tuple[float, float], CSPoint, Size]
 
-    def __init__(self, raw_value=None, *, x=None, y=None) -> None:
-        """Create a point from x and y, or from a value to convert."""
+    def __init__(self, x=None, y=None, *, raw_value=None) -> None:
+        """Create a point from x and y, or from one value to convert."""
 
 
-Point(x=10, y=20)
-Point(raw_value=(10, 20))
+Point(10, 20)                      # also Size(30, 40) and Rectangle(10, 20, 30, 40)
+Point(raw_value=cs_point)          # inside the library, for values that come from C#
 ```
 
 Benefits: IDE autocomplete, runtime validation before interop, clear Python error messages, and

@@ -1,8 +1,15 @@
 """This module contains unit tests for the pythonnet_bridge module."""
+
+import os
+import subprocess
+import sys
+from typing import Optional
+
 import logging
 
 logger = logging.getLogger(__name__)
 import pytest
+
 
 def test_setup_pythonnet_bridge() -> None:
     """
@@ -39,3 +46,21 @@ def test_setup_pythonnet_bridge_reraises_on_load_failure(monkeypatch: pytest.Mon
 
     with pytest.raises(RuntimeError, match="simulated DLL load failure"):
         bridge.setup_pythonnet_bridge()
+
+
+@pytest.mark.parametrize(("setting", "expected"), [(None, True), ("0", False)])
+def test_bridge_makes_the_process_dpi_aware(setting: Optional[str], expected: bool) -> None:
+    """A fresh process gets real-pixel coordinates, unless ``FLAUI_DPI_AWARE`` turns that off."""
+    env = {key: value for key, value in os.environ.items() if key != "FLAUI_DPI_AWARE"}
+    if setting is not None:
+        env["FLAUI_DPI_AWARE"] = setting
+    code = (
+        "import ctypes\n"
+        "from flaui.lib.pythonnet_bridge import setup_pythonnet_bridge\n"
+        "setup_pythonnet_bridge()\n"
+        "print('aware' if ctypes.windll.user32.IsProcessDPIAware() else 'unaware')"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60, check=True
+    )
+    assert (result.stdout.split()[-1] == "aware") is expected

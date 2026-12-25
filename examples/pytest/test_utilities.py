@@ -88,7 +88,7 @@ def test_mouse(window: Window, cf: ConditionFactory) -> None:
 
     point = text_box.get_clickable_point()  # a screen Point inside the element
     Mouse.move_to(new_position=point)
-    print(Mouse.position)  # Point(x=..., y=...)
+    print(Mouse.position)  # e.g. Point(640, 360)
     Mouse.click(point, post_wait=True)
     Mouse.scroll(-2)  # negative scrolls down
     # --8<-- [end:mouse]
@@ -109,10 +109,10 @@ def test_drawing_types(window: Window) -> None:
     print(bounds.left, bounds.top, bounds.width, bounds.height)
     middle = bounds.center()  # Point
 
-    p = Point(raw_value=(10, 20))  # build your own from Python values...
-    moved = p + Size(raw_value=(5, 5))  # ...and combine them like the C# operators
-    box = Rectangle(raw_value=[0, 0, 100, 50])  # x, y, width, height
-    inside = box.contains(Point(raw_value=(10, 10)))
+    p = Point(10, 20)  # build your own from Python values...
+    moved = p + Size(5, 5)  # ...and combine them like the C# operators
+    box = Rectangle(0, 0, 100, 50)  # x, y, width, height
+    inside = box.contains(Point(10, 10))
 
     blue = Color.from_name("Blue")  # or Color.Red, Color.from_argb(...)
     # --8<-- [end:drawing]

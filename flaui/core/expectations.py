@@ -20,6 +20,7 @@ Example::
 
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING, Any, Callable
 
 from flaui.core.tools import Retry
@@ -43,6 +44,19 @@ def _safe_bool(getter: Callable[[], Any]) -> bool:
         return bool(getter())
     except Exception:
         return False
+
+
+def _is_window_hidden(element: "AutomationElement") -> bool:
+    """Return whether the element has its own window and Windows is not showing it.
+
+    :param element: The element to check.
+    :return: ``True`` only for a hidden window; ``False`` when the element has no window of its own.
+    """
+    try:
+        handle = element.properties.native_window_handle.value.ToInt64()
+    except Exception:  # Most elements have no window handle to read.
+        return False
+    return bool(handle) and not ctypes.windll.user32.IsWindowVisible(ctypes.c_void_p(handle))
 
 
 class ElementAssertions:
@@ -102,12 +116,17 @@ class ElementAssertions:
     def to_be_visible(self, timeout: int | None = None) -> None:
         """Assert the element is available and on-screen.
 
+        A control with its own window must also be shown by Windows: for WinForms controls on an unselected tab,
+        UIA3 can keep reporting ``is_offscreen`` as ``False``.
+
         :param timeout: Optional per-call timeout override, in milliseconds.
         :raises AssertionError: If the expectation is not met within the timeout.
         """
         self._check(
             lambda: (
-                _safe_bool(lambda: self._element.is_available) and not _safe_bool(lambda: self._element.is_offscreen)
+                _safe_bool(lambda: self._element.is_available)
+                and not _safe_bool(lambda: self._element.is_offscreen)
+                and not _is_window_hidden(self._element)
             ),
             "to be visible",
             timeout,
