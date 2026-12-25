@@ -3,6 +3,8 @@ name: Labeler (migrated to Azure Pipelines)
 on:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   migrated:
     runs-on: ubuntu-latest
