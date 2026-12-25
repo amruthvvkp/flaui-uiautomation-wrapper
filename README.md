@@ -142,5 +142,6 @@ targets.
 
 ## License
 
-Licensed under the [LGPL-3.0-or-later](LICENSE). The LGPL adds permissions to the GNU GPL v3,
-whose text is in [COPYING](COPYING).
+Licensed under the [MIT License](LICENSE). The package bundles FlaUI and other MIT-licensed DLLs;
+their notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Earlier releases (0.1.x and the first 1.0.0 betas) were
+published under LGPL-3.0-or-later.

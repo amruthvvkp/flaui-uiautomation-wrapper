@@ -11,7 +11,7 @@ The packaging checks always run:
 
 * ``flaui`` is imported from site-packages, not from a source checkout;
 * the five bundled DLLs and ``py.typed`` ship inside the installed package, and the ``LICENSE``
-  and ``COPYING`` files ship in ``dist-info/licenses``;
+  and ``THIRD-PARTY-NOTICES.txt`` files ship in ``dist-info/licenses``;
 * ``setup_pythonnet_bridge()`` loads the DLLs and reports FlaUI 5.x.
 
 With ``--apps-dir`` (needs an interactive desktop, e.g. AppVeyor), the script also launches the
@@ -38,7 +38,7 @@ EXPECTED_DLLS = (
     "Interop.UIAutomationClient.dll",
     "System.CodeDom.dll",
 )
-LICENSE_FILES = ("LICENSE", "COPYING")
+LICENSE_FILES = ("LICENSE", "THIRD-PARTY-NOTICES.txt")
 DISTRIBUTION = "flaui-uiautomation-wrapper"
 APPS = {
     "WPF": Path("WPFApplication") / "WpfApplication.exe",

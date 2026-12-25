@@ -9,7 +9,7 @@
   },
   "homepage": "https://amruthvvkp.github.io/flaui-uiautomation-wrapper/latest/ai-agents/",
   "repository": "https://github.com/amruthvvkp/flaui-uiautomation-wrapper",
-  "license": "LGPL-3.0-or-later",
+  "license": "MIT",
   "keywords": [
     "windows",
     "ui-automation",

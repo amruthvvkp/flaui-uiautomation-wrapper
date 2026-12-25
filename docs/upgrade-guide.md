@@ -27,6 +27,7 @@ This guide covers the two ways people arrive at **FlaUI for Python 1.x**:
 | Returns | raw values | Python **enums**, wrapped types (`Rectangle`, `Point`, …) |
 | Errors | raw .NET exceptions | translated **Python exception hierarchy** |
 | UIA2/UIA3 | ad hoc | explicit `AutomationBase` facades |
+| License | LGPL-3.0-or-later | **MIT** (the first 1.0.0 betas were LGPL) |
 
 ### Before you upgrade
 
