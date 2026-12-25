@@ -1,6 +1,6 @@
 # AppVeyor is the hosted Windows desktop UI gate for the FlaUI suite. The gate is
-# trimmed (see test_script): the full UI suite runs only on pull requests and on
-# master; routine feature-branch pushes run the fast tests/unit subset instead.
+# trimmed (see install): the full UI suite runs only on master and on pull requests
+# that change something it covers; other builds run the fast tests/unit subset instead.
 # Azure Pipelines owns linting, docs, packaging, deployment plumbing, and a
 # smaller hosted Windows smoke job.
 # Enable AppVeyor "Rolling builds" in project settings for pull requests so
@@ -17,9 +17,10 @@ environment:
   UV_FROZEN: "1"
   UV_NO_PROGRESS: "1"
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
-  # Every supported Python runs on every build. FULL_UI marks the jobs that run the slow full
-  # desktop UI suite where it gates a merge (pull requests and master; see test_script): the oldest
-  # and newest supported versions plus 3.12. The 3.13 and 3.14 jobs always run the fast tests/unit
+  # Every supported Python runs, except on pull requests that change only documentation: those run
+  # the unit tests on 3.12 and the other jobs stop early (see install). FULL_UI marks the jobs that
+  # run the slow full desktop UI suite at the "full" level (see test_script): the oldest and newest
+  # supported versions plus 3.12. The 3.13 and 3.14 jobs always run the fast tests/unit
   # subset. WHEEL_SMOKE installs the built wheel into clean venvs outside the checkout and drives
   # the test apps from site-packages (scripts/wheel_smoke.py).
   # AppVeyor runs the jobs one after another, so the full-UI jobs come first and fast_finish stops
@@ -81,6 +82,27 @@ install:
       $env:UV_NO_PROGRESS = "1"
       Invoke-Checked { uv --version }
       Invoke-Checked { uv --no-progress python install $env:PYTHON_VERSION }
+
+      # How much this build needs. master always gets the full run. A pull request gets the level
+      # scripts/ci_level.py derives from its changed files (docs, unit or full). A push to any other
+      # branch gets the unit tests.
+      $level = "unit"
+      if ($env:APPVEYOR_PULL_REQUEST_NUMBER) {
+        $changes = @(uv --no-progress run --no-project --python $env:PYTHON_VERSION python scripts/ci_level.py)
+        $changes | ForEach-Object { Write-Host $_ }
+        $level = $changes | Select-Object -Last 1
+        if ($level -notin @("docs", "unit", "full")) { $level = "full" }
+      } elseif ($env:APPVEYOR_REPO_BRANCH -eq "master") {
+        $level = "full"
+      }
+      Write-Host "CI level: $level"
+      Set-AppveyorBuildVariable -Name CI_LEVEL -Value $level
+      if ($level -eq "docs" -and $env:PYTHON_VERSION -ne "3.12") {
+        Write-Host "Only documentation changed: the 3.12 job runs the unit tests, so this job stops here."
+        Exit-AppveyorBuild
+        return
+      }
+
       Invoke-Checked { uv --no-progress run --group unit-test --no-dev --package flaui-uiautomation-wrapper python --version }
 
 test_script:
@@ -97,12 +119,10 @@ test_script:
       $env:UV_CACHE_DIR = "$env:USERPROFILE\.cache\uv"
       $env:UV_NO_PROGRESS = "1"
 
-      # Trim the gate: the slow full desktop UI suite only runs where it gates a merge
-      # (pull requests, and pushes to master). Routine feature-branch pushes run the fast
-      # unit subset only, so day-to-day turnaround does not pay for the full serial run.
-      # Only the FULL_UI jobs (3.11, 3.12, 3.15) run it; 3.13 and 3.14 always run the unit subset.
-      $gatesMerge = ($env:APPVEYOR_REPO_BRANCH -eq 'master') -or [bool]$env:APPVEYOR_PULL_REQUEST_NUMBER
-      $runFull = $gatesMerge -and ($env:FULL_UI -eq 'true')
+      # Trim the gate: the slow full desktop UI suite only runs at the "full" level chosen in
+      # install, and only on the FULL_UI jobs (3.11, 3.12, 3.15). Everything else runs the unit subset.
+      # A missing level counts as full.
+      $runFull = ($env:CI_LEVEL -notin @('docs', 'unit')) -and ($env:FULL_UI -eq 'true')
       if ($runFull) {
         Write-Host "Full gate: running the complete Windows desktop UI test suite with pytest..."
         Invoke-Checked { uv --no-progress run --group unit-test --no-dev --package flaui-uiautomation-wrapper --extra coverage coverage run -m pytest --junit-xml=test-results.xml --timeout=45 --timeout-method=thread --alluredir allure-results }
@@ -114,7 +134,7 @@ test_script:
         Write-Host "Enforcing coverage gate (--fail-under=95)..."
         Invoke-Checked { uv --no-progress run --extra coverage coverage report --fail-under=95 }
       } else {
-        Write-Host "Fast gate: running the unit subset only (the full UI suite runs on 3.11/3.12/3.15 for pull requests and master)..."
+        Write-Host "Fast gate: running the unit subset only (CI level: $env:CI_LEVEL)..."
         Invoke-Checked { uv --no-progress run --group unit-test --no-dev --package flaui-uiautomation-wrapper --extra coverage coverage run -m pytest tests/unit --junit-xml=test-results.xml --timeout=45 --timeout-method=thread --alluredir allure-results }
       }
 
@@ -124,7 +144,7 @@ test_script:
   # site-packages. The script checks the bundled DLLs, py.typed and the FlaUI version, then drives
   # the WPF/WinForms test apps on UIA2 and UIA3.
   - ps: |
-      if ($env:WHEEL_SMOKE -ne 'true') { Write-Host "Wheel smoke runs on the 3.12 job only."; return }
+      if ($env:WHEEL_SMOKE -ne 'true' -or $env:CI_LEVEL -in @('docs', 'unit')) { Write-Host "Wheel smoke runs on the 3.12 job of full builds only."; return }
 
       function Invoke-Checked {
         param([scriptblock] $Command)

@@ -108,8 +108,9 @@ The user-facing agent skills live in `plugins/flaui/skills/` and ship as a Claud
 - ⚠️ **Always** convert C# exceptions with `@handle_csharp_exceptions`
 - ⚠️ **CI is hybrid**: Azure Pipelines (`azure-pipelines.yml`, check `flaui-uiautomation-wrapper-ci`)
   gates linting/docs/smoke/packaging; AppVeyor (`.appveyor.yml`) is the Windows UI gate. AppVeyor is
-  **trimmed**: the full UI suite runs only on pull requests and on `master`, on Python 3.11, 3.12 and
-  3.15; 3.13/3.14 and routine feature-branch pushes run the fast `tests/unit` subset. A PR with merge conflicts fails AppVeyor as
+  **trimmed**: the full UI suite runs only on `master` and on pull requests that change code it covers
+  (`scripts/ci_level.py` decides from the changed files), on Python 3.11, 3.12 and 3.15; everything
+  else runs the fast `tests/unit` subset. A PR with merge conflicts fails AppVeyor as
   "non-mergeable" — rebase/merge the base to clear it.
 - ⚠️ **Docs are published only by GitHub Actions** (`.github/workflows/docs.yml`, mike → `gh-pages`:
   `dev`/`latest` from `master`, `MAJOR.MINOR`/`stable` on a stable release). There is no Azure

@@ -34,6 +34,29 @@ stages:
   - stage: ci
     displayName: CI
     jobs:
+      # How much a pull request needs, from the files it changes (scripts/ci_level.py): docs, unit or
+      # full. Linting, the docs build and the package build always run. Pushes to master and tags
+      # always get the full run.
+      - job: changes
+        displayName: Choose what to run
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+            fetchDepth: 0
+
+          - bash: |
+              level=full
+              if [[ "$(Build.Reason)" == "PullRequest" ]]; then
+                python3 scripts/ci_level.py | tee ci_level.txt
+                level="$(tail -n 1 ci_level.txt)"
+                [[ "$level" =~ ^(docs|unit|full)$ ]] || level=full
+              fi
+              echo "CI level: ${level}"
+              echo "##vso[task.setvariable variable=level;isOutput=true]${level}"
+            name: classify
+            displayName: Choose the CI level
+
       - job: linting_checks
         displayName: Validations with Ruff and Interrogate
         pool:
@@ -156,6 +179,8 @@ stages:
 
       - job: windows_smoke_tests
         displayName: Windows hosted smoke
+        dependsOn: changes
+        condition: and(succeeded(), ne(dependencies.changes.outputs['classify.level'], 'docs'))
         pool:
           vmImage: $(WINDOWS_VM_IMAGE)
 
@@ -326,6 +351,8 @@ stages:
 
       - job: wheel_install_smoke
         displayName: Clean wheel install smoke
+        dependsOn: changes
+        condition: and(succeeded(), eq(dependencies.changes.outputs['classify.level'], 'full'))
         # Build the wheel, install it with no dev dependencies into fresh venvs outside the checkout,
         # and run scripts/wheel_smoke.py in isolated mode so flaui can only come from site-packages.
         # Hosted Azure agents have no interactive desktop for the test apps, so this job runs the

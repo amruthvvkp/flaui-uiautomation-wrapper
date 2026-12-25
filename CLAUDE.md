@@ -536,8 +536,8 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   (`scripts/wheel_smoke.py`) and package builds. It publishes nothing.
 - **AppVeyor** ([`.appveyor.yml`](.appveyor.yml), checks `continuous-integration/appveyor/pr`
   and `/branch`) is the hosted Windows desktop UI gate on `Visual Studio 2026`. The gate is
-  **trimmed**: the slow full UI suite only runs where it gates a merge — **pull requests and pushes
-  to `master`** (`APPVEYOR_PULL_REQUEST_NUMBER` set, or `APPVEYOR_REPO_BRANCH == master`). Routine
+  **trimmed**: the slow full UI suite only runs on **pushes to `master` and on pull requests that
+  change something it covers**. Routine
   feature-branch pushes run the **fast `tests/unit` subset only**, so day-to-day turnaround does not
   pay for the full serial run. There is one job per Python 3.11–3.15; only the `FULL_UI` jobs
   (3.11, 3.12, 3.15) run the full suite, and 3.13/3.14 always run the unit subset. The 3.12 job
@@ -548,6 +548,10 @@ CI/CD runs on a **hybrid Azure Pipelines + AppVeyor** setup. The two systems spl
   branch (push to `master` → `dev`/`latest`; stable release published → `MAJOR.MINOR`/`stable` +
   default; prereleases skipped; `workflow_dispatch` for backfills). Pages Source must be "Deploy from
   a branch" → `gh-pages` / root (one-time manual step).
+
+On pull requests both systems run only what the changed files need: `scripts/ci_level.py` returns
+`docs`, `unit` or `full` (unknown files mean `full`). When you add a top-level file or folder that
+cannot affect the library, add it to `RULES` there. Pushes to `master` always run everything.
 
 Both runners drive tests with `uv run … pytest` on 64-bit CPython. Azure cancels stale PR runs via
 `pr.autoCancel: true`; AppVeyor relies on the project-level **Rolling builds** setting (not a yaml
