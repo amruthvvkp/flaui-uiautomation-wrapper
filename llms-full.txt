@@ -15717,6 +15717,21 @@ files such as `llms.txt`, `llms-full.txt` and a future `CNAME` survive deploys.
 
 Release notes are sourced live from [GitHub Releases](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases) at documentation build time.
 
+## [v1.0.0b29](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b29) — 2026-12-25 · pre-release
+
+## Changelog
+- ci: give placeholder workflows no token permissions @amruthvvkp (#196)
+
+See details of [all code changes](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/compare/v1.0.0b28...v1.0.0) since previous release
+
+---
+
+- 📦 **PyPI:** https://pypi.org/project/flaui-uiautomation-wrapper/1.0.0/
+- 📚 **Docs:** https://amruthvvkp.github.io/flaui-uiautomation-wrapper/
+- 🧪 Pre-releases are opt-in: `pip install --pre flaui-uiautomation-wrapper` (or pin `==1.0.0`)
+
+---
+
 ## [v1.0.0b28](https://github.com/amruthvvkp/flaui-uiautomation-wrapper/releases/tag/v1.0.0b28) — 2026-12-25 · pre-release
 
 ## Changelog
